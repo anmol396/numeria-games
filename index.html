@@ -520,7 +520,7 @@
         <div class="card-cta">Play now <span>→</span></div>
       </a>
 
-      <a class="game-card accent-coral" href="routerush-auto-random-v8.html">
+      <a class="game-card accent-coral" href="routerush.html">
         <div>
           <div class="card-top">
             <div class="card-icon">🧭</div>
@@ -576,11 +576,11 @@
       <button class="modal-close" id="closeQrBtn" type="button" aria-label="Close modal">✕</button>
       <h3 id="qrModalTitle">Scan to Play</h3>
       <p>Point your camera at the QR code to open NUMERIA on mobile.</p>
-      <img class="modal-qr" id="modalQrImg" src="numeria-games-qr.png" alt="Scannable QR code" />
+      <img class="modal-qr" id="modalQrImg" src="qr/numeria-games-qr.png" alt="Scannable QR code" />
       <div class="modal-url">https://anmol396.github.io/numeria-games/</div>
       <div class="modal-actions">
         <button class="btn-secondary" id="copyUrlBtn" type="button">Copy Link</button>
-        <a class="btn-secondary" id="downloadQrLink" href="numeria-games-qr.png" download="numeria-games-qr.png">Download PNG</a>
+        <a class="btn-secondary" id="downloadQrLink" href="qr/numeria-games-qr.png" download="numeria-games-qr.png">Download PNG</a>
       </div>
     </div>
   </div>
@@ -596,7 +596,7 @@
     const hubUrl = "https://anmol396.github.io/numeria-games/";
     let currentQrUrl = hubUrl;
 
-    function openModal(url = hubUrl, title = "Scan to Play — Hub", qrSrc = "numeria-games-qr.png") {
+    function openModal(url = hubUrl, title = "Scan to Play — Hub", qrSrc = "qr/numeria-games-qr.png") {
       currentQrUrl = url;
       qrModalTitle.textContent = title;
       modalUrlEl.textContent = url;

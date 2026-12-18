@@ -11,7 +11,7 @@ A collection of 9 standalone HTML math, logic, and spatial puzzle games, playabl
 3. **Mathemagician** — `mathemagician.html`
 4. **Memorix** — `memorix.html`
 5. **Numerge** — `numerge.html`
-6. **RouteRush** — `routerush-auto-random-v8.html`
+6. **RouteRush** — `routerush.html`
 7. **Snap Symmetry** — `snap_symmetry.html`
 8. **StickIt** — `stickit.html`
 9. **Tangram Takeover** — `tangram_takeover.html`
