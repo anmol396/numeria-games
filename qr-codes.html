@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Printable QR Codes · NUMERIA — Math Games Hub</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #FFFFFF;
+      color: #1F2937;
+      padding: 28px 24px 48px;
+      line-height: 1.45;
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #1E3A5F;
+      margin-bottom: 24px;
+    }
+
+    .top-bar h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #1E3A5F;
+    }
+
+    .top-bar p {
+      font-size: 0.9rem;
+      color: #6B7280;
+    }
+
+    .print-btn {
+      background: #8B5CF6;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .print-btn:hover {
+      background: #7C3AED;
+    }
+
+    /* Master QR Card */
+    .master-card {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      border: 1.5px solid #D1D5DB;
+      border-radius: 18px;
+      padding: 22px 26px;
+      margin-bottom: 24px;
+      background: #FFFFFF;
+      break-inside: avoid;
+    }
+
+    .master-qr {
+      width: 150px;
+      height: 150px;
+      padding: 8px;
+      border: 1px solid #E5E7EB;
+      border-radius: 14px;
+      background: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .master-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #1E3A5F;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .master-card h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .master-card p {
+      font-size: 0.95rem;
+      color: #4B5563;
+      margin-bottom: 10px;
+    }
+
+    .url-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      color: #4B5563;
+      word-break: break-all;
+    }
+
+    /* 3-column Game QR Grid */
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .qr-card {
+      border: 1.5px solid #D1D5DB;
+      border-radius: 16px;
+      padding: 18px 16px;
+      text-align: center;
+      background: #FFFFFF;
+      break-inside: avoid;
+    }
+
+    .qr-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .qr-num {
+      color: #991B1B;
+    }
+
+    .qr-cat {
+      color: #1E3A5F;
+    }
+
+    .qr-card h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 12px;
+    }
+
+    .qr-img {
+      width: 140px;
+      height: 140px;
+      padding: 8px;
+      border: 1px solid #E5E7EB;
+      border-radius: 12px;
+      background: #FFFFFF;
+      margin: 0 auto 10px;
+      display: block;
+    }
+
+    @media (max-width: 760px) {
+      .master-card {
+        flex-direction: column;
+        text-align: center;
+      }
+      .qr-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 500px) {
+      .qr-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        padding: 0;
+      }
+      .print-btn {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top-bar">
+      <div>
+        <h1>NUMERIA — Printable QR Codes</h1>
+        <p>Scan the Master QR Code for the full hub, or any individual game QR code below.</p>
+      </div>
+      <button class="print-btn" type="button" onclick="window.print()">🖨️ Print / Save PDF</button>
+    </div>
+
+    <section class="master-card">
+      <img class="master-qr" src="numeria-games-qr.png" alt="Master QR Code for Numeria Math Games Hub" />
+      <div>
+        <div class="master-label">Master Stall QR Code</div>
+        <h2>All 9 Numeria Math Games</h2>
+        <p>Visitors scan this single QR code to browse and play every Numeria math game on their phone.</p>
+        <div class="url-text">https://anmol396.github.io/numeria-games/</div>
+      </div>
+    </section>
+
+    <section class="qr-grid">
+      <article class="qr-card">
+        <div class="qr-card-top"><span class="qr-num">#01</span><span class="qr-cat">Logic</span></div>
+        <h3>Code Breaker</h3>
+        <img class="qr-img" src="qr/code_breaker.png" alt="QR code for Code Breaker" />
+        <div class="url-text">https://anmol396.github.io/numeria-games/code_breaker.html</div>
+      </article>
+
+      <article class="qr-card">
+        <div class="qr-card-top"><span class="qr-num">#02</span><span class="qr-cat">Deduction</span></div>
+        <h3>Crack the Code</h3>
+        <img class="qr-img" src="qr/crack_the_code.png" alt="QR code for Crack the Code" />
+        <div class="url-text">https://anmol396.github.io/numeria-games/crack_the_code.html</div>
+      </article>
+
+      <article class="qr-card">
+        <div class="qr-card-top"><span class="qr-num">#03</span><span class="qr-cat">Arithmetic</span></div>
+        <h3>Mathemagician</h3>
+        <img class="qr-img" src="qr/mathemagician.png" alt="QR code for Mathemagician" />
+        <div class="url-text">https://anmol396.github.io/numeria-games/mathemagician.html</div>
+      </article>
+
+      <article class="qr-card">
+        <div class="qr-card-top"><span class="qr-num">#04</span><span class="qr-cat">Memory</span></div>
+        <h3>Memorix</h3>
+        <img class="qr-img" src="qr/memorix.png" alt="QR code for Memorix" />
+        <div class="url-text">https://anmol396.github.io/numeria-games/memorix.html</div>
+      </article>
+
+      <article class="qr-card">
+        <div class="qr-card-top"><span class="qr-num">#05</span><span class="qr-cat">Numbers</span></div>
+        <h3>Numerge</h3>
+        <img class="qr-img" src="qr/numerge.png" alt="QR code for Numerge" />
+        <div class="url-text">https://anmol396.github.io/numeria-games/numerge.html</div>
+      </article>
+
+      <article class="qr-card">
+        <div class="qr-card-top"><span class="qr-num">#06</span><span class="qr-cat">Paths</span></div>
+        <h3>RouteRush</h3>
+        <img class="qr-img" src="qr/routerush-auto-random-v8.png" alt="QR code for RouteRush" />
+        <div class="url-text">https://anmol396.github.io/numeria-games/routerush-auto-random-v8.html</div>
+      </article>
+
+      <article class="qr-card">
+        <div class="qr-card-top"><span class="qr-num">#07</span><span class="qr-cat">Geometry</span></div>
+        <h3>Snap Symmetry</h3>
+        <img class="qr-img" src="qr/snap_symmetry.png" alt="QR code for Snap Symmetry" />
+        <div class="url-text">https://anmol396.github.io/numeria-games/snap_symmetry.html</div>
+      </article>
+
+      <article class="qr-card">
+        <div class="qr-card-top"><span class="qr-num">#08</span><span class="qr-cat">Spatial</span></div>
+        <h3>StickIt</h3>
+        <img class="qr-img" src="qr/stickit.png" alt="QR code for StickIt" />
+        <div class="url-text">https://anmol396.github.io/numeria-games/stickit.html</div>
+      </article>
+
+      <article class="qr-card">
+        <div class="qr-card-top"><span class="qr-num">#09</span><span class="qr-cat">Shapes</span></div>
+        <h3>Tangram Takeover</h3>
+        <img class="qr-img" src="qr/tangram_takeover.png" alt="QR code for Tangram Takeover" />
+        <div class="url-text">https://anmol396.github.io/numeria-games/tangram_takeover.html</div>
+      </article>
+    </section>
+  </div>
+</body>
+</html>
