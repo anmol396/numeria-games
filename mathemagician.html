@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Mind Reader – Guess My Number</title>
+  <title>MATHEMAGICIAN – Guess My Number</title>
   <style>
     :root {
       --primary: #7654D6;
@@ -729,7 +729,7 @@
 
     <!-- SCREEN 1: WELCOME SCREEN -->
     <section id="screen-welcome" class="screen active" aria-label="Welcome Screen">
-      <div class="eyebrow-tag">Binary Mind Trick</div>
+      <div class="eyebrow-tag">Mathemagician's magic</div>
 
       <div class="math-hero" aria-hidden="true">
         <div class="orbit-ring"></div>
@@ -740,15 +740,15 @@
         <div class="floating-chip chip-4">64</div>
       </div>
 
-      <h1 class="title-lg"><span class="title-gradient">MIND READER</span></h1>
-      <p class="subtitle">Think of a number. I'll discover it!</p>
+      <h1 class="title-lg"><span class="title-gradient">Mathemagician</span></h1>
+      <p class="subtitle">Think of a number. I'll calculate the magic!</p>
 
       <div class="instruction-box">
         Think of any whole number between <strong>1 and 100</strong>. Keep it secret. Don't tell anyone. I'll ask you <strong>seven questions</strong> and try to discover your number!
       </div>
 
       <button class="btn btn-primary" id="btn-start" onclick="goToThinkScreen()">
-        START THE MAGIC
+        UNLOCK THE MAGIC
       </button>
     </section>
 
@@ -783,7 +783,7 @@
         <div id="progress-fill" class="progress-fill"></div>
       </div>
 
-      <h2 class="question-prompt">Does your number appear here?</h2>
+      <h2 class="question-prompt">Is your number hiding in this grid?</h2>
       <p class="question-sub">Scan the grid carefully for your secret number.</p>
 
       <div class="number-grid-wrapper">
@@ -803,7 +803,7 @@
       <div id="reveal-loader" class="reveal-loader">
         <div class="spinner-magic"></div>
         <h2 id="loader-text" class="title-lg" style="font-size: 1.5rem; color: var(--primary);">
-          Analyzing your answers...
+          Calculating your mathematical mystery...
         </h2>
         <p style="color: var(--text-muted); margin-top: 8px; font-weight: 600;">
           Summing the hidden binary bits...
@@ -826,7 +826,7 @@
             PLAY AGAIN
           </button>
           <button class="btn btn-secondary" onclick="showExplanation()">
-            HOW DID I DO THAT?
+            REVEAL THE SECRET
           </button>
         </div>
       </div>
@@ -880,7 +880,7 @@
 
   <script>
     /**
-     * MIND READER – BINARY LOGIC
+     * MATHEMAGICIAN – BINARY LOGIC
      * Every integer from 1 to 100 can be represented in 7 bits:
      * 2^0 = 1, 2^1 = 2, 2^2 = 4, 2^3 = 8, 2^4 = 16, 2^5 = 32, 2^6 = 64.
      * Note: 1 + 2 + 4 + 8 + 16 + 32 + 64 = 127 (which covers 1 to 100 easily).
