@@ -214,6 +214,30 @@
       color: var(--accent, var(--purple));
     }
 
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-qr-btn {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card-qr-btn:hover {
+      background: var(--accent-soft, var(--purple-soft));
+      border-color: var(--accent, var(--purple));
+    }
+
     .card-cta span {
       transition: transform 0.18s ease;
     }
@@ -558,7 +582,11 @@
       <button class="modal-close" id="closeQrBtn" type="button" aria-label="Close modal">✕</button>
       <h3 id="qrModalTitle">Scan to Play</h3>
       <p>Point your camera at the QR code to open NUMERIA on mobile.</p>
-      <img class="modal-qr" src="numeria-games-qr.png" alt="Scannable QR code for https://anmol396.github.io/numeria-games/" />
+      <img class="modal-qr" id="modalQrImg" src="numeria-games-qr.png" alt="Scannable QR code for https://anmol396.github.io/numeria-games/" style="display:none;" />
+      <canvas class="modal-qr" id="modalQrCanvas" width="220" height="220"></canvas>
+      <p id="qrOfflineError" style="display:none; color: var(--coral); font-size: 0.85rem; margin-bottom: 12px;">
+        Offline: Could not load client-side QR generator. You can still copy the link below.
+      </p>
       <div class="modal-url">https://anmol396.github.io/numeria-games/</div>
       <div class="modal-actions">
         <button class="btn-secondary" id="copyUrlBtn" type="button">Copy Link</button>
@@ -567,15 +595,46 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"
+    onerror="window.qrLoadFailed = true;"></script>
   <script>
     const qrModal = document.getElementById("qrModal");
     const openQrBtn = document.getElementById("openQrBtn");
     const footerQrBtn = document.getElementById("footerQrBtn");
     const closeQrBtn = document.getElementById("closeQrBtn");
     const copyUrlBtn = document.getElementById("copyUrlBtn");
+    const modalQrCanvas = document.getElementById("modalQrCanvas");
+    const qrOfflineError = document.getElementById("qrOfflineError");
+    const qrModalTitle = document.getElementById("qrModalTitle");
+    const modalUrlEl = document.querySelector(".modal-url");
     const hubUrl = "https://anmol396.github.io/numeria-games/";
+    let currentQrUrl = hubUrl;
 
-    function openModal() {
+    function renderClientQr(url) {
+      if (window.qrLoadFailed || typeof QRCode === "undefined") {
+        modalQrCanvas.style.display = "none";
+        qrOfflineError.style.display = "block";
+        return;
+      }
+      qrOfflineError.style.display = "none";
+      modalQrCanvas.style.display = "block";
+      QRCode.toCanvas(modalQrCanvas, url, {
+        width: 196,
+        margin: 1,
+        color: { dark: "#2D2A32", light: "#FFFFFF" }
+      }, (err) => {
+        if (err) {
+          modalQrCanvas.style.display = "none";
+          qrOfflineError.style.display = "block";
+        }
+      });
+    }
+
+    function openModal(url = hubUrl, title = "Scan to Play") {
+      currentQrUrl = url;
+      qrModalTitle.textContent = title;
+      modalUrlEl.textContent = url;
+      renderClientQr(url);
       qrModal.classList.add("open");
     }
 
@@ -583,8 +642,32 @@
       qrModal.classList.remove("open");
     }
 
-    openQrBtn.addEventListener("click", openModal);
-    footerQrBtn.addEventListener("click", openModal);
+    openQrBtn.addEventListener("click", () => openModal(hubUrl, "Scan to Play — Hub"));
+    footerQrBtn.addEventListener("click", () => openModal(hubUrl, "Scan to Play — Hub"));
+
+    document.querySelectorAll(".game-card").forEach((card) => {
+      const href = card.getAttribute("href");
+      const title = card.querySelector(".card-title")?.textContent || "Game";
+      const cta = card.querySelector(".card-cta");
+      if (cta && href) {
+        const footer = document.createElement("div");
+        footer.className = "card-footer";
+        cta.parentNode.insertBefore(footer, cta);
+        footer.appendChild(cta);
+
+        const qrBtn = document.createElement("button");
+        qrBtn.type = "button";
+        qrBtn.className = "card-qr-btn";
+        qrBtn.textContent = "QR";
+        qrBtn.title = `QR code for ${title}`;
+        qrBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          openModal(hubUrl + href, `Scan to Play — ${title}`);
+        });
+        footer.appendChild(qrBtn);
+      }
+    });
     closeQrBtn.addEventListener("click", closeModal);
 
     qrModal.addEventListener("click", (e) => {
@@ -599,7 +682,7 @@
 
     copyUrlBtn.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(hubUrl);
+        await navigator.clipboard.writeText(currentQrUrl);
         copyUrlBtn.textContent = "Copied!";
         setTimeout(() => {
           copyUrlBtn.textContent = "Copy Link";

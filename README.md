@@ -19,3 +19,5 @@ A collection of 9 standalone HTML math, logic, and spatial puzzle games, playabl
 ## Share / QR Code
 
 Scan `numeria-games-qr.png` (or use the **Share / QR Code** button in `index.html`) to open the hub on any device.
+
+> **Note:** Editing any of the game HTML files does not require regenerating the QR code, as it points to the hub URL (`https://anmol396.github.io/numeria-games/`).
