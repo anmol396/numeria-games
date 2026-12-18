@@ -582,59 +582,36 @@
       <button class="modal-close" id="closeQrBtn" type="button" aria-label="Close modal">✕</button>
       <h3 id="qrModalTitle">Scan to Play</h3>
       <p>Point your camera at the QR code to open NUMERIA on mobile.</p>
-      <img class="modal-qr" id="modalQrImg" src="numeria-games-qr.png" alt="Scannable QR code for https://anmol396.github.io/numeria-games/" style="display:none;" />
-      <canvas class="modal-qr" id="modalQrCanvas" width="220" height="220"></canvas>
-      <p id="qrOfflineError" style="display:none; color: var(--coral); font-size: 0.85rem; margin-bottom: 12px;">
-        Offline: Could not load client-side QR generator. You can still copy the link below.
-      </p>
+      <img class="modal-qr" id="modalQrImg" src="numeria-games-qr.png" alt="Scannable QR code" />
       <div class="modal-url">https://anmol396.github.io/numeria-games/</div>
       <div class="modal-actions">
         <button class="btn-secondary" id="copyUrlBtn" type="button">Copy Link</button>
-        <a class="btn-secondary" href="numeria-games-qr.png" download="numeria-games-qr.png">Download PNG</a>
+        <a class="btn-secondary" id="downloadQrLink" href="numeria-games-qr.png" download="numeria-games-qr.png">Download PNG</a>
       </div>
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"
-    onerror="window.qrLoadFailed = true;"></script>
   <script>
     const qrModal = document.getElementById("qrModal");
     const openQrBtn = document.getElementById("openQrBtn");
     const footerQrBtn = document.getElementById("footerQrBtn");
     const closeQrBtn = document.getElementById("closeQrBtn");
     const copyUrlBtn = document.getElementById("copyUrlBtn");
-    const modalQrCanvas = document.getElementById("modalQrCanvas");
-    const qrOfflineError = document.getElementById("qrOfflineError");
+    const modalQrImg = document.getElementById("modalQrImg");
+    const downloadQrLink = document.getElementById("downloadQrLink");
     const qrModalTitle = document.getElementById("qrModalTitle");
     const modalUrlEl = document.querySelector(".modal-url");
     const hubUrl = "https://anmol396.github.io/numeria-games/";
     let currentQrUrl = hubUrl;
 
-    function renderClientQr(url) {
-      if (window.qrLoadFailed || typeof QRCode === "undefined") {
-        modalQrCanvas.style.display = "none";
-        qrOfflineError.style.display = "block";
-        return;
-      }
-      qrOfflineError.style.display = "none";
-      modalQrCanvas.style.display = "block";
-      QRCode.toCanvas(modalQrCanvas, url, {
-        width: 196,
-        margin: 1,
-        color: { dark: "#2D2A32", light: "#FFFFFF" }
-      }, (err) => {
-        if (err) {
-          modalQrCanvas.style.display = "none";
-          qrOfflineError.style.display = "block";
-        }
-      });
-    }
-
-    function openModal(url = hubUrl, title = "Scan to Play") {
+    function openModal(url = hubUrl, title = "Scan to Play — Hub", qrSrc = "numeria-games-qr.png") {
       currentQrUrl = url;
       qrModalTitle.textContent = title;
       modalUrlEl.textContent = url;
-      renderClientQr(url);
+      modalQrImg.src = qrSrc;
+      modalQrImg.alt = `Scannable QR code for ${url}`;
+      downloadQrLink.href = qrSrc;
+      downloadQrLink.download = qrSrc.split("/").pop();
       qrModal.classList.add("open");
     }
 
@@ -642,8 +619,8 @@
       qrModal.classList.remove("open");
     }
 
-    openQrBtn.addEventListener("click", () => openModal(hubUrl, "Scan to Play — Hub"));
-    footerQrBtn.addEventListener("click", () => openModal(hubUrl, "Scan to Play — Hub"));
+    openQrBtn.addEventListener("click", () => openModal(hubUrl, "Scan to Play — Hub", "numeria-games-qr.png"));
+    footerQrBtn.addEventListener("click", () => openModal(hubUrl, "Scan to Play — Hub", "numeria-games-qr.png"));
 
     document.querySelectorAll(".game-card").forEach((card) => {
       const href = card.getAttribute("href");
@@ -660,10 +637,11 @@
         qrBtn.className = "card-qr-btn";
         qrBtn.textContent = "QR";
         qrBtn.title = `QR code for ${title}`;
+        const qrPath = "qr/" + href.replace(".html", ".png");
         qrBtn.addEventListener("click", (e) => {
           e.preventDefault();
           e.stopPropagation();
-          openModal(hubUrl + href, `Scan to Play — ${title}`);
+          openModal(hubUrl + href, `Scan to Play — ${title}`, qrPath);
         });
         footer.appendChild(qrBtn);
       }
