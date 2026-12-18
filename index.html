@@ -425,15 +425,26 @@
     }
 
     @media (max-width: 600px) {
+      .container {
+        padding: 16px 14px 36px;
+      }
       header {
-        padding: 20px;
+        padding: 18px;
+        border-radius: 20px;
+        margin-bottom: 22px;
+        gap: 14px;
+      }
+      .games-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .game-card {
+        padding: 18px;
+        border-radius: 18px;
       }
       .share-btn {
         width: 100%;
         justify-content: center;
-      }
-      footer {
-        padding: 20px;
       }
     }
   </style>
@@ -446,14 +457,9 @@
         <h1>NUMERIA — Math Games Hub</h1>
         <p class="tagline">Playful logic, number sense, and geometry challenges — ready on any screen.</p>
       </div>
-      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-        <button class="footer-qr-preview" id="headerQrPreview" type="button" aria-label="Open Hub QR Code">
-          <img src="numeria-games-qr.png" alt="QR code for Numeria Math Games Hub" />
-        </button>
-        <button class="share-btn" id="openQrBtn" type="button" aria-haspopup="dialog">
-          <span>📱</span> Share / QR Code
-        </button>
-      </div>
+      <button class="share-btn" id="openQrBtn" type="button" aria-haspopup="dialog">
+        <span>📱</span> Share / QR Code
+      </button>
     </header>
 
     <main class="games-grid">
@@ -585,7 +591,6 @@
   <script>
     const qrModal = document.getElementById("qrModal");
     const openQrBtn = document.getElementById("openQrBtn");
-    const headerQrPreview = document.getElementById("headerQrPreview");
     const closeQrBtn = document.getElementById("closeQrBtn");
     const copyUrlBtn = document.getElementById("copyUrlBtn");
     const modalQrImg = document.getElementById("modalQrImg");
@@ -611,7 +616,6 @@
     }
 
     openQrBtn.addEventListener("click", () => openModal(hubUrl, "Scan to Play — Hub", "numeria-games-qr.png"));
-    headerQrPreview.addEventListener("click", () => openModal(hubUrl, "Scan to Play — Hub", "numeria-games-qr.png"));
 
     document.querySelectorAll(".game-card").forEach((card) => {
       const href = card.getAttribute("href");
