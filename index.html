@@ -457,9 +457,6 @@
         <h1>NUMERIA — Math Games Hub</h1>
         <p class="tagline">Playful logic, number sense, and geometry challenges — ready on any screen.</p>
       </div>
-      <button class="share-btn" id="openQrBtn" type="button" aria-haspopup="dialog">
-        <span>📱</span> Share / QR Code
-      </button>
     </header>
 
     <main class="games-grid">
@@ -590,7 +587,6 @@
 
   <script>
     const qrModal = document.getElementById("qrModal");
-    const openQrBtn = document.getElementById("openQrBtn");
     const closeQrBtn = document.getElementById("closeQrBtn");
     const copyUrlBtn = document.getElementById("copyUrlBtn");
     const modalQrImg = document.getElementById("modalQrImg");
@@ -614,8 +610,6 @@
     function closeModal() {
       qrModal.classList.remove("open");
     }
-
-    openQrBtn.addEventListener("click", () => openModal(hubUrl, "Scan to Play — Hub", "numeria-games-qr.png"));
 
     document.querySelectorAll(".game-card").forEach((card) => {
       const href = card.getAttribute("href");
