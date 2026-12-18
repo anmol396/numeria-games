@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TARGET X – Four Numbers. One Target. Can You Make It?</title>
+  <style>
+    :root {
+      --bg: #F8FAFF;
+      --surface: #FFFFFF;
+      --surface-soft: #F2F5FF;
+      --purple: #7654D6;
+      --purple-dark: #5635B4;
+      --purple-soft: #EFEAFE;
+      --sky: #48A9E8;
+      --sky-soft: #E5F4FF;
+      --yellow: #FFD45C;
+      --yellow-soft: #FFF6D6;
+      --mint: #65CBA0;
+      --mint-dark: #3CA377;
+      --mint-soft: #E6F9F0;
+      --coral: #FF8290;
+      --coral-dark: #D85665;
+      --coral-soft: #FFEBEF;
+      --text: #24243A;
+      --muted: #5A5A76;
+      --border: #E0E6F7;
+      --shadow: 0 20px 44px -14px rgba(86, 53, 180, 0.14), 0 4px 12px rgba(36, 36, 58, 0.04);
+      --shadow-sm: 0 6px 14px rgba(36, 36, 58, 0.06);
+      --radius: 24px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(72, 169, 232, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(255, 212, 92, 0.24) 0%, transparent 40%),
+        radial-gradient(circle at 86% 90%, rgba(101, 203, 160, 0.18) 0%, transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(255, 130, 144, 0.16) 0%, transparent 40%);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: max(12px, env(safe-area-inset-top)) 12px max(24px, env(safe-area-inset-bottom));
+      line-height: 1.45;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 660px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .screen {
+      display: none;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 16px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .screen::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--purple), var(--sky), var(--yellow), var(--mint), var(--coral));
+    }
+
+    .screen.active {
+      display: block;
+      animation: screenIn 0.34s var(--ease) forwards;
+    }
+
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .text-center { text-align: center; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 15px;
+      padding: 12px 15px;
+      min-height: 46px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s var(--ease), box-shadow 0.16s ease, background-color 0.16s ease, opacity 0.16s ease;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .btn:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn:active:not(:disabled) { transform: translateY(1px) scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+    .btn-block { width: 100%; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--purple) 0%, #8A69EB 100%);
+      color: #FFFFFF;
+      box-shadow: 0 10px 22px rgba(118, 84, 214, 0.28);
+    }
+
+    .btn-secondary {
+      background: #F2F5FF;
+      color: var(--purple-dark);
+      border: 1.5px solid #D6DCF7;
+    }
+
+    .btn-mint {
+      background: linear-gradient(135deg, #4AC08E, var(--mint));
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px rgba(101, 203, 160, 0.32);
+    }
+
+    .btn-coral {
+      background: linear-gradient(135deg, #EF6B7A, var(--coral));
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px rgba(255, 130, 144, 0.3);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      border-radius: 11px;
+    }
+
+    /* Welcome Screen */
+    .hero-title {
+      font-size: clamp(2.4rem, 9vw, 3.4rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.04;
+      background: linear-gradient(125deg, var(--purple) 15%, var(--sky) 85%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 3.8vw, 1.2rem);
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .welcome-visual {
+      background: linear-gradient(135deg, #F5F8FF 0%, #FFFDF4 100%);
+      border: 2px solid #DCE3F6;
+      border-radius: 22px;
+      padding: 16px 12px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .floating-ops {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .op-chip {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      font-weight: 900;
+      animation: floatOp 3s ease-in-out infinite;
+    }
+
+    .op-chip:nth-child(1) { background: var(--sky-soft); color: #196CA6; }
+    .op-chip:nth-child(2) { background: var(--coral-soft); color: var(--coral-dark); animation-delay: -0.75s; }
+    .op-chip:nth-child(3) { background: var(--mint-soft); color: var(--mint-dark); animation-delay: -1.5s; }
+    .op-chip:nth-child(4) { background: var(--yellow-soft); color: #825900; animation-delay: -2.25s; }
+
+    @keyframes floatOp {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .welcome-tiles-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .demo-num-tile {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 2px solid #CFD8F2;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--purple-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .target-callout {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--purple), var(--sky));
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 8px 18px;
+      border-radius: 99px;
+      box-shadow: 0 8px 18px rgba(118, 84, 214, 0.25);
+    }
+
+    .welcome-intro {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      max-width: 480px;
+      margin: 0 auto 14px;
+    }
+
+    .best-pill {
+      display: inline-block;
+      background: var(--yellow-soft);
+      border: 1.5px solid #F6DC87;
+      color: #7D5600;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 99px;
+      margin-bottom: 14px;
+    }
+
+    /* Main Game Header & HUD */
+    .game-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mark {
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      background: linear-gradient(125deg, var(--purple), var(--sky));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .hud-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .hud-cell {
+      background: #F6F8FF;
+      border: 1.5px solid #E1E7F8;
+      border-radius: 13px;
+      padding: 7px 5px;
+      text-align: center;
+    }
+
+    .hud-label {
+      font-size: 0.64rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .hud-val {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--text);
+      margin-top: 1px;
+    }
+
+    .round-progress-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #F7F9FF;
+      border: 1.5px solid #E2E8F8;
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+    }
+
+    .prog-circle {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2.5px solid var(--purple);
+      background: #FFFFFF;
+      transition: transform 0.24s var(--ease), background-color 0.24s ease;
+    }
+
+    .prog-circle.done {
+      background: var(--mint);
+      border-color: var(--mint-dark);
+      transform: scale(1.12);
+    }
+
+    .prog-circle.active {
+      box-shadow: 0 0 0 4px rgba(118, 84, 214, 0.2);
+    }
+
+    /* Target Hero Display */
+    .target-hero-box {
+      background: linear-gradient(135deg, #F3F0FF 0%, #ECF7FF 100%);
+      border: 2px solid #D5CDF7;
+      border-radius: 22px;
+      padding: 14px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .target-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--purple-dark);
+    }
+
+    .target-number {
+      font-size: clamp(2.4rem, 9vw, 3.3rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    /* Given Number Tiles */
+    .numbers-tray {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .num-tile {
+      min-height: 62px;
+      border-radius: 18px;
+      border: 2px solid #CFD8F2;
+      background: #FFFFFF;
+      color: var(--text);
+      font-family: inherit;
+      font-size: clamp(1.3rem, 5vw, 1.7rem);
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s var(--ease), background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .num-tile:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--purple);
+    }
+
+    .num-tile.selected {
+      background: var(--purple);
+      color: #FFFFFF;
+      border-color: var(--purple-dark);
+      transform: scale(1.04);
+    }
+
+    .num-tile.used {
+      background: #EEF2FB;
+      color: #9AA3BE;
+      border-color: #DCE2F2;
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    /* Operator Buttons */
+    .ops-tray {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .op-btn {
+      min-height: 52px;
+      border-radius: 16px;
+      border: 2px solid #D6DCF5;
+      background: #F7F9FF;
+      color: var(--purple-dark);
+      font-family: inherit;
+      font-size: 1.45rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.12s var(--ease), background-color 0.14s ease, border-color 0.14s ease;
+      touch-action: manipulation;
+    }
+
+    .op-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: var(--purple-soft);
+      border-color: var(--purple);
+    }
+
+    .op-btn:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .op-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    /* Expression Builder Area */
+    .expr-box {
+      min-height: 62px;
+      background: #F6F8FF;
+      border: 2px solid #DCE3F6;
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      font-size: clamp(1.15rem, 4.4vw, 1.5rem);
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .expr-placeholder {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .expr-token-num {
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+      border: 1.5px solid #CBBBF7;
+      border-radius: 10px;
+      padding: 2px 9px;
+      animation: tokenPop 0.16s var(--ease);
+    }
+
+    .expr-token-op {
+      background: var(--sky-soft);
+      color: #166399;
+      border: 1.5px solid #B5DDF8;
+      border-radius: 10px;
+      padding: 2px 8px;
+      animation: tokenPop 0.16s var(--ease);
+    }
+
+    @keyframes tokenPop {
+      from { transform: scale(0.82); opacity: 0.4; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .feedback-msg {
+      min-height: 42px;
+      border-radius: 14px;
+      background: #F5F7FF;
+      border: 1.5px solid #E0E6F7;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .feedback-msg.error {
+      background: var(--coral-soft);
+      border-color: #F7BDC5;
+      color: var(--coral-dark);
+    }
+
+    .feedback-msg.hint {
+      background: var(--purple-soft);
+      border-color: #C9B9F7;
+      color: var(--purple-dark);
+    }
+
+    .success-card {
+      display: none;
+      background: linear-gradient(135deg, #E6F9F0 0%, #EEF8FF 100%);
+      border: 2px solid #8DDFBA;
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      text-align: center;
+      animation: screenIn 0.25s var(--ease);
+    }
+
+    .success-card.active {
+      display: block;
+    }
+
+    .success-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #176E48;
+    }
+
+    .success-sub {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .builder-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1.4fr;
+      gap: 8px;
+    }
+
+    /* Round & Final Summary Screens */
+    .summary-badge {
+      display: inline-block;
+      background: var(--mint-soft);
+      border: 1.5px solid #96E0BE;
+      color: #18704A;
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+
+    .summary-title {
+      font-size: clamp(1.6rem, 6vw, 2.25rem);
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .stat-box {
+      background: #F6F8FF;
+      border: 1.5px solid #E1E7F8;
+      border-radius: 16px;
+      padding: 11px 13px;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .stat-val {
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .stack-btns {
+      display: grid;
+      gap: 9px;
+    }
+
+    @media (max-width: 500px) {
+      .screen {
+        padding: 18px 12px;
+        border-radius: 20px;
+      }
+      .hud-strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .builder-actions {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <!-- WELCOME SCREEN -->
+    <section id="screen-welcome" class="screen active text-center" aria-label="Welcome to TARGET X">
+      <h1 class="hero-title">TARGET X</h1>
+      <p class="hero-tagline">Four Numbers. One Target. Can You Make It?</p>
+
+      <div class="welcome-visual" aria-hidden="true">
+        <div class="floating-ops">
+          <span class="op-chip">+</span>
+          <span class="op-chip">−</span>
+          <span class="op-chip">×</span>
+          <span class="op-chip">÷</span>
+        </div>
+        <div class="welcome-tiles-row">
+          <div class="demo-num-tile">3</div>
+          <div class="demo-num-tile">5</div>
+          <div class="demo-num-tile">8</div>
+          <div class="demo-num-tile">10</div>
+        </div>
+        <div class="target-callout">TARGET: 24</div>
+      </div>
+
+      <p class="welcome-intro">
+        Four numbers. One target. Use your mathematical creativity to find the answer!
+      </p>
+
+      <div class="best-pill">
+        Best Score: <span id="welcomeBestScore">0</span>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block" id="btnPlayNow">
+        PLAY NOW
+      </button>
+    </section>
+
+    <!-- MAIN GAME SCREEN -->
+    <section id="screen-game" class="screen" aria-label="TARGET X Gameplay">
+      <div class="game-header">
+        <div class="brand-mark">TARGET X</div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="btnRestartSession">RESTART</button>
+          <button type="button" class="btn btn-coral btn-sm" id="btnFinishGame">FINISH</button>
+        </div>
+      </div>
+
+      <div class="hud-strip">
+        <div class="hud-cell">
+          <div class="hud-label">Score</div>
+          <div class="hud-val" id="hudScore">0</div>
+        </div>
+        <div class="hud-cell">
+          <div class="hud-label">Solved</div>
+          <div class="hud-val" id="hudSolved">0</div>
+        </div>
+        <div class="hud-cell">
+          <div class="hud-label">Streak</div>
+          <div class="hud-val" id="hudStreak">0</div>
+        </div>
+        <div class="hud-cell">
+          <div class="hud-label">Hints</div>
+          <div class="hud-val" id="hudHints">0</div>
+        </div>
+        <div class="hud-cell">
+          <div class="hud-label">Best</div>
+          <div class="hud-val" id="hudBest">0</div>
+        </div>
+      </div>
+
+      <div class="round-progress-bar" aria-label="Round progress">
+        <div class="prog-circle active" id="progDot0"></div>
+        <div class="prog-circle" id="progDot1"></div>
+        <div class="prog-circle" id="progDot2"></div>
+        <div class="prog-circle" id="progDot3"></div>
+        <div class="prog-circle" id="progDot4"></div>
+      </div>
+
+      <div class="target-hero-box">
+        <div class="target-eyebrow">Target Number</div>
+        <div class="target-number" id="targetNumberDisplay">24</div>
+      </div>
+
+      <div class="numbers-tray" id="numbersTray" role="group" aria-label="Four given numbers"></div>
+
+      <div class="ops-tray" role="group" aria-label="Mathematical operators">
+        <button type="button" class="op-btn" data-op="+">+</button>
+        <button type="button" class="op-btn" data-op="-">−</button>
+        <button type="button" class="op-btn" data-op="*">×</button>
+        <button type="button" class="op-btn" data-op="/">÷</button>
+      </div>
+
+      <div class="expr-box" id="exprBox" aria-live="polite">
+        <span class="expr-placeholder">Tap a number, pick an operator, and use all 4 numbers once.</span>
+      </div>
+
+      <div id="successCard" class="success-card" aria-live="polite">
+        <div class="success-title">TARGET HIT!</div>
+        <div class="success-sub" id="successDetail"></div>
+      </div>
+
+      <div class="feedback-msg" id="feedbackMsg" role="status" aria-live="polite">
+        Follow standard order of operations (× and ÷ before + and −).
+      </div>
+
+      <div class="builder-actions">
+        <button type="button" class="btn btn-secondary" id="btnUndo">UNDO</button>
+        <button type="button" class="btn btn-secondary" id="btnClear">CLEAR</button>
+        <button type="button" class="btn btn-secondary" id="btnHint">HINT</button>
+        <button type="button" class="btn btn-mint" id="btnSubmit">SUBMIT</button>
+      </div>
+    </section>
+
+    <!-- ROUND COMPLETION SCREEN -->
+    <section id="screen-round" class="screen text-center" aria-label="Round Complete">
+      <div class="summary-badge">Round Complete</div>
+      <h2 class="summary-title">FANTASTIC! YOU HIT THE TARGET!</h2>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Puzzles Completed</div>
+          <div class="stat-val">5 / 5</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Round Score</div>
+          <div class="stat-val" id="roundScoreVal">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Overall Score</div>
+          <div class="stat-val" id="roundOverallVal">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Correct Answers</div>
+          <div class="stat-val" id="roundCorrectVal">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Hints Used</div>
+          <div class="stat-val" id="roundHintsVal">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Accuracy</div>
+          <div class="stat-val" id="roundAccuracyVal">100%</div>
+        </div>
+      </div>
+
+      <div class="stack-btns">
+        <button type="button" class="btn btn-primary btn-block" id="btnContinueRound">
+          CONTINUE
+        </button>
+        <button type="button" class="btn btn-secondary btn-block" id="btnFinishFromRound">
+          FINISH GAME
+        </button>
+      </div>
+    </section>
+
+    <!-- FINAL RESULTS SCREEN -->
+    <section id="screen-results" class="screen text-center" aria-label="Final Results">
+      <div class="summary-badge">Session Summary</div>
+      <h2 class="summary-title">YOUR TARGET X RESULTS</h2>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Total Puzzles Solved</div>
+          <div class="stat-val" id="resSolved">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Total Score</div>
+          <div class="stat-val" id="resScore">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Highest Streak</div>
+          <div class="stat-val" id="resStreak">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Average Solving Time</div>
+          <div class="stat-val" id="resAvgTime">0.0s</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Accuracy</div>
+          <div class="stat-val" id="resAccuracy">0%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Best Score</div>
+          <div class="stat-val" id="resBest">0</div>
+        </div>
+      </div>
+
+      <div class="stack-btns">
+        <button type="button" class="btn btn-primary btn-block" id="btnPlayAgain">
+          PLAY AGAIN
+        </button>
+        <button type="button" class="btn btn-secondary btn-block" id="btnBackHome">
+          BACK TO HOME
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+       * 1. EXACT RATIONAL ARITHMETIC & PRECEDENCE EVALUATOR (NO EVAL)
+       * =================================================================== */
+      function gcdBig(a, b) {
+        let x = a < 0n ? -a : a;
+        let y = b < 0n ? -b : b;
+        while (y !== 0n) {
+          const t = x % y;
+          x = y;
+          y = t;
+        }
+        return x === 0n ? 1n : x;
+      }
+
+      function makeFrac(num, den = 1n) {
+        if (den === 0n) return null;
+        if (den < 0n) {
+          num = -num;
+          den = -den;
+        }
+        const g = gcdBig(num, den);
+        return { n: num / g, d: den / g };
+      }
+
+      function addFrac(a, b) {
+        return makeFrac(a.n * b.d + b.n * a.d, a.d * b.d);
+      }
+
+      function subFrac(a, b) {
+        return makeFrac(a.n * b.d - b.n * a.d, a.d * b.d);
+      }
+
+      function mulFrac(a, b) {
+        return makeFrac(a.n * b.n, a.d * b.d);
+      }
+
+      function divFrac(a, b) {
+        if (b.n === 0n) return null; // Division by zero forbidden
+        return makeFrac(a.n * b.d, a.d * b.n);
+      }
+
+      function isExactIntegerEqual(frac, targetInt) {
+        if (!frac || frac.d !== 1n) return false;
+        return frac.n === BigInt(targetInt);
+      }
+
+      /**
+       * Evaluates an expression sequence of tokens:
+       * [ { type: 'num', value: n, tileIdx: i }, { type: 'op', op: '+'|'-'|'*'|'/' }, ... ]
+       * Enforces strict alternating structure: 4 numbers and 3 operators, no parentheses.
+       * Respects operator precedence: * and / before + and -.
+       */
+      function evaluateTokens(tokens) {
+        if (!Array.isArray(tokens) || tokens.length !== 7) {
+          return { ok: false, reason: 'Use all 4 numbers and 3 operators.' };
+        }
+
+        const nums = [];
+        const ops = [];
+        for (let i = 0; i < tokens.length; i++) {
+          const t = tokens[i];
+          if (i % 2 === 0) {
+            if (!t || t.type !== 'num' || typeof t.value !== 'number') {
+              return { ok: false, reason: 'Invalid expression structure.' };
+            }
+            nums.push(makeFrac(BigInt(t.value), 1n));
+          } else {
+            if (!t || t.type !== 'op' || !['+', '-', '*', '/'].includes(t.op)) {
+              return { ok: false, reason: 'Invalid operator.' };
+            }
+            ops.push(t.op);
+          }
+        }
+
+        if (nums.length !== 4 || ops.length !== 3) {
+          return { ok: false, reason: 'Expression must contain 4 numbers and 3 operators.' };
+        }
+
+        // Pass 1: * and /
+        const passNums = [nums[0]];
+        const passOps = [];
+        for (let i = 0; i < ops.length; i++) {
+          const op = ops[i];
+          const right = nums[i + 1];
+          if (op === '*' || op === '/') {
+            const left = passNums.pop();
+            const res = op === '*' ? mulFrac(left, right) : divFrac(left, right);
+            if (!res) {
+              return { ok: false, reason: 'Division by zero is not allowed.' };
+            }
+            passNums.push(res);
+          } else {
+            passOps.push(op);
+            passNums.push(right);
+          }
+        }
+
+        // Pass 2: + and -
+        let acc = passNums[0];
+        for (let i = 0; i < passOps.length; i++) {
+          const op = passOps[i];
+          const right = passNums[i + 1];
+          acc = op === '+' ? addFrac(acc, right) : subFrac(acc, right);
+        }
+
+        return { ok: true, value: acc };
+      }
+
+      /* =====================================================================
+       * 2. SOLVER & GRADUAL EASY -> MEDIUM PUZZLE GENERATOR
+       * =================================================================== */
+      const OPS_LIST = ['+', '-', '*', '/'];
+
+      function formatOpSymbol(op) {
+        if (op === '*') return '×';
+        if (op === '/') return '÷';
+        if (op === '-') return '−';
+        return '+';
+      }
+
+      function formatTokensDisplay(tokens) {
+        return tokens
+          .map(t => (t.type === 'num' ? String(t.value) : formatOpSymbol(t.op)))
+          .join(' ');
+      }
+
+      function permuteArray(arr) {
+        const out = [];
+        const used = new Array(arr.length).fill(false);
+        function dfs(path) {
+          if (path.length === arr.length) {
+            out.push(path.slice());
+            return;
+          }
+          for (let i = 0; i < arr.length; i++) {
+            if (used[i]) continue;
+            used[i] = true;
+            path.push(arr[i]);
+            dfs(path);
+            path.pop();
+            used[i] = false;
+          }
+        }
+        dfs([]);
+        return out;
+      }
+
+      /**
+       * Finds one valid bracketless 4-number, 3-operator expression matching target.
+       */
+      function solveBracketless(numbers, target, allowedOps = OPS_LIST) {
+        const numPerms = permuteArray(numbers);
+        for (const p of numPerms) {
+          for (const op1 of allowedOps) {
+            for (const op2 of allowedOps) {
+              for (const op3 of allowedOps) {
+                const candidate = [
+                  { type: 'num', value: p[0], tileIdx: 0 },
+                  { type: 'op', op: op1 },
+                  { type: 'num', value: p[1], tileIdx: 1 },
+                  { type: 'op', op: op2 },
+                  { type: 'num', value: p[2], tileIdx: 2 },
+                  { type: 'op', op: op3 },
+                  { type: 'num', value: p[3], tileIdx: 3 }
+                ];
+                const ev = evaluateTokens(candidate);
+                if (ev.ok && isExactIntegerEqual(ev.value, target)) {
+                  return candidate;
+                }
+              }
+            }
+          }
+        }
+        return null;
+      }
+
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function shuffleInPlace(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      /**
+       * Smooth progression across rounds:
+       * round 1-2: easy (1..9, mostly +,-,* , small targets)
+       * round 3-4: transition (2..12, all 4 ops, moderate targets)
+       * round 5+:  medium (2..15, all 4 ops including clean division, richer targets)
+       */
+      function getProgressionProfile(roundNum) {
+        const t = Math.min(1, Math.max(0, (roundNum - 1) / 5));
+        const minNum = t < 0.35 ? 1 : 2;
+        const maxNum = Math.round(9 + t * 6); // 9 -> 15
+        const targetMin = Math.round(6 + t * 14); // 6 -> 20
+        const targetMax = Math.round(28 + t * 47); // 28 -> 75
+        const allowedOps = t < 0.25 ? ['+', '-', '*'] : ['+', '-', '*', '/'];
+        return { minNum, maxNum, targetMin, targetMax, allowedOps, t };
+      }
+
+      function buildHintsForPuzzle(puzzle) {
+        const sol = puzzle.solution;
+        const opsUsed = sol.filter(x => x.type === 'op').map(x => formatOpSymbol(x.op));
+        const uniqueOps = Array.from(new Set(opsUsed));
+
+        const h1 = uniqueOps.length === 1
+          ? `Try using ${uniqueOps[0]} across the numbers to build toward ${puzzle.target}.`
+          : `Combine ${uniqueOps.slice(0, 2).join(' and ')} carefully—remember × and ÷ happen before + and −.`;
+
+        // Find a multiplication or division pair in the verified solution if present
+        let h2 = `Start with ${sol[0].value} ${formatOpSymbol(sol[1].op)} ${sol[2].value} or group two numbers to get close to ${puzzle.target}.`;
+        for (let i = 1; i < sol.length - 1; i += 2) {
+          if (sol[i].op === '*' || sol[i].op === '/') {
+            h2 = `Try evaluating ${sol[i - 1].value} ${formatOpSymbol(sol[i].op)} ${sol[i + 1].value} first.`;
+            break;
+          }
+        }
+
+        const h3 = `Solution: ${formatTokensDisplay(sol)} = ${puzzle.target}`;
+        return [h1, h2, h3];
+      }
+
+      function generateVerifiedPuzzle(roundNum, usedSignatures) {
+        const prof = getProgressionProfile(roundNum);
+
+        for (let attempt = 0; attempt < 260; attempt++) {
+          const nums = [
+            randInt(prof.minNum, prof.maxNum),
+            randInt(prof.minNum, prof.maxNum),
+            randInt(prof.minNum, prof.maxNum),
+            randInt(prof.minNum, prof.maxNum)
+          ];
+
+          // Pick a target derived from a valid expression so puzzles stay genuinely solvable
+          const basePerm = shuffleInPlace(nums.slice());
+          const op1 = prof.allowedOps[randInt(0, prof.allowedOps.length - 1)];
+          const op2 = prof.allowedOps[randInt(0, prof.allowedOps.length - 1)];
+          const op3 = prof.allowedOps[randInt(0, prof.allowedOps.length - 1)];
+
+          const sampleExpr = [
+            { type: 'num', value: basePerm[0], tileIdx: 0 },
+            { type: 'op', op: op1 },
+            { type: 'num', value: basePerm[1], tileIdx: 1 },
+            { type: 'op', op: op2 },
+            { type: 'num', value: basePerm[2], tileIdx: 2 },
+            { type: 'op', op: op3 },
+            { type: 'num', value: basePerm[3], tileIdx: 3 }
+          ];
+
+          const ev = evaluateTokens(sampleExpr);
+          if (!ev.ok || ev.value.d !== 1n) continue;
+
+          const targetVal = Number(ev.value.n);
+          if (targetVal < prof.targetMin || targetVal > prof.targetMax) continue;
+
+          const solvedExpr = solveBracketless(nums, targetVal, prof.allowedOps);
+          if (!solvedExpr) continue;
+
+          const displayNums = shuffleInPlace(nums.slice());
+          const sig = `${displayNums.slice().sort((a, b) => a - b).join(',')}->${targetVal}`;
+          if (usedSignatures.has(sig)) continue;
+
+          const puz = {
+            id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            sig,
+            numbers: displayNums,
+            target: targetVal,
+            solution: solvedExpr
+          };
+          puz.hints = buildHintsForPuzzle(puz);
+          return puz;
+        }
+
+        // Guaranteed fallback puzzle
+        const fallbackNums = shuffleInPlace([3, 5, 8, 10]);
+        const fallbackTarget = 24;
+        const fallbackSol = solveBracketless(fallbackNums, fallbackTarget, OPS_LIST) || [
+          { type: 'num', value: 8 },
+          { type: 'op', op: '*' },
+          { type: 'num', value: 3 },
+          { type: 'op', op: '+' },
+          { type: 'num', value: 10 },
+          { type: 'op', op: '-' },
+          { type: 'num', value: 10 }
+        ];
+        const fb = {
+          id: `fb_${Date.now()}`,
+          sig: `3,5,8,10->24_${Math.random()}`,
+          numbers: fallbackNums,
+          target: fallbackTarget,
+          solution: fallbackSol
+        };
+        fb.hints = buildHintsForPuzzle(fb);
+        return fb;
+      }
+
+      /* =====================================================================
+       * 3. LOCALSTORAGE PERSISTENCE & SESSION STATE
+       * =================================================================== */
+      const STORAGE_KEYS = {
+        bestScore: 'targetx_best_score_v1',
+        seenSigs: 'targetx_seen_sigs_v1',
+        totalSolved: 'targetx_total_solved_v1',
+        roundProg: 'targetx_round_prog_v1'
+      };
+
+      function readInt(key, def = 0) {
+        try {
+          const n = Number(localStorage.getItem(key));
+          return Number.isFinite(n) && n >= 0 ? n : def;
+        } catch (e) {
+          return def;
+        }
+      }
+
+      function readSeenSigs() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.seenSigs);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveSeenSigs(sigs) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.seenSigs, JSON.stringify(sigs.slice(-250)));
+        } catch (e) {}
+      }
+
+      function saveBestScore(val) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.bestScore, String(val));
+        } catch (e) {}
+      }
+
+      function saveTotalSolved(val) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.totalSolved, String(val));
+        } catch (e) {}
+      }
+
+      const state = {
+        roundNumber: 1,
+        roundPuzzles: [],
+        questionIndex: 0, // 0..4
+        usedTileIndices: [],
+        selectedTileIdx: null,
+        exprTokens: [], // alternating { type: 'num', value, tileIdx } and { type: 'op', op }
+        hintStage: 0, // 0..3
+        score: 0,
+        roundScore: 0,
+        totalSolved: 0,
+        roundCorrect: 0,
+        streak: 0,
+        bestStreak: 0,
+        hintsUsed: 0,
+        roundHintsUsed: 0,
+        attemptsCount: 0,
+        solveTimesSec: [],
+        questionStartMs: 0,
+        bestScore: readInt(STORAGE_KEYS.bestScore, 0),
+        isAdvancing: false,
+        advanceTimer: null
+      };
+
+      /* =====================================================================
+       * 4. DOM REFERENCES & SCREEN NAVIGATION
+       * =================================================================== */
+      const screens = {
+        welcome: document.getElementById('screen-welcome'),
+        game: document.getElementById('screen-game'),
+        round: document.getElementById('screen-round'),
+        results: document.getElementById('screen-results')
+      };
+
+      function showScreen(key) {
+        Object.values(screens).forEach(s => s.classList.remove('active'));
+        screens[key].classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function clearAdvanceTimer() {
+        if (state.advanceTimer) {
+          clearTimeout(state.advanceTimer);
+          state.advanceTimer = null;
+        }
+        state.isAdvancing = false;
+      }
+
+      function setFeedback(msg, mode = 'normal') {
+        const el = document.getElementById('feedbackMsg');
+        el.textContent = msg;
+        el.className = 'feedback-msg';
+        if (mode === 'error') el.classList.add('error');
+        if (mode === 'hint') el.classList.add('hint');
+      }
+
+      /* =====================================================================
+       * 5. RENDERING PUZZLE & EXPRESSION BUILDER
+       * =================================================================== */
+      function updateHudAndCircles() {
+        document.getElementById('hudScore').textContent = state.score;
+        document.getElementById('hudSolved').textContent = state.totalSolved;
+        document.getElementById('hudStreak').textContent = state.streak;
+        document.getElementById('hudHints').textContent = state.hintsUsed;
+        document.getElementById('hudBest').textContent = state.bestScore;
+        document.getElementById('welcomeBestScore').textContent = state.bestScore;
+
+        for (let i = 0; i < 5; i++) {
+          const dot = document.getElementById(`progDot${i}`);
+          dot.classList.remove('done', 'active');
+          if (i < state.questionIndex) {
+            dot.classList.add('done');
+          } else if (i === state.questionIndex) {
+            dot.classList.add('active');
+          }
+        }
+      }
+
+      function renderPuzzleBoard() {
+        const puz = state.roundPuzzles[state.questionIndex];
+        if (!puz) return;
+
+        document.getElementById('targetNumberDisplay').textContent = puz.target;
+
+        const tray = document.getElementById('numbersTray');
+        tray.innerHTML = '';
+
+        puz.numbers.forEach((numVal, idx) => {
+          const isUsed = state.usedTileIndices.includes(idx);
+          const isSelected = state.selectedTileIdx === idx;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'num-tile';
+          if (isUsed) btn.classList.add('used');
+          if (isSelected) btn.classList.add('selected');
+          btn.disabled = isUsed || state.isAdvancing;
+          btn.textContent = String(numVal);
+
+          btn.addEventListener('click', () => onNumberTileClick(idx, numVal));
+          tray.appendChild(btn);
+        });
+
+        renderExpressionBox();
+        updateHudAndCircles();
+      }
+
+      function renderExpressionBox() {
+        const box = document.getElementById('exprBox');
+        if (state.exprTokens.length === 0) {
+          box.innerHTML = '<span class="expr-placeholder">Tap a number, pick an operator, and use all 4 numbers once.</span>';
+        } else {
+          box.innerHTML = '';
+          state.exprTokens.forEach(tok => {
+            const span = document.createElement('span');
+            if (tok.type === 'num') {
+              span.className = 'expr-token-num';
+              span.textContent = String(tok.value);
+            } else {
+              span.className = 'expr-token-op';
+              span.textContent = formatOpSymbol(tok.op);
+            }
+            box.appendChild(span);
+          });
+        }
+
+        const lastTok = state.exprTokens[state.exprTokens.length - 1];
+        const expectNum = state.exprTokens.length === 0 || (lastTok && lastTok.type === 'op');
+        const expectOp = lastTok && lastTok.type === 'num' && state.usedTileIndices.length < 4;
+
+        document.querySelectorAll('.op-btn').forEach(b => {
+          b.disabled = !expectOp || state.isAdvancing;
+        });
+
+        document.getElementById('btnUndo').disabled = state.exprTokens.length === 0 || state.isAdvancing;
+        document.getElementById('btnClear').disabled = state.exprTokens.length === 0 || state.isAdvancing;
+        document.getElementById('btnSubmit').disabled = state.exprTokens.length !== 7 || state.isAdvancing;
+
+        if (!expectNum && state.usedTileIndices.length === 4 && state.exprTokens.length === 7) {
+          setFeedback('All 4 numbers placed—press SUBMIT to check your answer.');
+        }
+      }
+
+      /* =====================================================================
+       * 6. EXPRESSION BUILDING, UNDO, CLEAR & VALIDATION
+       * =================================================================== */
+      function onNumberTileClick(tileIdx, numVal) {
+        if (state.isAdvancing) return;
+        if (state.usedTileIndices.includes(tileIdx)) return;
+
+        const lastTok = state.exprTokens[state.exprTokens.length - 1];
+        if (state.exprTokens.length > 0 && (!lastTok || lastTok.type !== 'op')) {
+          setFeedback('Select an operator (+, −, ×, ÷) next.', 'error');
+          return;
+        }
+
+        state.selectedTileIdx = tileIdx;
+        state.usedTileIndices.push(tileIdx);
+        state.exprTokens.push({ type: 'num', value: numVal, tileIdx });
+
+        renderPuzzleBoard();
+      }
+
+      function onOperatorClick(opChar) {
+        if (state.isAdvancing) return;
+        const lastTok = state.exprTokens[state.exprTokens.length - 1];
+        if (!lastTok || lastTok.type !== 'num' || state.usedTileIndices.length >= 4) {
+          setFeedback('Choose an available number first.', 'error');
+          return;
+        }
+
+        state.selectedTileIdx = null;
+        state.exprTokens.push({ type: 'op', op: opChar });
+        renderPuzzleBoard();
+      }
+
+      function handleUndo() {
+        if (state.isAdvancing || state.exprTokens.length === 0) return;
+        const popped = state.exprTokens.pop();
+        if (popped && popped.type === 'num') {
+          const idxPos = state.usedTileIndices.lastIndexOf(popped.tileIdx);
+          if (idxPos !== -1) state.usedTileIndices.splice(idxPos, 1);
+        }
+        state.selectedTileIdx = null;
+        renderPuzzleBoard();
+        setFeedback('Last step undone.');
+      }
+
+      function handleClear() {
+        if (state.isAdvancing || state.exprTokens.length === 0) return;
+        state.exprTokens = [];
+        state.usedTileIndices = [];
+        state.selectedTileIdx = null;
+        renderPuzzleBoard();
+        setFeedback('Expression cleared.');
+      }
+
+      function computePoints(hintStage, elapsedSec) {
+        let base = 100;
+        if (hintStage === 1) base = 75;
+        else if (hintStage === 2) base = 50;
+        else if (hintStage >= 3) base = 0;
+
+        const speedBonus = base > 0 ? Math.max(0, Math.min(25, Math.round((25 - elapsedSec) * 1.2))) : 0;
+        return base + speedBonus;
+      }
+
+      function handleSubmit() {
+        if (state.isAdvancing) return;
+        const puz = state.roundPuzzles[state.questionIndex];
+        if (!puz) return;
+
+        // Verify all 4 distinct tile indices used
+        const uniqueTiles = new Set(state.usedTileIndices);
+        if (state.exprTokens.length !== 7 || uniqueTiles.size !== 4) {
+          setFeedback('Use all 4 given numbers once with 3 operators before submitting.', 'error');
+          return;
+        }
+
+        state.attemptsCount++;
+        const ev = evaluateTokens(state.exprTokens);
+        if (!ev.ok) {
+          state.streak = 0;
+          updateHudAndCircles();
+          setFeedback(ev.reason, 'error');
+          return;
+        }
+
+        if (isExactIntegerEqual(ev.value, puz.target)) {
+          clearAdvanceTimer();
+          state.isAdvancing = true;
+
+          const elapsed = Math.max(0.5, (performance.now() - state.questionStartMs) / 1000);
+          state.solveTimesSec.push(elapsed);
+
+          const earned = computePoints(state.hintStage, elapsed);
+          state.score += earned;
+          state.roundScore += earned;
+          state.totalSolved += 1;
+          state.roundCorrect += 1;
+          state.streak += 1;
+          state.bestStreak = Math.max(state.bestStreak, state.streak);
+
+          if (state.score > state.bestScore) {
+            state.bestScore = state.score;
+            saveBestScore(state.bestScore);
+          }
+          saveTotalSolved(readInt(STORAGE_KEYS.totalSolved, 0) + 1);
+
+          updateHudAndCircles();
+          renderExpressionBox();
+
+          document.getElementById('successDetail').textContent =
+            `${formatTokensDisplay(state.exprTokens)} = ${puz.target}  (+${earned} pts)`;
+          document.getElementById('successCard').classList.add('active');
+          setFeedback('Awesome! Loading next puzzle...');
+
+          state.advanceTimer = setTimeout(() => {
+            document.getElementById('successCard').classList.remove('active');
+            state.isAdvancing = false;
+            if (state.questionIndex + 1 < state.roundPuzzles.length) {
+              loadQuestion(state.questionIndex + 1);
+            } else {
+              showRoundCompletion();
+            }
+          }, 1300);
+        } else {
+          state.streak = 0;
+          updateHudAndCircles();
+          const actualText = ev.value.d === 1n
+            ? String(ev.value.n)
+            : `${ev.value.n}/${ev.value.d}`;
+          setFeedback(`That equals ${actualText}, not ${puz.target}. Try another combination!`, 'error');
+        }
+      }
+
+      function handleHint() {
+        if (state.isAdvancing) return;
+        const puz = state.roundPuzzles[state.questionIndex];
+        if (!puz) return;
+
+        if (state.hintStage < 3) {
+          state.hintStage++;
+          state.hintsUsed++;
+          state.roundHintsUsed++;
+          updateHudAndCircles();
+        }
+
+        const msg = puz.hints[Math.min(state.hintStage - 1, 2)];
+        setFeedback(msg, 'hint');
+      }
+
+      /* =====================================================================
+       * 7. ROUND & SESSION LIFECYCLE
+       * =================================================================== */
+      function loadQuestion(qIdx) {
+        clearAdvanceTimer();
+        document.getElementById('successCard').classList.remove('active');
+        state.questionIndex = qIdx;
+        state.usedTileIndices = [];
+        state.selectedTileIdx = null;
+        state.exprTokens = [];
+        state.hintStage = 0;
+        state.questionStartMs = performance.now();
+
+        renderPuzzleBoard();
+        setFeedback('Follow standard order of operations (× and ÷ before + and −).');
+      }
+
+      function startRound(roundNum) {
+        clearAdvanceTimer();
+        state.roundNumber = roundNum;
+        state.roundScore = 0;
+        state.roundCorrect = 0;
+        state.roundHintsUsed = 0;
+
+        const seen = new Set(readSeenSigs());
+        const roundUsed = new Set();
+        const five = [];
+
+        while (five.length < 5) {
+          const combinedUsed = new Set([...roundUsed, ...seen]);
+          const puz = generateVerifiedPuzzle(roundNum, combinedUsed);
+          roundUsed.add(puz.sig);
+          five.push(puz);
+        }
+
+        const updatedSeen = Array.from(new Set([...Array.from(seen), ...Array.from(roundUsed)]));
+        saveSeenSigs(updatedSeen);
+
+        state.roundPuzzles = five;
+        showScreen('game');
+        loadQuestion(0);
+      }
+
+      function startNewSession() {
+        clearAdvanceTimer();
+        state.score = 0;
+        state.roundScore = 0;
+        state.totalSolved = 0;
+        state.roundCorrect = 0;
+        state.streak = 0;
+        state.bestStreak = 0;
+        state.hintsUsed = 0;
+        state.roundHintsUsed = 0;
+        state.attemptsCount = 0;
+        state.solveTimesSec = [];
+        startRound(1);
+      }
+
+      function getAccuracy() {
+        if (state.attemptsCount === 0) return 0;
+        return Math.min(100, Math.round((state.totalSolved / state.attemptsCount) * 100));
+      }
+
+      function showRoundCompletion() {
+        document.getElementById('roundScoreVal').textContent = state.roundScore;
+        document.getElementById('roundOverallVal').textContent = state.score;
+        document.getElementById('roundCorrectVal').textContent = state.roundCorrect;
+        document.getElementById('roundHintsVal').textContent = state.roundHintsUsed;
+        document.getElementById('roundAccuracyVal').textContent = `${getAccuracy()}%`;
+        showScreen('round');
+      }
+
+      function showResultsScreen() {
+        clearAdvanceTimer();
+        document.getElementById('successCard').classList.remove('active');
+
+        if (state.score > state.bestScore) {
+          state.bestScore = state.score;
+          saveBestScore(state.bestScore);
+        }
+
+        const avgSec = state.solveTimesSec.length > 0
+          ? (state.solveTimesSec.reduce((a, b) => a + b, 0) / state.solveTimesSec.length).toFixed(1)
+          : '0.0';
+
+        document.getElementById('resSolved').textContent = state.totalSolved;
+        document.getElementById('resScore').textContent = state.score;
+        document.getElementById('resStreak').textContent = state.bestStreak;
+        document.getElementById('resAvgTime').textContent = `${avgSec}s`;
+        document.getElementById('resAccuracy').textContent = `${getAccuracy()}%`;
+        document.getElementById('resBest').textContent = state.bestScore;
+        document.getElementById('welcomeBestScore').textContent = state.bestScore;
+
+        showScreen('results');
+      }
+
+      /* =====================================================================
+       * 8. EVENT LISTENERS & INITIALIZATION
+       * =================================================================== */
+      document.getElementById('btnPlayNow').addEventListener('click', startNewSession);
+      document.getElementById('btnRestartSession').addEventListener('click', startNewSession);
+      document.getElementById('btnPlayAgain').addEventListener('click', startNewSession);
+      document.getElementById('btnFinishGame').addEventListener('click', showResultsScreen);
+      document.getElementById('btnFinishFromRound').addEventListener('click', showResultsScreen);
+
+      document.getElementById('btnContinueRound').addEventListener('click', () => {
+        startRound(state.roundNumber + 1);
+      });
+
+      document.getElementById('btnBackHome').addEventListener('click', () => {
+        clearAdvanceTimer();
+        document.getElementById('welcomeBestScore').textContent = state.bestScore;
+        showScreen('welcome');
+      });
+
+      document.querySelectorAll('.op-btn[data-op]').forEach(btn => {
+        btn.addEventListener('click', () => onOperatorClick(btn.dataset.op));
+      });
+
+      document.getElementById('btnUndo').addEventListener('click', handleUndo);
+      document.getElementById('btnClear').addEventListener('click', handleClear);
+      document.getElementById('btnHint').addEventListener('click', handleHint);
+      document.getElementById('btnSubmit').addEventListener('click', handleSubmit);
+
+      document.getElementById('welcomeBestScore').textContent = state.bestScore;
+    })();
+  </script>
+</body>
+</html>

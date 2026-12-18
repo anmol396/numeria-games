@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Mind Reader – Guess My Number</title>
+  <style>
+    :root {
+      --primary: #7654D6;
+      --primary-dark: #5737B3;
+      --primary-soft: #EFEAFE;
+      --sky: #48A9E8;
+      --yellow: #FFD45C;
+      --mint: #65CBA0;
+      --mint-dark: #43A77C;
+      --coral: #FF8290;
+      --coral-dark: #DF5D6C;
+      --bg: #F8FAFF;
+      --card: #FFFFFF;
+      --text: #24243A;
+      --text-muted: #565672;
+      --border: #E2E7F5;
+      --shadow: 0 18px 40px -12px rgba(87, 55, 179, 0.14), 0 4px 12px rgba(36, 36, 58, 0.04);
+      --shadow-sm: 0 4px 12px rgba(36, 36, 58, 0.06);
+      --radius: 28px;
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 14%, rgba(72, 169, 232, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 90% 10%, rgba(255, 212, 92, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 82% 88%, rgba(101, 203, 160, 0.17) 0%, transparent 42%),
+        radial-gradient(circle at 14% 86%, rgba(255, 130, 144, 0.15) 0%, transparent 38%);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: max(14px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+      line-height: 1.5;
+      position: relative;
+    }
+
+    /* Ambient sunbeam/garden glow layer */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.45;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+
+    .blob-a {
+      width: 240px;
+      height: 240px;
+      background: rgba(118, 84, 214, 0.14);
+      top: -50px;
+      left: -60px;
+    }
+
+    .blob-b {
+      width: 220px;
+      height: 220px;
+      background: rgba(255, 212, 92, 0.24);
+      bottom: -40px;
+      right: -50px;
+      animation-delay: -5s;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(22px, 16px) scale(1.08); }
+    }
+
+    /* Main Container */
+    .app-container {
+      width: 100%;
+      max-width: 620px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Card Screens */
+    .screen {
+      display: none;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 28px 22px 26px;
+      box-shadow: var(--shadow);
+      border: 1.5px solid rgba(226, 231, 245, 0.9);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .screen::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary), var(--sky), var(--yellow), var(--mint), var(--coral));
+      opacity: 0.9;
+    }
+
+    .screen.active {
+      display: block;
+      animation: screenEnter 0.42s var(--ease-spring) forwards;
+    }
+
+    @keyframes screenEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Typography */
+    .eyebrow-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 13px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+    }
+
+    .title-lg {
+      font-size: clamp(2rem, 7vw, 2.75rem);
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .title-gradient {
+      background: linear-gradient(125deg, var(--primary) 15%, var(--sky) 85%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .instruction-box {
+      background: linear-gradient(180deg, #F6F8FF 0%, #EEF2FF 100%);
+      border: 1.5px solid #D6DDF8;
+      border-radius: 20px;
+      padding: 16px 18px;
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--text);
+      margin: 16px 0 24px;
+    }
+
+    /* CSS Math Illustration (Screen 1) */
+    .math-hero {
+      position: relative;
+      width: 210px;
+      height: 150px;
+      margin: 4px auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      border: 2px dashed rgba(118, 84, 214, 0.25);
+      animation: slowSpin 24s linear infinite;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .orb {
+      width: 98px;
+      height: 98px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--sky));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 2.7rem;
+      font-weight: 900;
+      box-shadow: 0 16px 32px rgba(72, 169, 232, 0.34), inset 0 2px 6px rgba(255, 255, 255, 0.45);
+      animation: floatOrb 3.2s ease-in-out infinite;
+      position: relative;
+      z-index: 2;
+    }
+
+    .floating-chip {
+      position: absolute;
+      padding: 6px 12px;
+      border-radius: 13px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: var(--text);
+      box-shadow: 0 6px 14px rgba(36, 36, 58, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      z-index: 3;
+      animation: floatChip 3.6s ease-in-out infinite;
+    }
+
+    .chip-1 { top: 4px; left: 10px; background: var(--yellow); animation-delay: 0.1s; }
+    .chip-2 { top: 12px; right: 6px; background: var(--mint); color: #fff; animation-delay: 0.7s; }
+    .chip-3 { bottom: 10px; left: 4px; background: var(--coral); color: #fff; animation-delay: 0.4s; }
+    .chip-4 { bottom: 6px; right: 14px; background: var(--primary-soft); color: var(--primary); animation-delay: 1.0s; }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-7px) scale(1.02); }
+    }
+
+    @keyframes floatChip {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Buttons - Mobile Ergonomic */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 18px;
+      padding: 16px 24px;
+      min-height: 54px;
+      font-size: 1.06rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.16s var(--ease-spring), box-shadow 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
+      font-family: inherit;
+      width: 100%;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px) scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #8A69EB);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(118, 84, 214, 0.3);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: 0 14px 26px rgba(118, 84, 214, 0.38);
+    }
+
+    .btn-secondary {
+      background: #F1F4FF;
+      color: var(--primary);
+      border: 1.5px solid #D5DCF8;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #E6ECFF;
+    }
+
+    .btn-yes {
+      background: linear-gradient(180deg, #72D6AC 0%, var(--mint) 100%);
+      color: #fff;
+      font-size: 1.25rem;
+      min-height: 60px;
+      padding: 18px 16px;
+      box-shadow: 0 8px 20px rgba(101, 203, 160, 0.38);
+      text-shadow: 0 1px 2px rgba(24, 92, 62, 0.25);
+    }
+
+    .btn-yes:hover:not(:disabled) {
+      background: linear-gradient(180deg, var(--mint) 0%, var(--mint-dark) 100%);
+    }
+
+    .btn-no {
+      background: linear-gradient(180deg, #FF94A0 0%, var(--coral) 100%);
+      color: #fff;
+      font-size: 1.25rem;
+      min-height: 60px;
+      padding: 18px 16px;
+      box-shadow: 0 8px 20px rgba(255, 130, 144, 0.38);
+      text-shadow: 0 1px 2px rgba(138, 38, 50, 0.25);
+    }
+
+    .btn-no:hover:not(:disabled) {
+      background: linear-gradient(180deg, var(--coral) 0%, var(--coral-dark) 100%);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    /* Screen 2: Countdown */
+    .countdown-ring {
+      width: 152px;
+      height: 152px;
+      margin: 20px auto;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #FFF9E4, #EAF5FF);
+      border: 6px solid var(--primary);
+      display: grid;
+      place-items: center;
+      position: relative;
+      box-shadow: 0 12px 28px rgba(118, 84, 214, 0.18), inset 0 0 0 6px rgba(255, 255, 255, 0.7);
+    }
+
+    .countdown-ring::after {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 2px solid rgba(72, 169, 232, 0.32);
+      animation: pulseRing 1.6s ease-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.94); opacity: 0.8; }
+      100% { transform: scale(1.12); opacity: 0; }
+    }
+
+    .countdown-number {
+      font-size: 4.1rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1;
+      animation: popScale 0.7s var(--ease-spring);
+    }
+
+    @keyframes popScale {
+      0% { transform: scale(0.35); opacity: 0; }
+      65% { transform: scale(1.14); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .think-badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      padding: 6px 14px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+
+    /* Screen 3: Question & Number Grid */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.05em;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background: #E8EEFA;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      padding: 1px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 14.28%;
+      background: linear-gradient(90deg, var(--sky), var(--primary));
+      border-radius: 99px;
+      transition: width 0.4s var(--ease-spring);
+    }
+
+    .question-prompt {
+      font-size: clamp(1.18rem, 4.5vw, 1.4rem);
+      font-weight: 850;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .question-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .number-grid-wrapper {
+      background: #F4F7FF;
+      border: 2px solid #DFE6F8;
+      border-radius: 20px;
+      padding: 12px;
+      margin-bottom: 6px;
+    }
+
+    .number-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+      gap: 7px;
+      animation: gridFade 0.28s var(--ease-spring);
+    }
+
+    @keyframes gridFade {
+      from { opacity: 0.35; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .num-cell {
+      background: #FFFFFF;
+      color: var(--text);
+      border: 1.5px solid #DCE3F5;
+      border-radius: 11px;
+      padding: 9px 2px;
+      font-size: 1.03rem;
+      font-weight: 800;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(36, 36, 58, 0.04);
+      user-select: none;
+    }
+
+    .num-cell:nth-child(5n+1) { border-color: #C7B8F2; color: #5637B0; background: #FCFBUFF; }
+    .num-cell:nth-child(5n+2) { border-color: #B4DCF7; color: #1E76B2; background: #FAFDFF; }
+    .num-cell:nth-child(5n+3) { border-color: #F7DD92; color: #8E6500; background: #FFFDF7; }
+    .num-cell:nth-child(5n+4) { border-color: #AEE5CE; color: #1E7751; background: #F9FEFC; }
+    .num-cell:nth-child(5n+5) { border-color: #FBC2C9; color: #B53748; background: #FFF9FA; }
+
+    /* Screen 4: Loading & Reveal */
+    .reveal-loader {
+      padding: 32px 8px;
+    }
+
+    .spinner-magic {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      border: 7px solid #EAEFF9;
+      border-top-color: var(--primary);
+      border-right-color: var(--sky);
+      border-bottom-color: var(--yellow);
+      animation: spin 0.85s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .reveal-stage {
+      display: none;
+      position: relative;
+    }
+
+    .reveal-pretext {
+      font-size: 0.9rem;
+      font-weight: 850;
+      color: var(--sky);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .reveal-label {
+      font-size: 1.25rem;
+      font-weight: 850;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .secret-number-box {
+      width: 172px;
+      height: 172px;
+      margin: 10px auto 18px;
+      border-radius: 38px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--sky) 100%);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 5rem;
+      font-weight: 900;
+      box-shadow: 0 20px 40px rgba(118, 84, 214, 0.34), inset 0 3px 8px rgba(255, 255, 255, 0.4);
+      animation: revealPop 0.72s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes revealPop {
+      0% { transform: scale(0.25) rotate(-10deg); opacity: 0; }
+      72% { transform: scale(1.1) rotate(2deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .success-pill {
+      display: inline-block;
+      background: #E7F9F0;
+      border: 1px solid #B7ECD2;
+      color: #1B724D;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 8px 16px;
+      border-radius: 99px;
+      margin-bottom: 6px;
+    }
+
+    /* Confetti celebration (pure CSS) */
+    .confetti-container {
+      position: relative;
+      height: 0;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      top: -12px;
+      opacity: 0;
+      animation: confettiFall 2.3s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translateY(270px) rotate(540deg) scale(0.7); opacity: 0; }
+    }
+
+    /* Screen 5: Explanation */
+    .explain-text {
+      text-align: left;
+      font-size: 0.96rem;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .explain-list {
+      text-align: left;
+      background: #F4F7FF;
+      border: 1px solid #E1E7F8;
+      border-radius: 18px;
+      padding: 14px 18px 14px 34px;
+      margin-bottom: 18px;
+      font-size: 0.94rem;
+    }
+
+    .explain-list li {
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .explain-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .example-card {
+      background: #FFF9E6;
+      border: 2px solid #FFE187;
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .example-card h3 {
+      font-size: 1rem;
+      color: #855E00;
+      margin-bottom: 8px;
+      font-weight: 850;
+    }
+
+    .bit-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin: 12px 0;
+    }
+
+    .bit-box {
+      background: #FFFFFF;
+      border: 1.5px solid #E4E8F5;
+      border-radius: 11px;
+      padding: 8px 2px;
+      text-align: center;
+    }
+
+    .bit-box.active-bit {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary-dark);
+      box-shadow: 0 4px 10px rgba(118, 84, 214, 0.25);
+    }
+
+    .bit-val {
+      font-size: 0.72rem;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    .bit-digit {
+      font-size: 1.12rem;
+      font-weight: 900;
+    }
+
+    .your-breakdown {
+      background: #F1EDFF;
+      border: 1.5px solid #D5C8FA;
+      border-radius: 18px;
+      padding: 14px 16px;
+      text-align: center;
+      margin-bottom: 18px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 440px) {
+      body {
+        padding: 12px;
+      }
+      .screen {
+        border-radius: 24px;
+        padding: 24px 16px 22px;
+      }
+      .number-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+      }
+      .num-cell {
+        font-size: 0.98rem;
+        padding: 9px 1px;
+        border-radius: 10px;
+      }
+      .btn-row {
+        gap: 10px;
+      }
+      .secret-number-box {
+        width: 156px;
+        height: 156px;
+        font-size: 4.5rem;
+        border-radius: 34px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-blob blob-a"></div>
+    <div class="ambient-blob blob-b"></div>
+  </div>
+
+  <main class="app-container">
+
+    <!-- SCREEN 1: WELCOME SCREEN -->
+    <section id="screen-welcome" class="screen active" aria-label="Welcome Screen">
+      <div class="eyebrow-tag">Binary Mind Trick</div>
+
+      <div class="math-hero" aria-hidden="true">
+        <div class="orbit-ring"></div>
+        <div class="floating-chip chip-1">1</div>
+        <div class="floating-chip chip-2">16</div>
+        <div class="orb">?</div>
+        <div class="floating-chip chip-3">4</div>
+        <div class="floating-chip chip-4">64</div>
+      </div>
+
+      <h1 class="title-lg"><span class="title-gradient">MIND READER</span></h1>
+      <p class="subtitle">Think of a number. I'll discover it!</p>
+
+      <div class="instruction-box">
+        Think of any whole number between <strong>1 and 100</strong>. Keep it secret. Don't tell anyone. I'll ask you <strong>seven questions</strong> and try to discover your number!
+      </div>
+
+      <button class="btn btn-primary" id="btn-start" onclick="goToThinkScreen()">
+        START THE MAGIC
+      </button>
+    </section>
+
+    <!-- SCREEN 2: THINK OF YOUR NUMBER -->
+    <section id="screen-think" class="screen" aria-label="Think of your number">
+      <div class="think-badge">STEP 1 · SECRET NUMBER (1–100)</div>
+      <h2 class="title-lg" style="font-size: clamp(1.55rem, 5.5vw, 1.95rem);">Lock your number in your mind!</h2>
+      <p style="color: var(--text-muted); font-size: 0.96rem;">
+        Don't type it anywhere. Just focus on your number while the countdown finishes.
+      </p>
+
+      <div class="countdown-ring">
+        <span id="countdown-display" class="countdown-number">3</span>
+      </div>
+
+      <p id="countdown-status" style="font-weight: 700; color: var(--primary); margin-bottom: 18px;">
+        Ready? Picture your number clearly...
+      </p>
+
+      <button class="btn btn-primary" id="btn-continue" onclick="startQuestions()" disabled>
+        CONTINUE
+      </button>
+    </section>
+
+    <!-- SCREEN 3: SEVEN MAGIC QUESTIONS -->
+    <section id="screen-question" class="screen" aria-label="Magic Question">
+      <div class="progress-header">
+        <span id="progress-label">QUESTION 1 OF 7</span>
+        <span id="progress-percent">14%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <h2 class="question-prompt">Does your number appear here?</h2>
+      <p class="question-sub">Scan the grid carefully for your secret number.</p>
+
+      <div class="number-grid-wrapper">
+        <div id="number-grid" class="number-grid">
+          <!-- Numbers generated programmatically using bitwise operations -->
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button id="btn-yes" class="btn btn-yes" onclick="recordAnswer(true)">YES</button>
+        <button id="btn-no" class="btn btn-no" onclick="recordAnswer(false)">NO</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: THE MAGIC REVEAL -->
+    <section id="screen-reveal" class="screen" aria-label="Magic Reveal">
+      <div id="reveal-loader" class="reveal-loader">
+        <div class="spinner-magic"></div>
+        <h2 id="loader-text" class="title-lg" style="font-size: 1.5rem; color: var(--primary);">
+          Analyzing your answers...
+        </h2>
+        <p style="color: var(--text-muted); margin-top: 8px; font-weight: 600;">
+          Summing the hidden binary bits...
+        </p>
+      </div>
+
+      <div id="reveal-stage" class="reveal-stage">
+        <div id="confetti-container" class="confetti-container"></div>
+        <p class="reveal-pretext">WAIT... I THINK I KNOW YOUR NUMBER!</p>
+        <h2 class="reveal-label">YOUR NUMBER IS...</h2>
+
+        <div id="secret-number-display" class="secret-number-box">0</div>
+
+        <div id="success-message" class="success-pill">
+          Pure Mathematics! Got it right, didn't I?
+        </div>
+
+        <div class="btn-stack">
+          <button class="btn btn-primary" onclick="restartGame()">
+            PLAY AGAIN
+          </button>
+          <button class="btn btn-secondary" onclick="showExplanation()">
+            HOW DID I DO THAT?
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: THE MATHEMATICAL SECRET -->
+    <section id="screen-explain" class="screen" aria-label="The Mathematical Secret">
+      <div class="think-badge" style="background: var(--primary-soft); color: var(--primary);">BINARY MATH EXPLAINED</div>
+      <h2 class="title-lg" style="font-size: clamp(1.5rem, 5.5vw, 1.85rem); margin-bottom: 12px;">The Secret Is Binary!</h2>
+
+      <p class="explain-text">
+        Computers don't count using ten digits (0–9) like we do. They use <strong>binary</strong> — only two digits: <strong>0</strong> and <strong>1</strong>.
+      </p>
+
+      <ul class="explain-list">
+        <li>Every whole number from 1 to 100 can be built using <strong>7 binary place values</strong>: <strong>1, 2, 4, 8, 16, 32, and 64</strong>.</li>
+        <li>Each question showed you the numbers that contain one specific place value.</li>
+        <li>Tapping <strong>YES</strong> means that binary digit is <strong>1</strong> (so I add that value).</li>
+        <li>Tapping <strong>NO</strong> means that binary digit is <strong>0</strong> (so I add nothing).</li>
+      </ul>
+
+      <div class="example-card">
+        <h3>Example: Secret Number 45</h3>
+        <p style="font-size: 0.88rem; margin-bottom: 6px;">
+          In 7-bit binary, <strong>45</strong> is written as <strong>0101101</strong>:
+        </p>
+        <div class="bit-row">
+          <div class="bit-box"><div class="bit-val">64</div><div class="bit-digit">0</div></div>
+          <div class="bit-box active-bit"><div class="bit-val">32</div><div class="bit-digit">1</div></div>
+          <div class="bit-box"><div class="bit-val">16</div><div class="bit-digit">0</div></div>
+          <div class="bit-box active-bit"><div class="bit-val">8</div><div class="bit-digit">1</div></div>
+          <div class="bit-box active-bit"><div class="bit-val">4</div><div class="bit-digit">1</div></div>
+          <div class="bit-box"><div class="bit-val">2</div><div class="bit-digit">0</div></div>
+          <div class="bit-box active-bit"><div class="bit-val">1</div><div class="bit-digit">1</div></div>
+        </div>
+        <p style="font-size: 0.9rem; font-weight: 800; color: #5737B3; text-align: center;">
+          YES values: 1 + 4 + 8 + 32 = 45
+        </p>
+      </div>
+
+      <div id="player-breakdown" class="your-breakdown">
+        Your YES sum will appear here after you play!
+      </div>
+
+      <button class="btn btn-primary" onclick="restartGame()">
+        BACK TO GAME
+      </button>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * MIND READER – BINARY LOGIC
+     * Every integer from 1 to 100 can be represented in 7 bits:
+     * 2^0 = 1, 2^1 = 2, 2^2 = 4, 2^3 = 8, 2^4 = 16, 2^5 = 32, 2^6 = 64.
+     * Note: 1 + 2 + 4 + 8 + 16 + 32 + 64 = 127 (which covers 1 to 100 easily).
+     */
+    const MAX_NUMBER = 100;
+    const PLACE_VALUES = [1, 2, 4, 8, 16, 32, 64];
+
+    // Game State
+    let currentQuestionIndex = 0;
+    let totalSecretSum = 0;
+    let yesValues = [];
+    let isAcceptingAnswer = false;
+    let countdownTimer = null;
+
+    /**
+     * Programmatically generates all numbers (1–100) whose binary
+     * representation has the specified bitValue set via bitwise AND.
+     */
+    function generateBinaryCard(bitValue) {
+      const numbers = [];
+      for (let num = 1; num <= MAX_NUMBER; num++) {
+        if ((num & bitValue) !== 0) {
+          numbers.push(num);
+        }
+      }
+      return numbers;
+    }
+
+    /**
+     * Switches the active screen cleanly.
+     */
+    function showScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.remove('active');
+      });
+      const target = document.getElementById(screenId);
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Screen 1 -> Screen 2: Animated 3-to-1 countdown
+     */
+    function goToThinkScreen() {
+      showScreen('screen-think');
+      const display = document.getElementById('countdown-display');
+      const status = document.getElementById('countdown-status');
+      const continueBtn = document.getElementById('btn-continue');
+
+      continueBtn.disabled = true;
+      let count = 3;
+
+      if (countdownTimer) clearInterval(countdownTimer);
+
+      function updateNumber(val) {
+        display.textContent = val;
+        display.style.animation = 'none';
+        void display.offsetWidth;
+        display.style.animation = 'popScale 0.7s cubic-bezier(0.22, 1, 0.36, 1)';
+      }
+
+      updateNumber(count);
+      status.textContent = 'Ready? Picture your number clearly...';
+
+      countdownTimer = setInterval(() => {
+        count--;
+        if (count > 0) {
+          updateNumber(count);
+        } else {
+          clearInterval(countdownTimer);
+          updateNumber('✓');
+          status.textContent = 'Great! Your secret number is locked in.';
+          continueBtn.disabled = false;
+        }
+      }, 900);
+    }
+
+    /**
+     * Screen 2 -> Screen 3: Initialize state and render Question 1
+     */
+    function startQuestions() {
+      if (countdownTimer) clearInterval(countdownTimer);
+      currentQuestionIndex = 0;
+      totalSecretSum = 0;
+      yesValues = [];
+      showScreen('screen-question');
+      renderQuestion();
+    }
+
+    /**
+     * Renders the current question's progress bar and generated number grid
+     */
+    function renderQuestion() {
+      const bitValue = PLACE_VALUES[currentQuestionIndex];
+      const qNumber = currentQuestionIndex + 1;
+      const percent = Math.round((qNumber / PLACE_VALUES.length) * 100);
+
+      document.getElementById('progress-label').textContent = `QUESTION ${qNumber} OF ${PLACE_VALUES.length}`;
+      document.getElementById('progress-percent').textContent = `${percent}%`;
+      document.getElementById('progress-fill').style.width = `${percent}%`;
+
+      const cardNumbers = generateBinaryCard(bitValue);
+      const grid = document.getElementById('number-grid');
+      grid.innerHTML = '';
+
+      // Trigger subtle re-entry animation on each new number grid
+      grid.style.animation = 'none';
+      void grid.offsetWidth;
+      grid.style.animation = 'gridFade 0.28s cubic-bezier(0.22, 1, 0.36, 1)';
+
+      const fragment = document.createDocumentFragment();
+      cardNumbers.forEach(num => {
+        const cell = document.createElement('div');
+        cell.className = 'num-cell';
+        cell.textContent = num;
+        fragment.appendChild(cell);
+      });
+      grid.appendChild(fragment);
+
+      setButtonsDisabled(false);
+      isAcceptingAnswer = true;
+    }
+
+    function setButtonsDisabled(disabled) {
+      document.getElementById('btn-yes').disabled = disabled;
+      document.getElementById('btn-no').disabled = disabled;
+    }
+
+    /**
+     * Records YES/NO and advances to the next question.
+     * Guards against accidental double-taps on touchscreens.
+     */
+    function recordAnswer(isYes) {
+      if (!isAcceptingAnswer) return;
+      isAcceptingAnswer = false;
+      setButtonsDisabled(true);
+
+      const currentBitValue = PLACE_VALUES[currentQuestionIndex];
+      if (isYes) {
+        totalSecretSum += currentBitValue;
+        yesValues.push(currentBitValue);
+      }
+
+      setTimeout(() => {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < PLACE_VALUES.length) {
+          renderQuestion();
+        } else {
+          startRevealSequence();
+        }
+      }, 170);
+    }
+
+    /**
+     * Screen 4: Suspenseful loading sequence and final number reveal
+     */
+    function startRevealSequence() {
+      showScreen('screen-reveal');
+
+      const loader = document.getElementById('reveal-loader');
+      const loaderText = document.getElementById('loader-text');
+      const stage = document.getElementById('reveal-stage');
+      const secretDisplay = document.getElementById('secret-number-display');
+      const successMsg = document.getElementById('success-message');
+
+      loader.style.display = 'block';
+      stage.style.display = 'none';
+      loaderText.textContent = 'Analyzing your answers...';
+
+      setTimeout(() => {
+        loaderText.textContent = 'Connecting mathematical patterns...';
+      }, 900);
+
+      setTimeout(() => {
+        loader.style.display = 'none';
+        stage.style.display = 'block';
+
+        secretDisplay.style.animation = 'none';
+        void secretDisplay.offsetWidth;
+        secretDisplay.style.animation = 'revealPop 0.72s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards';
+
+        if (totalSecretSum >= 1 && totalSecretSum <= MAX_NUMBER) {
+          secretDisplay.textContent = totalSecretSum;
+          successMsg.textContent = `Pure Mathematics! I knew it was ${totalSecretSum}!`;
+        } else {
+          secretDisplay.textContent = totalSecretSum;
+          successMsg.textContent =
+            totalSecretSum === 0
+              ? 'You answered NO to every question! Did you pick a number between 1 and 100?'
+              : 'That sum is above 100. Make sure your secret number is between 1 and 100!';
+        }
+
+        launchConfetti();
+      }, 1850);
+    }
+
+    /**
+     * Celebratory CSS confetti burst
+     */
+    function launchConfetti() {
+      const container = document.getElementById('confetti-container');
+      container.innerHTML = '';
+      const colors = ['#7654D6', '#48A9E8', '#FFD45C', '#65CBA0', '#FF8290'];
+
+      for (let i = 0; i < 30; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDelay = `${Math.random() * 0.45}s`;
+        piece.style.width = `${7 + Math.random() * 7}px`;
+        piece.style.height = `${7 + Math.random() * 7}px`;
+        container.appendChild(piece);
+      }
+    }
+
+    /**
+     * Screen 5: Displays binary explanation and player's own calculation
+     */
+    function showExplanation() {
+      const breakdown = document.getElementById('player-breakdown');
+      if (yesValues.length > 0) {
+        const binaryStr = totalSecretSum.toString(2).padStart(7, '0');
+        breakdown.innerHTML =
+          `Your last number <strong>${totalSecretSum}</strong> in 7-bit binary is <strong>${binaryStr}</strong><br>` +
+          `YES values added: <strong>${yesValues.join(' + ')} = ${totalSecretSum}</strong>`;
+      } else {
+        breakdown.textContent = 'You answered NO to all questions (0000000 = 0).';
+      }
+      showScreen('screen-explain');
+    }
+
+    /**
+     * Resets the game back to Screen 1
+     */
+    function restartGame() {
+      if (countdownTimer) clearInterval(countdownTimer);
+      currentQuestionIndex = 0;
+      totalSecretSum = 0;
+      yesValues = [];
+      isAcceptingAnswer = false;
+      showScreen('screen-welcome');
+    }
+  </script>
+</body>
+</html>

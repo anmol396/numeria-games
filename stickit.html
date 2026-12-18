@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>STICK IT! – MATCHSTICK MYSTERY | NUMERIA</title>
+  <style>
+    /* =========================================================================
+       NUMERIA: STICK IT! – MATCHSTICK MYSTERY
+       Light Exhibition Theme · 100% Standalone & Offline-Ready
+       Palette: #F8FAFF bg | #7654D6 purple | #48A9E8 sky | #FFD45C yellow
+                #65CBA0 mint | #FF8290 coral | #FFFFFF cards | #24243A text
+       ========================================================================= */
+    :root {
+      --bg: #F8FAFF;
+      --card: #FFFFFF;
+      --text: #24243A;
+      --text-muted: #5A5A78;
+      --border: #E4E8F5;
+      --purple: #7654D6;
+      --purple-soft: #F2EEFF;
+      --sky: #48A9E8;
+      --sky-soft: #EAF6FE;
+      --yellow: #FFD45C;
+      --yellow-soft: #FFF8E1;
+      --mint: #65CBA0;
+      --mint-dark: #2E9B6E;
+      --mint-soft: #EAF9F2;
+      --coral: #FF8290;
+      --coral-dark: #D94B5C;
+      --coral-soft: #FFF0F2;
+
+      --radius-xl: 1.5rem;
+      --radius-lg: 1.1rem;
+      --radius-md: 0.85rem;
+      --radius-sm: 0.65rem;
+
+      --shadow-sm: 0 2px 10px rgba(36, 36, 58, 0.05);
+      --shadow-md: 0 10px 28px rgba(36, 36, 58, 0.08);
+      --shadow-lg: 0 18px 46px rgba(118, 84, 214, 0.12);
+
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(118, 84, 214, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(72, 169, 232, 0.10) 0%, transparent 40%),
+        radial-gradient(circle at 80% 88%, rgba(101, 203, 160, 0.09) 0%, transparent 42%),
+        radial-gradient(circle, rgba(36, 36, 58, 0.055) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hidden { display: none !important; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      65% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .anim-up { animation: fadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-pop { animation: popIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .shake { animation: shakeX 0.38s ease; }
+
+    /* =========================================================================
+       TOP NUMERIA BRAND BAR
+       ========================================================================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border);
+      padding: 0.7rem 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .brand-logo {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 0.8rem;
+      background: linear-gradient(135deg, var(--purple), var(--sky));
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(118, 84, 214, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--purple);
+      line-height: 1.1;
+    }
+
+    .brand-game {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .header-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--purple-soft);
+      border: 1.5px solid rgba(118, 84, 214, 0.2);
+      color: var(--purple);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    /* =========================================================================
+       MAIN STAGE
+       ========================================================================= */
+    main {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.1rem 0.9rem 2rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem 1.2rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    @media (min-width: 640px) {
+      .card { padding: 2.2rem 2.4rem; }
+    }
+
+    /* =========================================================================
+       SCREEN 1: WELCOME
+       ========================================================================= */
+    .welcome-wrap {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .numeria-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--sky-soft);
+      border: 1.5px solid rgba(72, 169, 232, 0.35);
+      color: #1B74B3;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 6vw, 3.2rem);
+      font-weight: 950;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-title span { color: var(--purple); }
+
+    .hero-subtitle {
+      font-size: clamp(0.95rem, 2.5vw, 1.18rem);
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-tagline {
+      display: inline-block;
+      background: var(--yellow-soft);
+      border: 1.5px solid var(--yellow);
+      color: #7A5800;
+      font-weight: 800;
+      font-size: 0.98rem;
+      padding: 0.45rem 1.05rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      text-align: left;
+      margin-bottom: 1.75rem;
+    }
+
+    @media (max-width: 560px) {
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+
+    .step-item {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 0.95rem;
+      display: flex;
+      gap: 0.7rem;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 0.55rem;
+      background: var(--purple);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-item p {
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 54px;
+      padding: 0.95rem 2.1rem;
+      border-radius: var(--radius-lg);
+      border: none;
+      background: linear-gradient(135deg, var(--purple), #5C3BC4);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(118, 84, 214, 0.28);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    /* =========================================================================
+       SCREEN 2: PUZZLE GAME HUD & STAGE
+       ========================================================================= */
+    .hud-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .level-badge {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: var(--purple);
+      background: var(--purple-soft);
+      border: 1.5px solid rgba(118, 84, 214, 0.2);
+      padding: 0.42rem 0.9rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 900;
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+
+    .stat-pill.moves-ok {
+      background: var(--mint-soft);
+      border-color: var(--mint);
+      color: var(--mint-dark);
+    }
+
+    .stat-pill.moves-warn {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+      color: var(--coral-dark);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.15rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, var(--sky), var(--purple));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .puzzle-instruction {
+      text-align: center;
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+
+    .puzzle-subhint {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .board-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FF 100%);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 0.9rem 0.5rem;
+      margin-bottom: 1.05rem;
+      box-shadow: inset 0 2px 10px rgba(36, 36, 58, 0.04);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      overflow: hidden;
+    }
+
+    #matchstick-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      margin: 0 auto;
+      touch-action: none;
+    }
+
+    .stick-group { cursor: grab; }
+    .stick-group:active { cursor: grabbing; }
+    .stick-group.is-selected .stick-glow { opacity: 1; }
+    .stick-group.is-dragging { opacity: 0.25; }
+    .stick-group.is-removed { opacity: 0.22; filter: grayscale(0.6); }
+
+    .stick-glow {
+      opacity: 0;
+      fill: none;
+      stroke: var(--purple);
+      stroke-width: 7;
+      transition: opacity 0.14s ease;
+    }
+
+    .board-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-top: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .mode-toggle {
+      display: inline-flex;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      overflow: hidden;
+      background: var(--card);
+    }
+
+    .mode-btn {
+      padding: 0.35rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--purple);
+      color: #ffffff;
+    }
+
+    .hint-box {
+      background: var(--yellow-soft);
+      border: 1.5px solid var(--yellow);
+      color: #6B4E00;
+      border-radius: var(--radius-md);
+      padding: 0.7rem 1rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 0.95rem;
+    }
+
+    .feedback-box {
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1.05rem;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .feedback-box.ok {
+      background: var(--mint-soft);
+      border: 2px solid var(--mint);
+      color: var(--mint-dark);
+    }
+
+    .feedback-box.bad {
+      background: var(--coral-soft);
+      border: 2px solid var(--coral);
+      color: var(--coral-dark);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+    }
+
+    .btn-ctrl {
+      min-height: 48px;
+      padding: 0.7rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: all 0.14s ease;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+    }
+
+    .btn-ctrl:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-ctrl:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-hint {
+      background: var(--yellow-soft);
+      border-color: var(--yellow);
+      color: #6B4E00;
+    }
+
+    .btn-reset {
+      background: var(--sky-soft);
+      border-color: var(--sky);
+      color: #16689E;
+    }
+
+    .btn-check {
+      background: linear-gradient(135deg, var(--mint), #47B284);
+      border-color: var(--mint-dark);
+      color: #FFFFFF;
+      padding: 0.7rem 1.65rem;
+      box-shadow: 0 6px 18px rgba(101, 203, 160, 0.35);
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, var(--purple), #5C3BC4);
+      border: none;
+      color: #FFFFFF;
+      padding: 0.75rem 1.85rem;
+      box-shadow: 0 6px 18px rgba(118, 84, 214, 0.3);
+    }
+
+    /* =========================================================================
+       SCREEN 4: FINAL SCORE
+       ========================================================================= */
+    .summary-wrap {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .trophy-circle {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--yellow-soft), #FFF1B8);
+      border: 3px solid var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .achievement-badge {
+      display: inline-block;
+      background: var(--purple-soft);
+      border: 2px solid var(--purple);
+      color: var(--purple);
+      font-size: 1.05rem;
+      font-weight: 950;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.5rem 1.25rem;
+      border-radius: 999px;
+      margin: 0.5rem 0 1.4rem;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.7rem;
+    }
+
+    @media (max-width: 500px) {
+      .score-grid { grid-template-columns: 1fr; }
+    }
+
+    .score-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 0.7rem;
+    }
+
+    .score-card .lbl {
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .score-card .val {
+      font-family: var(--font-mono);
+      font-size: 1.65rem;
+      font-weight: 950;
+      color: var(--text);
+      margin-top: 0.25rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">N</div>
+        <div>
+          <div class="brand-name">NUMERIA</div>
+          <div class="brand-game">STICK IT! – MATCHSTICK MYSTERY</div>
+        </div>
+      </div>
+      <div class="header-pill">Puzzle Monster 10-Challenge Edition</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- SCREEN 1: WELCOME -->
+      <section id="screen-welcome" class="card anim-up">
+        <div class="welcome-wrap">
+          <div class="numeria-chip">✦ NUMERIA Mathematics Day Exhibition</div>
+          <h1 class="hero-title"><span>STICK IT!</span></h1>
+          <div class="hero-subtitle">MATCHSTICK MYSTERY</div>
+          <div class="hero-tagline">“One equation. One matchstick. Can you fix it?”</div>
+
+          <div class="steps-grid">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <p>Solve all <strong>10 geometric matchstick puzzles</strong> from the Puzzle Monster challenge.</p>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <p><strong>Drag</strong> any matchstick freely with mouse or touch, or <strong>tap</strong> to select.</p>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <p>Use <strong>Rotate</strong> or <strong>Remove</strong> mode when a puzzle asks to remove sticks.</p>
+            </div>
+            <div class="step-item">
+              <div class="step-num">4</div>
+              <p>Click <strong>Check Answer</strong> once your matchstick budget matches the prompt.</p>
+            </div>
+          </div>
+
+          <button id="btn-start" class="btn-primary" type="button">
+            START CHALLENGE →
+          </button>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: PUZZLE GAME -->
+      <section id="screen-game" class="card anim-up hidden">
+        <div class="hud-top">
+          <div id="level-badge" class="level-badge">Puzzle 1 of 10</div>
+          <div class="hud-stats">
+            <div id="budget-pill" class="stat-pill">Moved: 0 · Removed: 0</div>
+            <div id="score-pill" class="stat-pill">Score: 0</div>
+          </div>
+        </div>
+
+        <div class="progress-wrap" aria-label="Puzzle progress">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+
+        <div id="puzzle-instruction" class="puzzle-instruction">Move 1 stick to make a square</div>
+        <div class="puzzle-subhint">Drag sticks freely to reposition · Use Rotate ↻ to turn 90° · Toggle Remove mode to take sticks off the board.</div>
+
+        <div class="board-card">
+          <svg id="matchstick-svg" viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive matchstick geometry board"></svg>
+          <div class="board-meta">
+            <div class="mode-toggle" role="group" aria-label="Interaction mode">
+              <button id="mode-move" class="mode-btn active" type="button">✋ Move / Drag</button>
+              <button id="mode-remove" class="mode-btn" type="button">✕ Remove Stick</button>
+            </div>
+            <button id="btn-rotate" class="btn-ctrl" style="min-height:36px;padding:0.35rem 0.8rem;font-size:0.8rem;" type="button">↻ Rotate 90°</button>
+          </div>
+        </div>
+
+        <div id="hint-box" class="hint-box hidden"></div>
+        <div id="feedback-box" class="feedback-box hidden"></div>
+
+        <div class="controls-row">
+          <button id="btn-reset" class="btn-ctrl btn-reset" type="button">↺ RESET</button>
+          <button id="btn-hint" class="btn-ctrl btn-hint" type="button">💡 HINT (-30 pts)</button>
+          <button id="btn-check" class="btn-ctrl btn-check" type="button">✓ CHECK ANSWER</button>
+          <button id="btn-next" class="btn-ctrl btn-next hidden" type="button">NEXT PUZZLE →</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: FINAL SCORE -->
+      <section id="screen-final" class="card anim-up hidden">
+        <div class="summary-wrap">
+          <div class="trophy-circle" id="trophy-emoji">🏆</div>
+          <h2 class="hero-title" style="font-size: clamp(1.8rem, 4.5vw, 2.5rem);">Challenge Complete!</h2>
+          <div id="achievement-badge" class="achievement-badge">MATCHSTICK MASTER</div>
+
+          <div class="score-grid">
+            <div class="score-card">
+              <div class="lbl">Total Score</div>
+              <div id="final-score" class="val">0</div>
+            </div>
+            <div class="score-card">
+              <div class="lbl">Puzzles Solved</div>
+              <div id="final-solved" class="val">0 / 10</div>
+            </div>
+            <div class="score-card">
+              <div class="lbl">Accuracy</div>
+              <div id="final-accuracy" class="val">0%</div>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <button id="btn-play-again" class="btn-primary" type="button">↺ PLAY AGAIN</button>
+            <button id="btn-back-numeria" class="btn-ctrl" type="button">← BACK TO NUMERIA</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    /* =========================================================================
+       EXACT 10 PUZZLES FROM YOUTUBE VIDEO:
+       "10 Matchstick Puzzles Only Geniuses Can Solve - Try Them!" (Puzzle Monster)
+       Each stick: { x, y, len, angle } where (x,y) is center, len=76, angle=0 (horiz) or 90 (vert)
+       ========================================================================= */
+    const LEN = 76;
+
+    function hStick(x, y) { return { x, y, len: LEN, angle: 0, removed: false }; }
+    function vStick(x, y) { return { x, y, len: LEN, angle: 90, removed: false }; }
+
+    function makeSquare(ox, oy) {
+      const h = LEN / 2;
+      return [
+        hStick(ox, oy - h),
+        hStick(ox, oy + h),
+        vStick(ox - h, oy),
+        vStick(ox + h, oy)
+      ];
+    }
+
+    function makeTriangle(ox, oy) {
+      const h = LEN * 0.866;
+      const baseY = oy + h * 0.35;
+      const topY = oy - h * 0.65;
+      const half = LEN / 2;
+      return [
+        hStick(ox, baseY),
+        { x: ox - half / 2, y: (baseY + topY) / 2, len: LEN, angle: -60, removed: false },
+        { x: ox + half / 2, y: (baseY + topY) / 2, len: LEN, angle: 60, removed: false }
+      ];
+    }
+
+    const PUZZLES = [
+      // Puzzle 1 (0:12): Move 1 stick to make a square (cross of 4 sticks)
+      {
+        prompt: "Move 1 stick to make a square",
+        reqMove: 1, reqRemove: 0,
+        hint: "Slide one outer arm of the cross so it closes the gap into a square.",
+        sticks: [
+          hStick(340 - LEN, 170),
+          hStick(340 + LEN, 170),
+          vStick(340, 170 - LEN),
+          vStick(340, 170 + LEN)
+        ]
+      },
+      // Puzzle 2 (0:56): Remove 2 sticks to leave only 4 squares (staircase grid)
+      {
+        prompt: "Remove 2 sticks to leave only 4 squares",
+        reqMove: 0, reqRemove: 2,
+        hint: "Look for two interior dividing sticks whose removal keeps 4 closed squares.",
+        sticks: [
+          ...makeSquare(260, 210),
+          ...makeSquare(336, 210),
+          ...makeSquare(336, 134),
+          ...makeSquare(412, 210)
+        ].filter((s, i, arr) => !arr.slice(0, i).some(o => Math.hypot(o.x - s.x, o.y - s.y) < 10 && o.angle === s.angle))
+      },
+      // Puzzle 3 (1:35): Move 3 sticks to get 3 equal squares (3x3 hashtag grid)
+      {
+        prompt: "Move 3 sticks to get 3 equal squares",
+        reqMove: 3, reqRemove: 0,
+        hint: "Detach three protruding ends and rearrange them into three separate squares.",
+        sticks: [
+          hStick(302, 132), hStick(378, 132),
+          hStick(302, 208), hStick(378, 208),
+          vStick(302, 132), vStick(302, 208),
+          vStick(378, 132), vStick(378, 208)
+        ]
+      },
+      // Puzzle 4 (2:22): Remove 2 sticks to leave only 2 squares (2x2 window)
+      {
+        prompt: "Remove 2 sticks to leave only 2 squares",
+        reqMove: 0, reqRemove: 2,
+        hint: "Remove two opposite inner spokes so two nested/connected squares remain.",
+        sticks: [
+          ...makeSquare(302, 132),
+          ...makeSquare(378, 132),
+          ...makeSquare(302, 208),
+          ...makeSquare(378, 208)
+        ].filter((s, i, arr) => !arr.slice(0, i).some(o => Math.hypot(o.x - s.x, o.y - s.y) < 10 && o.angle === s.angle))
+      },
+      // Puzzle 5 (3:05): Move 2 sticks to create only 2 triangles (1 triangle)
+      {
+        prompt: "Move 2 sticks to create only 2 triangles",
+        reqMove: 2, reqRemove: 0,
+        hint: "Think in 3D geometry — overlap two sticks to form a tetrahedron/pyramid of triangles.",
+        sticks: makeTriangle(340, 185)
+      },
+      // Puzzle 6 (3:49): Move 2 sticks to leave only 4 equal squares
+      {
+        prompt: "Move 2 sticks to leave only 4 equal squares",
+        reqMove: 2, reqRemove: 0,
+        hint: "Shift two outer sticks from the L-shaped cluster to form four equal squares.",
+        sticks: [
+          ...makeSquare(240, 210),
+          ...makeSquare(316, 210),
+          ...makeSquare(392, 134),
+          ...makeSquare(468, 134)
+        ].filter((s, i, arr) => !arr.slice(0, i).some(o => Math.hypot(o.x - s.x, o.y - s.y) < 10 && o.angle === s.angle))
+      },
+      // Puzzle 7 (4:35): Move 3 sticks to get 5 triangles (3 triangles in a row)
+      {
+        prompt: "Move 3 sticks to get 5 triangles",
+        reqMove: 3, reqRemove: 0,
+        hint: "Nest smaller triangles inside the larger outer triangles.",
+        sticks: [
+          ...makeTriangle(240, 195),
+          ...makeTriangle(340, 195),
+          ...makeTriangle(440, 195)
+        ]
+      },
+      // Puzzle 8 (5:28): Move 2 sticks to get 5 equal squares (2 connected squares)
+      {
+        prompt: "Move 2 sticks to get 5 equal squares",
+        reqMove: 2, reqRemove: 0,
+        hint: "Create a smaller square inside one of the larger squares.",
+        sticks: [
+          ...makeSquare(270, 170),
+          ...makeSquare(410, 170),
+          hStick(340, 170)
+        ].filter((s, i, arr) => !arr.slice(0, i).some(o => Math.hypot(o.x - s.x, o.y - s.y) < 10 && o.angle === s.angle))
+      },
+      // Puzzle 9 (6:13): Remove 3 sticks to leave only 3 triangles (hourglass/bowtie)
+      {
+        prompt: "Remove 3 sticks to leave only 3 triangles",
+        reqMove: 0, reqRemove: 3,
+        hint: "Remove three sticks from the outer edges while keeping the central intersection intact.",
+        sticks: [
+          hStick(302, 110), hStick(378, 110),
+          hStick(302, 240), hStick(378, 240),
+          vStick(302, 175), vStick(378, 175),
+          { x: 340, y: 175, len: 145, angle: 48, removed: false },
+          { x: 340, y: 175, len: 145, angle: -48, removed: false }
+        ]
+      },
+      // Puzzle 10 (6:54): Remove 5 sticks to leave only 5 equal triangles (pyramid)
+      {
+        prompt: "Remove 5 sticks to leave only 5 equal triangles",
+        reqMove: 0, reqRemove: 5,
+        hint: "Clear five interior/base sticks so one large triangle and four smaller ones remain.",
+        sticks: [
+          ...makeTriangle(340, 105),
+          ...makeTriangle(298, 178),
+          ...makeTriangle(382, 178),
+          ...makeTriangle(256, 251),
+          ...makeTriangle(340, 251),
+          ...makeTriangle(424, 251)
+        ].filter((s, i, arr) => !arr.slice(0, i).some(o => Math.hypot(o.x - s.x, o.y - s.y) < 10 && Math.abs(o.angle - s.angle) < 10))
+      }
+    ];
+
+    const state = {
+      idx: 0,
+      score: 0,
+      solvedCount: 0,
+      firstTryClean: 0,
+      hintUsed: false,
+      answeredCurrent: false,
+      hadWrongAttempt: false,
+      mode: "move", // "move" | "remove"
+      selectedIdx: null,
+      draggingIdx: null,
+      dragOffset: { x: 0, y: 0 },
+      initialSticks: [],
+      sticks: [],
+      movedSet: new Set()
+    };
+
+    const dom = {
+      screenWelcome: document.getElementById("screen-welcome"),
+      screenGame: document.getElementById("screen-game"),
+      screenFinal: document.getElementById("screen-final"),
+      btnStart: document.getElementById("btn-start"),
+      btnReset: document.getElementById("btn-reset"),
+      btnHint: document.getElementById("btn-hint"),
+      btnCheck: document.getElementById("btn-check"),
+      btnNext: document.getElementById("btn-next"),
+      btnRotate: document.getElementById("btn-rotate"),
+      modeMove: document.getElementById("mode-move"),
+      modeRemove: document.getElementById("mode-remove"),
+      btnPlayAgain: document.getElementById("btn-play-again"),
+      btnBackNumeria: document.getElementById("btn-back-numeria"),
+      levelBadge: document.getElementById("level-badge"),
+      budgetPill: document.getElementById("budget-pill"),
+      scorePill: document.getElementById("score-pill"),
+      progressFill: document.getElementById("progress-fill"),
+      instruction: document.getElementById("puzzle-instruction"),
+      svg: document.getElementById("matchstick-svg"),
+      hintBox: document.getElementById("hint-box"),
+      feedbackBox: document.getElementById("feedback-box"),
+      finalScore: document.getElementById("final-score"),
+      finalSolved: document.getElementById("final-solved"),
+      finalAccuracy: document.getElementById("final-accuracy"),
+      trophyEmoji: document.getElementById("trophy-emoji"),
+      achievementBadge: document.getElementById("achievement-badge")
+    };
+
+    function svgEl(tag, attrs = {}) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      return el;
+    }
+
+    function drawStick(parent, stick) {
+      const g = svgEl("g", { transform: `translate(${stick.x}, ${stick.y}) rotate(${stick.angle})` });
+      const half = stick.len / 2;
+
+      g.appendChild(svgEl("rect", {
+        x: -half - 3, y: -8, width: stick.len + 6, height: 16, rx: 8,
+        class: "stick-glow"
+      }));
+      g.appendChild(svgEl("rect", {
+        x: -half + 2, y: -3.5, width: stick.len - 4, height: 10, rx: 5,
+        fill: "rgba(36,36,58,0.14)"
+      }));
+      g.appendChild(svgEl("rect", {
+        x: -half + 2, y: -5.2, width: stick.len - 4, height: 10.4, rx: 4.5,
+        fill: "#E5BE8A", stroke: "#B3864E", "stroke-width": 1.3
+      }));
+      g.appendChild(svgEl("ellipse", {
+        cx: -half + 9, cy: 0, rx: 7.5, ry: 6,
+        fill: "#E64A5A", stroke: "#9E2A37", "stroke-width": 1.2
+      }));
+      g.appendChild(svgEl("ellipse", {
+        cx: -half + 7.5, cy: -2, rx: 2.5, ry: 1.4,
+        fill: "#FFA6B0", opacity: 0.85
+      }));
+
+      parent.appendChild(g);
+    }
+
+    function updateHud() {
+      const puz = PUZZLES[state.idx];
+      const removedCount = state.sticks.filter(s => s.removed).length;
+      const movedCount = state.movedSet.size;
+
+      dom.levelBadge.textContent = `Puzzle ${state.idx + 1} of ${PUZZLES.length}`;
+      dom.scorePill.textContent = `Score: ${state.score}`;
+      dom.progressFill.style.width = `${((state.idx + 1) / PUZZLES.length) * 100}%`;
+      dom.instruction.textContent = puz.prompt;
+
+      dom.budgetPill.textContent = `Moved: ${movedCount}/${puz.reqMove} · Removed: ${removedCount}/${puz.reqRemove}`;
+      dom.budgetPill.classList.remove("moves-ok", "moves-warn");
+      const ok = movedCount === puz.reqMove && removedCount === puz.reqRemove;
+      if (ok) dom.budgetPill.classList.add("moves-ok");
+      else if (movedCount > puz.reqMove || removedCount > puz.reqRemove) dom.budgetPill.classList.add("moves-warn");
+    }
+
+    function renderBoard() {
+      const svg = dom.svg;
+      svg.innerHTML = "";
+
+      state.sticks.forEach((stick, i) => {
+        const cls = [
+          "stick-group",
+          state.selectedIdx === i ? "is-selected" : "",
+          state.draggingIdx === i ? "is-dragging" : "",
+          stick.removed ? "is-removed" : ""
+        ].join(" ").trim();
+
+        const g = svgEl("g", { class: cls, transform: `translate(${stick.x}, ${stick.y}) rotate(${stick.angle})` });
+        const half = stick.len / 2;
+
+        // Hit target
+        g.appendChild(svgEl("rect", {
+          x: -half - 8, y: -15, width: stick.len + 16, height: 30, rx: 12,
+          fill: "transparent"
+        }));
+        drawStick(g, { x: 0, y: 0, len: stick.len, angle: 0 });
+
+        g.addEventListener("pointerdown", e => onStickPointerDown(e, i));
+        g.addEventListener("click", e => {
+          if (state.answeredCurrent) return;
+          e.stopPropagation();
+          if (state.mode === "remove") {
+            stick.removed = !stick.removed;
+            dom.feedbackBox.classList.add("hidden");
+            renderBoard();
+          } else {
+            state.selectedIdx = state.selectedIdx === i ? null : i;
+            renderBoard();
+          }
+        });
+        svg.appendChild(g);
+      });
+
+      updateHud();
+    }
+
+    function clientToSvg(clientX, clientY) {
+      const pt = dom.svg.createSVGPoint();
+      pt.x = clientX;
+      pt.y = clientY;
+      return pt.matrixTransform(dom.svg.getScreenCTM().inverse());
+    }
+
+    function onStickPointerDown(e, i) {
+      if (state.answeredCurrent || state.mode !== "move") return;
+      const stick = state.sticks[i];
+      if (stick.removed) return;
+      e.preventDefault();
+      state.selectedIdx = i;
+      state.draggingIdx = i;
+      const p = clientToSvg(e.clientX, e.clientY);
+      state.dragOffset = { x: p.x - stick.x, y: p.y - stick.y };
+      renderBoard();
+
+      const onMove = ev => {
+        const pt = clientToSvg(ev.clientX, ev.clientY);
+        stick.x = Math.max(40, Math.min(640, pt.x - state.dragOffset.x));
+        stick.y = Math.max(35, Math.min(305, pt.y - state.dragOffset.y));
+        state.movedSet.add(i);
+        renderBoard();
+      };
+
+      const onUp = () => {
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+        window.removeEventListener("pointercancel", onUp);
+        state.draggingIdx = null;
+        renderBoard();
+      };
+
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onUp);
+      window.addEventListener("pointercancel", onUp);
+    }
+
+    function rotateSelected() {
+      if (state.answeredCurrent || state.selectedIdx === null) return;
+      const stick = state.sticks[state.selectedIdx];
+      if (stick.removed) return;
+      stick.angle = (stick.angle + 90) % 360;
+      state.movedSet.add(state.selectedIdx);
+      dom.feedbackBox.classList.add("hidden");
+      renderBoard();
+    }
+
+    function loadPuzzle(index) {
+      state.idx = index;
+      state.hintUsed = false;
+      state.answeredCurrent = false;
+      state.hadWrongAttempt = false;
+      state.selectedIdx = null;
+      state.draggingIdx = null;
+      state.movedSet = new Set();
+      state.mode = "move";
+      dom.modeMove.classList.add("active");
+      dom.modeRemove.classList.remove("active");
+
+      const clone = PUZZLES[index].sticks.map(s => ({ ...s }));
+      state.initialSticks = clone.map(s => ({ ...s }));
+      state.sticks = clone;
+
+      dom.hintBox.classList.add("hidden");
+      dom.feedbackBox.classList.add("hidden");
+      dom.btnHint.disabled = false;
+      dom.btnCheck.classList.remove("hidden");
+      dom.btnNext.classList.add("hidden");
+
+      renderBoard();
+    }
+
+    function resetPuzzle() {
+      if (state.answeredCurrent) return;
+      state.sticks = state.initialSticks.map(s => ({ ...s }));
+      state.movedSet = new Set();
+      state.selectedIdx = null;
+      dom.feedbackBox.classList.add("hidden");
+      renderBoard();
+    }
+
+    function showHint() {
+      if (state.hintUsed || state.answeredCurrent) return;
+      state.hintUsed = true;
+      dom.btnHint.disabled = true;
+      dom.hintBox.textContent = `💡 Hint: ${PUZZLES[state.idx].hint}`;
+      dom.hintBox.classList.remove("hidden");
+    }
+
+    function checkAnswer() {
+      if (state.answeredCurrent) return;
+      const puz = PUZZLES[state.idx];
+      const removedCount = state.sticks.filter(s => s.removed).length;
+      const movedCount = state.movedSet.size;
+
+      if (movedCount !== puz.reqMove || removedCount !== puz.reqRemove) {
+        state.hadWrongAttempt = true;
+        dom.feedbackBox.className = "feedback-box bad";
+        dom.feedbackBox.textContent = `Not quite! Check the rule: ${puz.prompt}.`;
+        dom.feedbackBox.classList.remove("hidden");
+        dom.screenGame.classList.remove("shake");
+        void dom.screenGame.offsetWidth;
+        dom.screenGame.classList.add("shake");
+        return;
+      }
+
+      state.answeredCurrent = true;
+      state.solvedCount++;
+      if (!state.hadWrongAttempt) state.firstTryClean++;
+      const pts = state.hintUsed ? 70 : 100;
+      state.score += pts;
+
+      dom.feedbackBox.className = "feedback-box ok anim-pop";
+      dom.feedbackBox.textContent = `🎉 BRILLIANT! YOU CRACKED IT! (+${pts} pts)`;
+      dom.feedbackBox.classList.remove("hidden");
+      dom.btnCheck.classList.add("hidden");
+      dom.btnHint.disabled = true;
+      dom.btnNext.textContent = state.idx === PUZZLES.length - 1 ? "VIEW FINAL SCORE →" : "NEXT PUZZLE →";
+      dom.btnNext.classList.remove("hidden");
+      updateHud();
+    }
+
+    function showFinalScreen() {
+      dom.screenGame.classList.add("hidden");
+      dom.screenFinal.classList.remove("hidden");
+      const accuracy = Math.round((state.firstTryClean / PUZZLES.length) * 100);
+      dom.finalScore.textContent = String(state.score);
+      dom.finalSolved.textContent = `${state.solvedCount} / ${PUZZLES.length}`;
+      dom.finalAccuracy.textContent = `${accuracy}%`;
+
+      let title = "KEEP THINKING!", emoji = "💡";
+      if (state.score >= 900) { title = "MATCHSTICK MASTER"; emoji = "🏆"; }
+      else if (state.score >= 700) { title = "LOGIC LEGEND"; emoji = "🌟"; }
+      else if (state.score >= 400) { title = "PUZZLE PRO"; emoji = "🔥"; }
+      dom.achievementBadge.textContent = title;
+      dom.trophyEmoji.textContent = emoji;
+    }
+
+    function startChallenge() {
+      state.score = 0;
+      state.solvedCount = 0;
+      state.firstTryClean = 0;
+      dom.screenWelcome.classList.add("hidden");
+      dom.screenFinal.classList.add("hidden");
+      dom.screenGame.classList.remove("hidden");
+      loadPuzzle(0);
+    }
+
+    dom.btnStart.addEventListener("click", startChallenge);
+    dom.btnReset.addEventListener("click", resetPuzzle);
+    dom.btnHint.addEventListener("click", showHint);
+    dom.btnCheck.addEventListener("click", checkAnswer);
+    dom.btnRotate.addEventListener("click", rotateSelected);
+    dom.modeMove.addEventListener("click", () => {
+      state.mode = "move";
+      dom.modeMove.classList.add("active");
+      dom.modeRemove.classList.remove("active");
+    });
+    dom.modeRemove.addEventListener("click", () => {
+      state.mode = "remove";
+      dom.modeRemove.classList.add("active");
+      dom.modeMove.classList.remove("active");
+    });
+    dom.btnNext.addEventListener("click", () => {
+      if (state.idx < PUZZLES.length - 1) loadPuzzle(state.idx + 1);
+      else showFinalScreen();
+    });
+    dom.btnPlayAgain.addEventListener("click", startChallenge);
+    dom.btnBackNumeria.addEventListener("click", () => {
+      dom.screenFinal.classList.add("hidden");
+      dom.screenGame.classList.add("hidden");
+      dom.screenWelcome.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>

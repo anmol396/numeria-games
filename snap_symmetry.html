@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>NUMERIA – SnapSymmetry | Patterns & Logic Challenge</title>
+<style>
+  :root {
+    --bg: #F6FBF9;
+    --card: #FFFFFF;
+    --teal: #0D9488;
+    --teal-dark: #0F766E;
+    --teal-soft: #E6F7F5;
+    --coral: #F97316;
+    --coral-dark: #EA580C;
+    --coral-soft: #FFF1E6;
+    --amber: #EAB308;
+    --amber-soft: #FEF9C3;
+    --rose: #E11D48;
+    --rose-soft: #FFE4E6;
+    --text: #1E293B;
+    --text-muted: #526277;
+    --border: #D9E6E3;
+    --shadow-sm: 0 4px 12px rgba(13, 148, 136, 0.07);
+    --shadow-md: 0 12px 28px rgba(13, 148, 136, 0.11);
+    --radius-sm: 12px;
+    --radius-md: 18px;
+    --radius-lg: 24px;
+    --radius-pill: 999px;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(13, 148, 136, 0.10) 0%, transparent 40%),
+      radial-gradient(circle at 88% 12%, rgba(249, 115, 22, 0.09) 0%, transparent 38%),
+      radial-gradient(circle at 80% 90%, rgba(234, 179, 8, 0.10) 0%, transparent 40%);
+  }
+
+  .app {
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 14px 16px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: none;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text);
+    text-align: left;
+  }
+
+  .brand-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, var(--teal), #2DD4BF);
+    color: #FFFFFF;
+    font-weight: 900;
+    font-size: 1.15rem;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 6px 14px rgba(13, 148, 136, 0.25);
+  }
+
+  .brand-name {
+    font-size: 1.05rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    line-height: 1.1;
+  }
+
+  .brand-sub {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--teal-dark);
+  }
+
+  .top-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pill-btn {
+    min-height: 42px;
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pill-btn:hover {
+    border-color: var(--teal);
+    color: var(--teal-dark);
+  }
+
+  .pill-btn.active {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #FFFFFF;
+  }
+
+  .screen {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+    animation: fadeIn 0.28s ease;
+  }
+
+  .screen.active { display: flex; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px 20px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .center { text-align: center; }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal-dark);
+    background: var(--teal-soft);
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    margin-bottom: 10px;
+  }
+
+  h1.title {
+    font-size: clamp(2rem, 6vw, 2.7rem);
+    font-weight: 900;
+    margin: 0 0 8px;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .lead {
+    font-size: 0.98rem;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin: 0 auto 20px;
+    line-height: 1.5;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .btn {
+    min-height: 48px;
+    padding: 12px 24px;
+    border-radius: var(--radius-pill);
+    border: none;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.15s;
+  }
+
+  .btn:active { transform: scale(0.97); }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--teal), #14B8A6);
+    color: #FFFFFF;
+    box-shadow: 0 8px 20px rgba(13, 148, 136, 0.28);
+  }
+
+  .btn-secondary {
+    background: var(--bg);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--teal);
+    color: var(--teal-dark);
+  }
+
+  /* HUD */
+  .hud {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .hud-box {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 6px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .hud-label {
+    font-size: 0.66rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+
+  .hud-val {
+    font-size: 1.12rem;
+    font-weight: 900;
+    color: var(--text);
+  }
+
+  .timer-bar-wrap {
+    width: 100%;
+    height: 10px;
+    background: #E2ECEA;
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  .timer-bar {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--amber), var(--coral));
+    border-radius: var(--radius-pill);
+    transition: width 0.2s linear;
+  }
+
+  .pattern-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .rule-tag {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--coral-dark);
+    background: var(--coral-soft);
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+  }
+
+  .shift-pill {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--teal-dark);
+    background: var(--teal-soft);
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+  }
+
+  .board-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    margin: 0 auto 14px;
+    transition: box-shadow 0.3s ease;
+    border-radius: var(--radius-md);
+  }
+
+  .board-wrap.combo-flash {
+    box-shadow: 0 0 0 5px rgba(13, 148, 136, 0.35);
+  }
+
+  .board-wrap.wrong-flash {
+    box-shadow: 0 0 0 5px rgba(225, 29, 72, 0.28);
+  }
+
+  .symmetry-grid {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    padding: 12px;
+    background: var(--bg);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-md);
+    position: relative;
+  }
+
+  .symmetry-grid.shift-pulse {
+    animation: shiftPulse 0.6s ease;
+  }
+
+  @keyframes shiftPulse {
+    0% { transform: scale(1); }
+    45% { transform: scale(0.975); border-color: var(--coral); }
+    100% { transform: scale(1); }
+  }
+
+  .axis-line {
+    position: absolute;
+    pointer-events: none;
+    z-index: 4;
+    border-color: rgba(13, 148, 136, 0.55);
+  }
+
+  .axis-v {
+    top: 6px;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 2.5px dashed rgba(13, 148, 136, 0.65);
+  }
+
+  .axis-h {
+    left: 6px;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-top: 2.5px dashed rgba(13, 148, 136, 0.65);
+  }
+
+  .axis-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 3px solid var(--teal);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.16);
+  }
+
+  .sym-cell {
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+    font-weight: 900;
+    color: var(--text);
+  }
+
+  .sym-cell svg {
+    width: 82%;
+    height: 82%;
+    transition: transform 0.45s ease;
+  }
+
+  .sym-cell.missing {
+    background: var(--coral-soft);
+    border: 2.5px dashed var(--coral);
+    color: var(--coral-dark);
+    font-size: 1.7rem;
+    font-weight: 900;
+  }
+
+  .sym-cell.filled-correct {
+    background: var(--teal-soft);
+    border: 2.5px solid var(--teal);
+    animation: popIn 0.35s ease;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.84); }
+    100% { transform: scale(1); }
+  }
+
+  .feedback-strip {
+    min-height: 24px;
+    text-align: center;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--teal-dark);
+    margin-bottom: 10px;
+  }
+
+  .feedback-strip.error {
+    color: var(--rose);
+  }
+
+  .options-label {
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    max-width: 440px;
+    margin: 0 auto 14px;
+  }
+
+  .opt-btn {
+    aspect-ratio: 1 / 1;
+    border-radius: 14px;
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    padding: 8px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.14s, border-color 0.14s, background 0.14s;
+    position: relative;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--teal);
+    transform: translateY(-2px);
+  }
+
+  .opt-btn:active:not(:disabled) { transform: scale(0.95); }
+
+  .opt-btn.correct {
+    background: var(--teal-soft);
+    border-color: var(--teal);
+  }
+
+  .opt-btn.wrong {
+    background: var(--rose-soft);
+    border-color: var(--rose);
+    animation: shake 0.35s ease;
+    opacity: 0.72;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  .opt-btn svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .opt-key {
+    position: absolute;
+    top: 4px;
+    left: 6px;
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    opacity: 0.75;
+  }
+
+  .board-actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 420px;
+    margin: 14px auto 20px;
+  }
+
+  .stat-pill {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 8px;
+  }
+
+  .stat-pill strong {
+    display: block;
+    font-size: 1.35rem;
+    color: var(--teal-dark);
+  }
+
+  .stat-pill span {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--text);
+    color: #FFFFFF;
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
+    font-weight: 700;
+    opacity: 0;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top-bar">
+    <button type="button" class="brand" id="btnHome">
+      <span class="brand-badge">S</span>
+      <span>
+        <span class="brand-name" style="display:block;">NUMERIA</span>
+        <span class="brand-sub">SnapSymmetry · Light Edition</span>
+      </span>
+    </button>
+    <div class="top-actions">
+      <button type="button" class="pill-btn" id="btnBestBadge">BEST: 0</button>
+      <button type="button" class="pill-btn" id="btnPauseTop" style="display:none;">PAUSE</button>
+    </div>
+  </header>
+
+  <!-- WELCOME SCREEN -->
+  <section class="screen active" id="screenWelcome">
+    <div class="card center">
+      <div class="eyebrow">Patterns &middot; Symmetry &middot; Logic</div>
+      <h1 class="title">SnapSymmetry</h1>
+      <p class="lead">
+        A pattern keeps changing! Study the visible symmetry axis or number sequence, spot the missing <strong>?</strong> tile, and snap the exact match before the 15-second timer runs out.
+      </p>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btnStart">START GAME</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME SCREEN -->
+  <section class="screen" id="screenGame">
+    <div class="hud">
+      <div class="hud-box">
+        <div class="hud-label">Score</div>
+        <div class="hud-val" id="hudScore">0</div>
+      </div>
+      <div class="hud-box">
+        <div class="hud-label">Streak</div>
+        <div class="hud-val" id="hudStreak">0</div>
+      </div>
+      <div class="hud-box">
+        <div class="hud-label">Level</div>
+        <div class="hud-val" id="hudLevel">1</div>
+      </div>
+      <div class="hud-box">
+        <div class="hud-label">Time</div>
+        <div class="hud-val" id="hudTime">15.0s</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="timer-bar-wrap" id="timerBarWrap">
+        <div class="timer-bar" id="timerBar"></div>
+      </div>
+
+      <div class="pattern-meta">
+        <span class="rule-tag" id="ruleLabel">Mirror Left ↔ Right</span>
+        <span class="shift-pill" id="shiftStatus">Next shift: 10s</span>
+        <span style="font-size:0.8rem; font-weight:800; color:var(--text-muted);" id="gridLabel">2 × 2 Grid</span>
+      </div>
+
+      <div class="board-wrap" id="boardWrap">
+        <div class="symmetry-grid" id="symmetryGrid"></div>
+      </div>
+
+      <div class="feedback-strip" id="feedbackStrip"></div>
+
+      <div class="options-label">Tap the missing tile (or press 1–4 on laptop)</div>
+      <div class="options-grid" id="optionsGrid"></div>
+
+      <div class="board-actions">
+        <button type="button" class="pill-btn" id="btnSkipPattern">↻ NEW PATTERN</button>
+        <button type="button" class="pill-btn active" id="btnAxisGame">AXIS: ON</button>
+        <button type="button" class="pill-btn active" id="btnShiftGame">SHIFT: ON</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME OVER SCREEN -->
+  <section class="screen" id="screenOver">
+    <div class="card center">
+      <div class="eyebrow" style="background:var(--coral-soft); color:var(--coral-dark);">Round Complete</div>
+      <h2 class="title" style="font-size:2rem;" id="overTitle">TIME'S UP!</h2>
+      <p class="lead" id="overSub">Sharp eye for patterns! Try beating your best score.</p>
+
+      <div class="stats-row">
+        <div class="stat-pill"><strong id="statScore">0</strong><span>Score</span></div>
+        <div class="stat-pill"><strong id="statBest">0</strong><span>Best</span></div>
+        <div class="stat-pill"><strong id="statStreak">0</strong><span>Max Streak</span></div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btnPlayAgain">PLAY AGAIN</button>
+        <button type="button" class="btn btn-secondary" id="btnBackHome">HOME</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    NUMERIA – Where Numbers Become Magic! &bull; Crisp Light Theme for Phone &amp; Laptop
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const BEST_KEY = "numeria_snapsymmetry_best_v2";
+  const COLORS = ["#0D9488", "#F97316", "#EAB308", "#0284C7", "#E11D48", "#8B5CF6"];
+  const ROUND_TIME = 15;
+  const SHIFT_INTERVAL = 10;
+
+  const state = {
+    liveShift: true,
+    showAxis: true,
+    score: 0,
+    best: Number(localStorage.getItem(BEST_KEY) || 0),
+    streak: 0,
+    maxStreak: 0,
+    level: 1,
+    timeLeft: ROUND_TIME,
+    timeTotal: ROUND_TIME,
+    shiftCountdown: SHIFT_INTERVAL,
+    paused: false,
+    locked: false,
+    timerId: null,
+    currentPuzzle: null
+  };
+
+  const els = {
+    screens: {
+      welcome: document.getElementById("screenWelcome"),
+      game: document.getElementById("screenGame"),
+      over: document.getElementById("screenOver")
+    },
+    btnBestBadge: document.getElementById("btnBestBadge"),
+    btnPauseTop: document.getElementById("btnPauseTop"),
+    btnAxisGame: document.getElementById("btnAxisGame"),
+    btnShiftGame: document.getElementById("btnShiftGame"),
+    hudScore: document.getElementById("hudScore"),
+    hudStreak: document.getElementById("hudStreak"),
+    hudLevel: document.getElementById("hudLevel"),
+    hudTime: document.getElementById("hudTime"),
+    timerBarWrap: document.getElementById("timerBarWrap"),
+    timerBar: document.getElementById("timerBar"),
+    ruleLabel: document.getElementById("ruleLabel"),
+    shiftStatus: document.getElementById("shiftStatus"),
+    gridLabel: document.getElementById("gridLabel"),
+    boardWrap: document.getElementById("boardWrap"),
+    symmetryGrid: document.getElementById("symmetryGrid"),
+    feedbackStrip: document.getElementById("feedbackStrip"),
+    optionsGrid: document.getElementById("optionsGrid"),
+    overTitle: document.getElementById("overTitle"),
+    statScore: document.getElementById("statScore"),
+    statBest: document.getElementById("statBest"),
+    statStreak: document.getElementById("statStreak"),
+    toast: document.getElementById("toast")
+  };
+
+  function showScreen(name) {
+    Object.values(els.screens).forEach(s => s.classList.remove("active"));
+    els.screens[name].classList.add("active");
+    els.btnPauseTop.style.display = name === "game" ? "inline-flex" : "none";
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    els.toast.textContent = msg;
+    els.toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => els.toast.classList.remove("show"), 1800);
+  }
+
+  function updateBestBadge() {
+    els.btnBestBadge.textContent = `BEST: ${state.best}`;
+  }
+
+  function syncToggleButtons() {
+    els.btnShiftGame.textContent = `SHIFT: ${state.liveShift ? "ON" : "OFF"}`;
+    els.btnShiftGame.classList.toggle("active", state.liveShift);
+
+    els.btnAxisGame.textContent = `AXIS: ${state.showAxis ? "ON" : "OFF"}`;
+    els.btnAxisGame.classList.toggle("active", state.showAxis);
+
+    els.shiftStatus.style.display = state.liveShift ? "inline-block" : "none";
+  }
+
+  function tileSVG(tile) {
+    if (tile.kind === "dots") {
+      const positions = {
+        1: [[50, 50]],
+        2: [[30, 50], [70, 50]],
+        3: [[50, 26], [28, 70], [72, 70]],
+        4: [[30, 30], [70, 30], [30, 70], [70, 70]],
+        5: [[30, 30], [70, 30], [50, 50], [30, 70], [70, 70]],
+        6: [[30, 24], [70, 24], [30, 50], [70, 50], [30, 76], [70, 76]],
+        7: [[30, 24], [70, 24], [50, 37], [30, 50], [70, 50], [30, 76], [70, 76]],
+        8: [[26, 26], [50, 26], [74, 26], [26, 50], [74, 50], [26, 74], [50, 74], [74, 74]],
+        9: [[26, 26], [50, 26], [74, 26], [26, 50], [50, 50], [74, 50], [26, 74], [50, 74], [74, 74]]
+      };
+      const pts = positions[tile.count] || positions[1];
+      const circles = pts.map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="9.5" fill="${tile.color}" />`).join("");
+      return `<svg viewBox="0 0 100 100" aria-hidden="true">${circles}</svg>`;
+    }
+
+    const shapes = {
+      triangle: `<polygon points="50,14 86,82 14,82" fill="${tile.color}" />`,
+      half: `<path d="M16,16 L84,16 L16,84 Z" fill="${tile.color}" /><circle cx="70" cy="70" r="10.5" fill="${tile.accent}" />`,
+      arrow: `<polygon points="50,12 84,48 64,48 64,86 36,86 36,48 16,48" fill="${tile.color}" />`,
+      lshape: `<path d="M18,18 H46 V54 H82 V82 H18 Z" fill="${tile.color}" /><circle cx="68" cy="32" r="11" fill="${tile.accent}" />`,
+      petal: `<path d="M50,12 C82,12 88,44 50,88 C12,44 18,12 50,12 Z" fill="${tile.color}" /><circle cx="50" cy="36" r="10" fill="#FFFFFF" />`,
+      plus: `<rect x="38" y="14" width="24" height="72" rx="8" fill="${tile.color}" /><rect x="14" y="38" width="72" height="24" rx="8" fill="${tile.accent}" />`
+    };
+    const sx = tile.flip ? -1 : 1;
+    const rot = ((tile.rot % 360) + 360) % 360;
+    return `<svg viewBox="0 0 100 100" aria-hidden="true">
+      <g transform="translate(50,50) rotate(${rot}) scale(${sx},1) translate(-50,-50)">
+        ${shapes[tile.shape]}
+      </g>
+    </svg>`;
+  }
+
+  function normRot(r) {
+    return ((r % 360) + 360) % 360;
+  }
+
+  function sameTile(a, b) {
+    if (a.kind !== b.kind) return false;
+    if (a.kind === "dots") return a.count === b.count && a.color === b.color;
+    return a.shape === b.shape && a.color === b.color && a.accent === b.accent &&
+      normRot(a.rot) === normRot(b.rot) && Boolean(a.flip) === Boolean(b.flip);
+  }
+
+  function randomShapeTile() {
+    const shapeKeys = ["half", "lshape", "arrow", "petal"];
+    const c1 = COLORS[Math.floor(Math.random() * COLORS.length)];
+    let c2 = COLORS[Math.floor(Math.random() * COLORS.length)];
+    if (c2 === c1) c2 = "#FBBF24";
+    return {
+      kind: "shape",
+      shape: shapeKeys[Math.floor(Math.random() * shapeKeys.length)],
+      color: c1,
+      accent: c2,
+      rot: [0, 90, 180, 270][Math.floor(Math.random() * 4)],
+      flip: false
+    };
+  }
+
+  function buildOptions(answer) {
+    const opts = [answer];
+    if (answer.kind === "dots") {
+      const candidates = [answer.count - 1, answer.count + 1, answer.count + 2, answer.count - 2]
+        .filter(n => n >= 1 && n <= 9);
+      for (const n of candidates) {
+        if (opts.length >= 4) break;
+        const cand = { ...answer, count: n };
+        if (!opts.some(o => sameTile(o, cand))) opts.push(cand);
+      }
+      while (opts.length < 4) {
+        const n = 1 + Math.floor(Math.random() * 9);
+        const cand = { ...answer, count: n };
+        if (!opts.some(o => sameTile(o, cand))) opts.push(cand);
+      }
+    } else {
+      const twists = [
+        { ...answer, rot: normRot(answer.rot + 90) },
+        { ...answer, rot: normRot(answer.rot + 180) },
+        { ...answer, flip: !answer.flip },
+        { ...answer, rot: normRot(answer.rot + 270) },
+        { ...answer, color: COLORS[(COLORS.indexOf(answer.color) + 1) % COLORS.length] }
+      ];
+      for (const tw of twists) {
+        if (opts.length >= 4) break;
+        if (!opts.some(o => sameTile(o, tw))) opts.push(tw);
+      }
+      while (opts.length < 4) opts.push(randomShapeTile());
+    }
+    return opts.sort(() => Math.random() - 0.5);
+  }
+
+  function reasonForMismatch(picked, answer) {
+    if (picked.kind === "dots" && answer.kind === "dots") {
+      return picked.count < answer.count
+        ? `Too few dots (${picked.count}) — check the sequence step!`
+        : `Too many dots (${picked.count}) — check the sequence step!`;
+    }
+    if (picked.color !== answer.color) return "Wrong color — match the pattern's hue.";
+    if (Boolean(picked.flip) !== Boolean(answer.flip)) return "That tile is flipped instead of mirrored properly.";
+    if (normRot(picked.rot) !== normRot(answer.rot)) return "Check the rotation angle (90° turn).";
+    return "Not quite! Compare against the symmetry axis.";
+  }
+
+  function generatePuzzle() {
+    const types = ["mirrorH", "mirrorV", "rotate90", "dotSeq"];
+    const rule = types[Math.floor(Math.random() * types.length)];
+    let size = 2;
+    let grid = [];
+    let ruleText = "";
+    let axis = "none";
+
+    if (rule === "dotSeq") {
+      size = 2;
+      const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+      const step = Math.random() > 0.4 ? 2 : 1;
+      const start = step === 2 ? 1 + Math.floor(Math.random() * 2) : 1 + Math.floor(Math.random() * 5);
+      for (let i = 0; i < 4; i++) {
+        grid.push({ kind: "dots", count: start + i * step, color });
+      }
+      ruleText = `Dot Sequence (+${step} each tile)`;
+      axis = "none";
+    } else if (rule === "mirrorH") {
+      size = state.level >= 4 ? 3 : 2;
+      const base = randomShapeTile();
+      ruleText = "Mirror Left ↔ Right";
+      axis = "v";
+      if (size === 2) {
+        grid = [
+          { ...base },
+          { ...base, flip: !base.flip },
+          { ...base, rot: normRot(base.rot + 180) },
+          { ...base, rot: normRot(base.rot + 180), flip: !base.flip }
+        ];
+      } else {
+        const mid = { ...base, shape: "plus", rot: 0, flip: false };
+        grid = [
+          { ...base },
+          { ...mid },
+          { ...base, flip: !base.flip },
+          { ...base, rot: normRot(base.rot + 90) },
+          { ...mid },
+          { ...base, rot: normRot(base.rot + 90), flip: !base.flip },
+          { ...base, rot: normRot(base.rot + 180) },
+          { ...mid },
+          { ...base, rot: normRot(base.rot + 180), flip: !base.flip }
+        ];
+      }
+    } else if (rule === "mirrorV") {
+      size = 2;
+      const base = randomShapeTile();
+      ruleText = "Mirror Top ↕ Bottom";
+      axis = "h";
+      grid = [
+        { ...base },
+        { ...base, rot: normRot(base.rot + 90) },
+        { ...base, rot: normRot(base.rot + 180), flip: !base.flip },
+        { ...base, rot: normRot(base.rot + 270), flip: !base.flip }
+      ];
+    } else {
+      size = 2;
+      const base = randomShapeTile();
+      ruleText = "Rotational Symmetry (+90°)";
+      axis = "dot";
+      grid = [
+        { ...base },
+        { ...base, rot: normRot(base.rot + 90) },
+        { ...base, rot: normRot(base.rot + 270) },
+        { ...base, rot: normRot(base.rot + 180) }
+      ];
+    }
+
+    const validIndices = grid.map((_, i) => i).filter(i => !(size === 3 && (i === 1 || i === 4 || i === 7)));
+    const missingIndex = validIndices[Math.floor(Math.random() * validIndices.length)];
+    const answer = { ...grid[missingIndex] };
+    const options = buildOptions(answer);
+
+    return { rule, size, grid, missingIndex, answer, options, ruleText, axis };
+  }
+
+  function shiftActivePattern() {
+    const p = state.currentPuzzle;
+    if (!p || state.locked || state.paused) return;
+
+    if (p.rule === "dotSeq") {
+      const nextColor = COLORS[(COLORS.indexOf(p.answer.color) + 1) % COLORS.length];
+      p.grid.forEach(t => { t.color = nextColor; });
+      p.answer.color = nextColor;
+      p.options.forEach(o => { o.color = nextColor; });
+    } else {
+      p.grid.forEach(t => { t.rot = normRot(t.rot + 90); });
+      p.answer.rot = normRot(p.answer.rot + 90);
+      p.options.forEach(o => { o.rot = normRot(o.rot + 90); });
+    }
+
+    els.symmetryGrid.classList.remove("shift-pulse");
+    void els.symmetryGrid.offsetWidth;
+    els.symmetryGrid.classList.add("shift-pulse");
+
+    renderGridAndOptions();
+    showToast("Pattern shifted! Keep your eye on the rule.");
+  }
+
+  function renderGridAndOptions() {
+    const p = state.currentPuzzle;
+    els.ruleLabel.textContent = p.ruleText;
+    els.gridLabel.textContent = `${p.size} × ${p.size} Grid`;
+    els.symmetryGrid.style.gridTemplateColumns = `repeat(${p.size}, 1fr)`;
+    els.symmetryGrid.innerHTML = "";
+
+    p.grid.forEach((tile, idx) => {
+      const cell = document.createElement("div");
+      cell.className = "sym-cell" + (idx === p.missingIndex ? " missing" : "");
+      cell.dataset.idx = String(idx);
+      cell.innerHTML = idx === p.missingIndex ? "?" : tileSVG(tile);
+      els.symmetryGrid.appendChild(cell);
+    });
+
+    if (state.showAxis && p.axis !== "none") {
+      const line = document.createElement("div");
+      line.className = "axis-line " + (p.axis === "v" ? "axis-v" : p.axis === "h" ? "axis-h" : "axis-dot");
+      els.symmetryGrid.appendChild(line);
+    }
+
+    els.optionsGrid.innerHTML = "";
+    p.options.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+      btn.setAttribute("aria-label", `Option ${idx + 1}`);
+      btn.innerHTML = `<span class="opt-key">${idx + 1}</span>${tileSVG(opt)}`;
+      btn.addEventListener("click", () => handlePick(idx, btn));
+      els.optionsGrid.appendChild(btn);
+    });
+  }
+
+  function loadNewPuzzle() {
+    state.currentPuzzle = generatePuzzle();
+    state.locked = false;
+    state.shiftCountdown = SHIFT_INTERVAL;
+    els.feedbackStrip.textContent = "";
+    els.feedbackStrip.classList.remove("error");
+    els.boardWrap.classList.remove("combo-flash", "wrong-flash");
+    renderGridAndOptions();
+    resetRoundTimer();
+    updateHud();
+  }
+
+  function handlePick(optIdx, btnEl) {
+    if (state.locked || state.paused) return;
+    const p = state.currentPuzzle;
+    const picked = p.options[optIdx];
+    const isCorrect = sameTile(picked, p.answer);
+
+    if (isCorrect) {
+      state.locked = true;
+      stopTimer();
+      btnEl.classList.add("correct");
+      const missingCell = els.symmetryGrid.querySelector(".missing");
+      if (missingCell) {
+        missingCell.classList.remove("missing");
+        missingCell.classList.add("filled-correct");
+        missingCell.innerHTML = tileSVG(p.answer);
+      }
+      els.boardWrap.classList.add("combo-flash");
+      state.streak += 1;
+      state.maxStreak = Math.max(state.maxStreak, state.streak);
+      state.score += 10 + state.streak * 2;
+      state.level = Math.floor(state.score / 50) + 1;
+      if (state.score > state.best) {
+        state.best = state.score;
+        localStorage.setItem(BEST_KEY, String(state.best));
+        updateBestBadge();
+      }
+      els.feedbackStrip.classList.remove("error");
+      els.feedbackStrip.textContent = `Snap! +${10 + state.streak * 2} pts`;
+      updateHud();
+      setTimeout(loadNewPuzzle, 800);
+    } else {
+      btnEl.classList.add("wrong");
+      btnEl.disabled = true;
+      state.streak = 0;
+      els.boardWrap.classList.remove("wrong-flash");
+      void els.boardWrap.offsetWidth;
+      els.boardWrap.classList.add("wrong-flash");
+      els.feedbackStrip.classList.add("error");
+      els.feedbackStrip.textContent = reasonForMismatch(picked, p.answer);
+      state.timeLeft = Math.max(0.5, state.timeLeft - 1);
+      updateHud();
+    }
+  }
+
+  function stopTimer() {
+    if (state.timerId) {
+      clearInterval(state.timerId);
+      state.timerId = null;
+    }
+  }
+
+  function resetRoundTimer() {
+    stopTimer();
+    els.timerBarWrap.style.visibility = "visible";
+
+    state.timeTotal = ROUND_TIME;
+    state.timeLeft = state.timeTotal;
+    els.hudTime.textContent = state.timeLeft.toFixed(1) + "s";
+    els.timerBar.style.width = "100%";
+    els.shiftStatus.textContent = `Next shift: ${Math.ceil(state.shiftCountdown)}s`;
+
+    state.timerId = setInterval(() => {
+      if (state.paused || state.locked) return;
+
+      state.timeLeft = Math.max(0, state.timeLeft - 0.1);
+      els.hudTime.textContent = state.timeLeft.toFixed(1) + "s";
+      els.timerBar.style.width = `${(state.timeLeft / state.timeTotal) * 100}%`;
+      if (state.timeLeft <= 0) {
+        endGame("TIME'S UP!");
+        return;
+      }
+
+      if (state.liveShift) {
+        state.shiftCountdown -= 0.1;
+        els.shiftStatus.textContent = `Next shift: ${Math.max(1, Math.ceil(state.shiftCountdown))}s`;
+        if (state.shiftCountdown <= 0) {
+          state.shiftCountdown = SHIFT_INTERVAL;
+          shiftActivePattern();
+        }
+      }
+    }, 100);
+  }
+
+  function updateHud() {
+    els.hudScore.textContent = String(state.score);
+    els.hudStreak.textContent = state.streak >= 2 ? `${state.streak}🔥` : String(state.streak);
+    els.hudLevel.textContent = String(state.level);
+  }
+
+  function startGame() {
+    state.score = 0;
+    state.streak = 0;
+    state.maxStreak = 0;
+    state.level = 1;
+    state.paused = false;
+    els.btnPauseTop.textContent = "PAUSE";
+    syncToggleButtons();
+    showScreen("game");
+    loadNewPuzzle();
+  }
+
+  function endGame(title) {
+    stopTimer();
+    els.overTitle.textContent = title;
+    els.statScore.textContent = String(state.score);
+    els.statBest.textContent = String(state.best);
+    els.statStreak.textContent = String(state.maxStreak);
+    showScreen("over");
+  }
+
+  function toggleAxis() {
+    state.showAxis = !state.showAxis;
+    syncToggleButtons();
+    if (els.screens.game.classList.contains("active") && state.currentPuzzle) {
+      renderGridAndOptions();
+    }
+  }
+
+  function toggleShift() {
+    state.liveShift = !state.liveShift;
+    syncToggleButtons();
+  }
+
+  els.btnAxisGame.addEventListener("click", toggleAxis);
+  els.btnShiftGame.addEventListener("click", toggleShift);
+
+  document.getElementById("btnSkipPattern").addEventListener("click", () => {
+    if (state.locked) return;
+    state.streak = 0;
+    loadNewPuzzle();
+    showToast("Loaded a new pattern");
+  });
+
+  document.getElementById("btnHome").addEventListener("click", () => {
+    stopTimer();
+    showScreen("welcome");
+  });
+  document.getElementById("btnStart").addEventListener("click", startGame);
+  document.getElementById("btnPlayAgain").addEventListener("click", startGame);
+  document.getElementById("btnBackHome").addEventListener("click", () => showScreen("welcome"));
+  els.btnPauseTop.addEventListener("click", () => {
+    state.paused = !state.paused;
+    els.btnPauseTop.textContent = state.paused ? "RESUME" : "PAUSE";
+    showToast(state.paused ? "Paused" : "Resumed");
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (!els.screens.game.classList.contains("active")) return;
+    const idx = ["1", "2", "3", "4"].indexOf(e.key);
+    if (idx !== -1) {
+      const btn = els.optionsGrid.querySelectorAll(".opt-btn")[idx];
+      if (btn && !btn.disabled) btn.click();
+    }
+  });
+
+  syncToggleButtons();
+  updateBestBadge();
+})();
+</script>
+</body>
+</html>

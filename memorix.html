@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MEMORIX – Train Your Brain. Challenge Your Memory.</title>
+  <style>
+    :root {
+      --bg: #F8FAFF;
+      --card: #FFFFFF;
+      --purple: #7654D6;
+      --purple-dark: #5736B5;
+      --purple-soft: #EFEAFE;
+      --sky: #48A9E8;
+      --yellow: #FFD45C;
+      --mint: #65CBA0;
+      --mint-dark: #42A77C;
+      --coral: #FF8290;
+      --coral-dark: #DF5C6B;
+      --text: #24243A;
+      --muted: #5A5A76;
+      --border: #E3E8F7;
+      --shadow: 0 20px 44px -14px rgba(87, 54, 181, 0.15), 0 4px 12px rgba(36, 36, 58, 0.04);
+      --shadow-sm: 0 6px 16px rgba(36, 36, 58, 0.06);
+      --radius: 26px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 12%, rgba(72, 169, 232, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(255, 212, 92, 0.22) 0%, transparent 38%),
+        radial-gradient(circle at 85% 90%, rgba(101, 203, 160, 0.17) 0%, transparent 42%),
+        radial-gradient(circle at 12% 88%, rgba(255, 130, 144, 0.15) 0%, transparent 38%);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: max(12px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
+      line-height: 1.5;
+    }
+
+    /* Subtle floating geometric accents */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .geo-float {
+      position: absolute;
+      opacity: 0.22;
+      animation: floatShape 12s ease-in-out infinite;
+    }
+
+    .gf-1 {
+      width: 22px; height: 22px; border-radius: 6px;
+      background: var(--purple); top: 12%; left: 8%;
+      transform: rotate(15deg);
+    }
+    .gf-2 {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--sky); top: 20%; right: 10%;
+      animation-delay: -3s;
+    }
+    .gf-3 {
+      width: 24px; height: 24px; border-radius: 7px;
+      background: var(--yellow); bottom: 18%; left: 11%;
+      animation-delay: -6s;
+    }
+    .gf-4 {
+      width: 20px; height: 20px; border-radius: 50%;
+      background: var(--mint); bottom: 14%; right: 9%;
+      animation-delay: -9s;
+    }
+
+    @keyframes floatShape {
+      0%, 100% { transform: translateY(0px) rotate(12deg); }
+      50% { transform: translateY(-10px) rotate(28deg); }
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 600px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 26px 20px;
+      box-shadow: var(--shadow);
+      border: 1.5px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .screen::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--purple), var(--sky), var(--yellow), var(--mint), var(--coral));
+    }
+
+    .screen.active {
+      display: block;
+      animation: screenFade 0.36s var(--ease) forwards;
+    }
+
+    @keyframes screenFade {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .text-center { text-align: center; }
+
+    /* Top HUD inside active game screens */
+    .hud-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #F5F7FF;
+      border: 1.5px solid #E1E7F8;
+      border-radius: 16px;
+      padding: 9px 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hud-chip {
+      background: #FFFFFF;
+      border: 1px solid #DCE3F5;
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .hud-chip strong {
+      color: var(--purple);
+    }
+
+    .streak-chip {
+      background: #FFF6D6;
+      border-color: #FFE082;
+      color: #875F00;
+    }
+
+    .btn-mini {
+      border: 1.5px solid #D6DCF7;
+      background: #FFFFFF;
+      color: var(--purple-dark);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-mini:hover { background: #EEF2FF; }
+    .btn-mini:active { transform: scale(0.95); }
+
+    /* Welcome Screen */
+    .brand-pill {
+      display: inline-block;
+      background: var(--purple-soft);
+      color: var(--purple);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+
+    .game-title {
+      font-size: clamp(2.2rem, 8vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      background: linear-gradient(125deg, var(--purple) 15%, var(--sky) 85%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+    }
+
+    .game-subtitle {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .game-hook {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--purple);
+      margin-bottom: 16px;
+    }
+
+    /* CSS Memory Illustration */
+    .memory-visual {
+      position: relative;
+      width: 170px;
+      height: 120px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .memory-core {
+      width: 88px;
+      height: 88px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, var(--purple), var(--sky));
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      font-size: 1.7rem;
+      font-weight: 900;
+      box-shadow: 0 14px 28px rgba(118, 84, 214, 0.3);
+      animation: corePulse 3s ease-in-out infinite;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes corePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .node-badge {
+      position: absolute;
+      width: 34px; height: 34px;
+      border-radius: 11px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+      animation: nodeFloat 3.4s ease-in-out infinite;
+    }
+
+    .nb-1 { background: var(--yellow); color: var(--text); top: 4px; left: 10px; }
+    .nb-2 { background: var(--mint); color: #FFFFFF; top: 8px; right: 8px; animation-delay: 0.5s; }
+    .nb-3 { background: var(--coral); color: #FFFFFF; bottom: 6px; left: 14px; animation-delay: 1s; }
+    .nb-4 { background: var(--purple-soft); color: var(--purple); bottom: 4px; right: 14px; animation-delay: 1.5s; }
+
+    @keyframes nodeFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .welcome-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto 20px;
+    }
+
+    .best-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #F5F7FF;
+      border: 1.5px solid #DCE2F5;
+      border-radius: 99px;
+      padding: 7px 16px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .best-strip span {
+      color: var(--purple);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 22px;
+      min-height: 52px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s var(--ease), box-shadow 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .btn:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn:active:not(:disabled) { transform: translateY(1px) scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-block { width: 100%; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--purple) 0%, #8A69EB 100%);
+      color: #FFFFFF;
+      box-shadow: 0 10px 22px rgba(118, 84, 214, 0.3);
+    }
+
+    .btn-secondary {
+      background: #F1F4FF;
+      color: var(--purple-dark);
+      border: 1.5px solid #D6DCF7;
+    }
+
+    .btn-mint {
+      background: linear-gradient(135deg, #4EC090, var(--mint));
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px rgba(101, 203, 160, 0.35);
+    }
+
+    /* Screen 2: Preparation Countdown */
+    .prep-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0 20px;
+    }
+
+    .prep-stat-box {
+      background: #F6F8FF;
+      border: 1.5px solid #E1E7F8;
+      border-radius: 16px;
+      padding: 12px 8px;
+    }
+
+    .prep-stat-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .prep-stat-val {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--purple);
+      margin-top: 2px;
+    }
+
+    .countdown-circle {
+      width: 132px;
+      height: 132px;
+      margin: 8px auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #FFF8E1, #EAF5FF);
+      border: 6px solid var(--purple);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 26px rgba(118, 84, 214, 0.18);
+    }
+
+    .countdown-num {
+      font-size: 3.6rem;
+      font-weight: 900;
+      color: var(--purple);
+      line-height: 1;
+      animation: countPop 0.75s var(--ease);
+    }
+
+    @keyframes countPop {
+      0% { transform: scale(0.35); opacity: 0; }
+      65% { transform: scale(1.14); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Level & Timer Progress Bar */
+    .level-progress-wrap {
+      margin-bottom: 16px;
+    }
+
+    .level-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #E9EEF9;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--sky), var(--purple));
+      border-radius: 99px;
+      transition: width 0.1s linear, background-color 0.25s ease;
+    }
+
+    /* Screen 3: Number Memorization */
+    .sequence-stage {
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #F6F8FF 0%, #FFFDF5 100%);
+      border: 2px solid #DFE6F8;
+      border-radius: 22px;
+      padding: 22px 14px;
+      margin-bottom: 14px;
+    }
+
+    .sequence-display {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      animation: seqAppear 0.35s var(--ease);
+    }
+
+    @keyframes seqAppear {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .digit-tile {
+      min-width: 46px;
+      height: 58px;
+      padding: 0 9px;
+      border-radius: 15px;
+      background: #FFFFFF;
+      border: 2px solid #D4DCF5;
+      box-shadow: 0 6px 14px rgba(36, 36, 58, 0.06);
+      display: grid;
+      place-items: center;
+      font-size: clamp(1.6rem, 6vw, 2.35rem);
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .digit-tile:nth-child(4n+1) { border-color: #C2B2F2; color: var(--purple-dark); }
+    .digit-tile:nth-child(4n+2) { border-color: #AED9F7; color: #1B6FA8; }
+    .digit-tile:nth-child(4n+3) { border-color: #F6DC8E; color: #8A6100; }
+    .digit-tile:nth-child(4n+4) { border-color: #A8E2C8; color: #1A724D; }
+
+    .timer-readout {
+      margin-top: 12px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--purple);
+    }
+
+    .tip-banner {
+      background: #F4F7FF;
+      border-left: 4px solid var(--sky);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-align: left;
+    }
+
+    /* Screen 4: Player Input & Keypad */
+    .input-status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .slots-box {
+      min-height: 74px;
+      background: #F6F8FF;
+      border: 2px solid #DCE2F6;
+      border-radius: 20px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .slot-dot {
+      width: 34px;
+      height: 42px;
+      border-radius: 11px;
+      background: #FFFFFF;
+      border: 2px solid var(--purple);
+      color: var(--purple-dark);
+      font-size: 1.2rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      animation: slotPop 0.16s var(--ease);
+    }
+
+    .slot-empty {
+      width: 34px;
+      height: 42px;
+      border-radius: 11px;
+      border: 2px dashed #CBD3EE;
+      background: rgba(255, 255, 255, 0.55);
+      display: grid;
+      place-items: center;
+    }
+
+    .slot-empty::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #B9C3E3;
+    }
+
+    @keyframes slotPop {
+      from { transform: scale(0.75); opacity: 0.4; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .key-btn {
+      min-height: 54px;
+      border-radius: 16px;
+      border: 1.5px solid #DCE2F5;
+      background: #FFFFFF;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1.35rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(36, 36, 58, 0.05);
+      transition: transform 0.1s ease, background-color 0.12s ease, border-color 0.12s ease;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .key-btn:hover { border-color: var(--purple); background: #FAF9FF; }
+    .key-btn:active, .key-btn.pressed {
+      transform: scale(0.94);
+      background: var(--purple-soft);
+      border-color: var(--purple);
+    }
+
+    .key-action {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--muted);
+      background: #F4F6FF;
+    }
+
+    .key-clear {
+      color: var(--coral-dark);
+      background: #FFF6F7;
+      border-color: #FAD0D5;
+    }
+
+    /* Screen 5: Validation Feedback */
+    .result-banner {
+      border-radius: 22px;
+      padding: 24px 18px;
+      margin-bottom: 18px;
+    }
+
+    .result-success {
+      background: linear-gradient(135deg, #E8FBF2 0%, #F0F8FF 100%);
+      border: 2px solid #9AE2C3;
+    }
+
+    .result-fail {
+      background: linear-gradient(135deg, #FFF3F5 0%, #FFF9E8 100%);
+      border: 2px solid #FBC2C9;
+    }
+
+    .result-heading {
+      font-size: clamp(1.6rem, 6vw, 2.2rem);
+      font-weight: 900;
+      margin-bottom: 6px;
+      animation: badgeBounce 0.45s var(--ease);
+    }
+
+    @keyframes badgeBounce {
+      0% { transform: scale(0.75); opacity: 0; }
+      65% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .result-success .result-heading { color: #1A754E; }
+    .result-fail .result-heading { color: #B83546; }
+
+    .points-earned {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--text);
+      font-weight: 900;
+      font-size: 0.92rem;
+      padding: 6px 14px;
+      border-radius: 99px;
+      margin-top: 6px;
+    }
+
+    .compare-seq {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .compare-seq code {
+      display: inline-block;
+      background: #FFFFFF;
+      border: 1.5px solid #DCE2F5;
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--purple-dark);
+      letter-spacing: 0.14em;
+      margin-top: 4px;
+    }
+
+    /* Screen 7: Game Over / Summary */
+    .new-best-banner {
+      background: linear-gradient(135deg, #FFF3C4, #FFE48A);
+      border: 2px solid #F5C33B;
+      color: #6E4B00;
+      font-weight: 900;
+      font-size: 0.92rem;
+      padding: 10px 14px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+      animation: badgeBounce 0.5s var(--ease);
+    }
+
+    .summary-hero-score {
+      background: linear-gradient(135deg, var(--purple) 0%, var(--sky) 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 20px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 26px rgba(118, 84, 214, 0.28);
+    }
+
+    .summary-hero-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .summary-hero-num {
+      font-size: clamp(2.4rem, 9vw, 3.3rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin: 4px 0;
+    }
+
+    .summary-title-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #FFFFFF;
+      font-size: 0.95rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 99px;
+      margin-top: 4px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .stat-card {
+      background: #F6F8FF;
+      border: 1.5px solid #E2E7F8;
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .stat-card-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .stat-card-value {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .action-stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    @media (max-width: 460px) {
+      .screen {
+        padding: 20px 14px;
+        border-radius: 22px;
+      }
+      .key-btn {
+        min-height: 52px;
+        font-size: 1.25rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="geo-float gf-1"></div>
+    <div class="geo-float gf-2"></div>
+    <div class="geo-float gf-3"></div>
+    <div class="geo-float gf-4"></div>
+  </div>
+
+  <main class="app-shell">
+    <!-- SCREEN 1: WELCOME -->
+    <section id="screen-welcome" class="screen active text-center" aria-label="Welcome Screen">
+      <div class="brand-pill">Number Memory Challenge</div>
+      <h1 class="game-title">MEMORIX</h1>
+      <p class="game-subtitle">Train Your Brain. Challenge Your Memory.</p>
+      <p class="game-hook">How powerful is your memory?</p>
+
+      <div class="memory-visual" aria-hidden="true">
+        <div class="node-badge nb-1">3</div>
+        <div class="node-badge nb-2">8</div>
+        <div class="memory-core">7 2 9 4</div>
+        <div class="node-badge nb-3">4</div>
+        <div class="node-badge nb-4">1</div>
+      </div>
+
+      <p class="welcome-desc">
+        Start with a gentle sequence and watch it grow longer and faster with every level you clear. Enter the digits back in exact order.
+      </p>
+
+      <div class="best-strip">
+        Personal Best: <span id="welcomeBestScore">0</span>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block" id="btnStartChallenge">
+        START CHALLENGE
+      </button>
+    </section>
+
+    <!-- SCREEN 2: GAME PREPARATION -->
+    <section id="screen-prep" class="screen text-center" aria-label="Game Preparation">
+      <div class="brand-pill">Get Ready</div>
+      <h2 style="font-size: clamp(1.5rem, 5.5vw, 2rem); font-weight: 900; color: var(--text);">
+        Get ready to test your memory!
+      </h2>
+
+      <div class="prep-stats">
+        <div class="prep-stat-box">
+          <div class="prep-stat-label">Level</div>
+          <div class="prep-stat-val" id="prepLevel">1</div>
+        </div>
+        <div class="prep-stat-box">
+          <div class="prep-stat-label">Current Score</div>
+          <div class="prep-stat-val" id="prepScore">0</div>
+        </div>
+        <div class="prep-stat-box">
+          <div class="prep-stat-label">Personal Best</div>
+          <div class="prep-stat-val" id="prepBest">0</div>
+        </div>
+      </div>
+
+      <div class="countdown-circle">
+        <span id="prepCountdownNum" class="countdown-num">3</span>
+      </div>
+      <p style="font-size: 0.88rem; font-weight: 700; color: var(--muted);">
+        Starting sequence automatically...
+      </p>
+    </section>
+
+    <!-- SCREEN 3: NUMBER MEMORIZATION -->
+    <section id="screen-memorize" class="screen text-center" aria-label="Memorize Sequence">
+      <div class="hud-bar">
+        <div class="hud-group">
+          <span class="hud-chip">LVL <strong id="memLevel">1</strong></span>
+          <span class="hud-chip">SCORE <strong id="memScore">0</strong></span>
+          <span class="hud-chip streak-chip">STREAK <strong id="memStreak">0</strong></span>
+        </div>
+        <button type="button" class="btn-mini" data-action="restart">RESTART</button>
+      </div>
+
+      <div class="level-progress-wrap">
+        <div class="level-progress-meta">
+          <span id="memLengthLabel">Memorize 4 Digits</span>
+          <span id="memTimerText">3.6s</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="memTimerBar"></div>
+        </div>
+      </div>
+
+      <div class="sequence-stage">
+        <div id="sequenceDisplay" class="sequence-display" aria-live="off"></div>
+        <div id="timerReadout" class="timer-readout">Watch closely...</div>
+      </div>
+
+      <div class="tip-banner" id="memoryTip"></div>
+    </section>
+
+    <!-- SCREEN 4: PLAYER INPUT -->
+    <section id="screen-input" class="screen text-center" aria-label="Reproduce Sequence">
+      <div class="hud-bar">
+        <div class="hud-group">
+          <span class="hud-chip">LVL <strong id="inLevel">1</strong></span>
+          <span class="hud-chip">SCORE <strong id="inScore">0</strong></span>
+          <span class="hud-chip streak-chip">STREAK <strong id="inStreak">0</strong></span>
+        </div>
+        <button type="button" class="btn-mini" data-action="restart">RESTART</button>
+      </div>
+
+      <h2 style="font-size: clamp(1.35rem, 5vw, 1.75rem); font-weight: 900; margin-bottom: 4px;">
+        Now reproduce the sequence!
+      </h2>
+
+      <div class="input-status-row">
+        <span id="digitCountLabel">Entered: 0 of 4 digits</span>
+        <span id="targetDigitsBadge">Target: 4</span>
+      </div>
+
+      <div class="slots-box" id="slotsBox" aria-label="Entered digits"></div>
+
+      <div class="keypad" role="group" aria-label="Numeric Keypad">
+        <button type="button" class="key-btn" data-digit="1">1</button>
+        <button type="button" class="key-btn" data-digit="2">2</button>
+        <button type="button" class="key-btn" data-digit="3">3</button>
+        <button type="button" class="key-btn" data-digit="4">4</button>
+        <button type="button" class="key-btn" data-digit="5">5</button>
+        <button type="button" class="key-btn" data-digit="6">6</button>
+        <button type="button" class="key-btn" data-digit="7">7</button>
+        <button type="button" class="key-btn" data-digit="8">8</button>
+        <button type="button" class="key-btn" data-digit="9">9</button>
+        <button type="button" class="key-btn key-action key-clear" id="btnClear">CLEAR</button>
+        <button type="button" class="key-btn" data-digit="0">0</button>
+        <button type="button" class="key-btn key-action" id="btnBackspace" aria-label="Backspace">⌫</button>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block" id="btnSubmitSeq" disabled>
+        SUBMIT SEQUENCE
+      </button>
+    </section>
+
+    <!-- SCREEN 5: ANSWER VALIDATION -->
+    <section id="screen-validate" class="screen text-center" aria-label="Answer Validation">
+      <div class="hud-bar">
+        <div class="hud-group">
+          <span class="hud-chip">LVL <strong id="valLevel">1</strong></span>
+          <span class="hud-chip">SCORE <strong id="valScore">0</strong></span>
+          <span class="hud-chip streak-chip">STREAK <strong id="valStreak">0</strong></span>
+        </div>
+        <button type="button" class="btn-mini" data-action="restart">RESTART</button>
+      </div>
+
+      <div id="resultBanner" class="result-banner">
+        <div id="resultHeading" class="result-heading">PERFECT MEMORY!</div>
+        <p id="resultDetail" style="font-size: 0.94rem; font-weight: 600; color: var(--muted);"></p>
+        <div id="pointsBadge" class="points-earned" style="display: none;"></div>
+        <div id="compareBox" class="compare-seq" style="display: none;"></div>
+      </div>
+
+      <div id="validateActions" class="action-stack"></div>
+    </section>
+
+    <!-- SCREEN 7: GAME OVER / SUMMARY -->
+    <section id="screen-summary" class="screen text-center" aria-label="Game Results">
+      <div class="brand-pill">Session Complete</div>
+      <div id="newBestBanner" class="new-best-banner" style="display: none;">
+        NEW PERSONAL BEST RECORD!
+      </div>
+
+      <div class="summary-hero-score">
+        <div class="summary-hero-label">Final Score</div>
+        <div class="summary-hero-num" id="sumFinalScore">0</div>
+        <div class="summary-title-badge" id="sumRankTitle">NOVICE RECALLER</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-card-title">Highest Level</div>
+          <div class="stat-card-value" id="sumLevel">1</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-title">Personal Best</div>
+          <div class="stat-card-value" id="sumBest">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-title">Correct Sequences</div>
+          <div class="stat-card-value" id="sumCorrect">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-title">Longest Sequence</div>
+          <div class="stat-card-value" id="sumLongest">0 digits</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-title">Best Streak</div>
+          <div class="stat-card-value" id="sumBestStreak">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-title">Score Multiplier</div>
+          <div class="stat-card-value" id="sumMultiplier">1.0×</div>
+        </div>
+      </div>
+
+      <div class="action-stack">
+        <button type="button" class="btn btn-primary btn-block" id="btnPlayAgain">
+          PLAY AGAIN
+        </button>
+        <button type="button" class="btn btn-secondary btn-block" id="btnBackHome">
+          BACK TO HOME
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------
+       * 1. CONFIGURATION & STORAGE
+       * Gentle start (4 digits, 3600ms) -> progressively tighter & longer
+       * --------------------------------------------------------- */
+      const GAME_CONFIG = {
+        startLength: 4,
+        startDurationMs: 3600,
+        stepDecreaseMs: 220,
+        minDurationMs: 1200
+      };
+
+      const MEMORY_TIPS = [
+        'Tip: Group digits into small pairs or triplets as you read them.',
+        'Tip: Say the digits silently in a steady rhythm while they are visible.',
+        'Tip: Picture the digits on a phone keypad to anchor your recall.',
+        'Tip: Lock in the opening and closing digits first as speeds ramp up.'
+      ];
+
+      const STORAGE_KEY = 'memorix_best_score_gradual_v1';
+
+      function loadBestScore() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return Number(raw) || 0;
+        } catch (e) {
+          return 0;
+        }
+      }
+
+      function saveBestScore(scoreVal) {
+        try {
+          localStorage.setItem(STORAGE_KEY, String(scoreVal));
+        } catch (e) {
+          // Ignore storage errors in restricted contexts
+        }
+      }
+
+      /* -----------------------------------------------------------
+       * 2. GAME STATE & TIMER MANAGEMENT
+       * --------------------------------------------------------- */
+      const state = {
+        level: 1,
+        score: 0,
+        streak: 0,
+        bestStreak: 0,
+        correctCount: 0,
+        longestSequence: 0,
+        currentSequence: [],
+        userInput: [],
+        phase: 'welcome', // welcome | prep | memorize | input | validate | summary
+        isSubmitting: false,
+        isNewPersonalBest: false,
+        bestScore: loadBestScore()
+      };
+
+      const timers = {
+        countdownInterval: null,
+        memRafId: null,
+        autoAdvanceTimeout: null
+      };
+
+      function clearAllTimers() {
+        if (timers.countdownInterval) {
+          clearInterval(timers.countdownInterval);
+          timers.countdownInterval = null;
+        }
+        if (timers.memRafId) {
+          cancelAnimationFrame(timers.memRafId);
+          timers.memRafId = null;
+        }
+        if (timers.autoAdvanceTimeout) {
+          clearTimeout(timers.autoAdvanceTimeout);
+          timers.autoAdvanceTimeout = null;
+        }
+      }
+
+      /* -----------------------------------------------------------
+       * 3. DOM ELEMENTS & HELPERS
+       * --------------------------------------------------------- */
+      const screens = {
+        welcome: document.getElementById('screen-welcome'),
+        prep: document.getElementById('screen-prep'),
+        memorize: document.getElementById('screen-memorize'),
+        input: document.getElementById('screen-input'),
+        validate: document.getElementById('screen-validate'),
+        summary: document.getElementById('screen-summary')
+      };
+
+      function showScreen(key) {
+        state.phase = key;
+        Object.values(screens).forEach(s => s.classList.remove('active'));
+        screens[key].classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function refreshBestDisplay() {
+        document.getElementById('welcomeBestScore').textContent = state.bestScore;
+      }
+
+      function updatePersonalBestIfNeeded() {
+        if (state.score > state.bestScore) {
+          state.bestScore = state.score;
+          state.isNewPersonalBest = true;
+          saveBestScore(state.bestScore);
+          refreshBestDisplay();
+        }
+      }
+
+      /* -----------------------------------------------------------
+       * 4. SEQUENCE GENERATION & PROGRESSIVE DIFFICULTY
+       * --------------------------------------------------------- */
+      function getSequenceLengthForLevel(level) {
+        return GAME_CONFIG.startLength + (level - 1);
+      }
+
+      function getDisplayDurationMs(level) {
+        const reduced = GAME_CONFIG.startDurationMs - (level - 1) * GAME_CONFIG.stepDecreaseMs;
+        return Math.max(GAME_CONFIG.minDurationMs, reduced);
+      }
+
+      // Multiplier grows gradually as the player advances into higher levels
+      function getLevelMultiplier(level) {
+        return Number((1 + (level - 1) * 0.2).toFixed(1));
+      }
+
+      function generateRandomSequence(length) {
+        const seq = [];
+        for (let i = 0; i < length; i++) {
+          let candidate = Math.floor(Math.random() * 10);
+          if (i > 0 && candidate === seq[i - 1]) {
+            candidate = (candidate + 1 + Math.floor(Math.random() * 8)) % 10;
+          }
+          if (
+            i >= 2 &&
+            seq[i - 1] - seq[i - 2] === 1 &&
+            candidate - seq[i - 1] === 1
+          ) {
+            candidate = (candidate + 3) % 10;
+          }
+          seq.push(candidate);
+        }
+        return seq;
+      }
+
+      /* -----------------------------------------------------------
+       * 5. GAME FLOW: PREP -> MEMORIZE -> INPUT -> VALIDATE
+       * --------------------------------------------------------- */
+      function startNewSession() {
+        clearAllTimers();
+        state.level = 1;
+        state.score = 0;
+        state.streak = 0;
+        state.bestStreak = 0;
+        state.correctCount = 0;
+        state.longestSequence = 0;
+        state.isSubmitting = false;
+        state.isNewPersonalBest = false;
+        runPreparationScreen();
+      }
+
+      function runPreparationScreen() {
+        clearAllTimers();
+        showScreen('prep');
+
+        document.getElementById('prepLevel').textContent = state.level;
+        document.getElementById('prepScore').textContent = state.score;
+        document.getElementById('prepBest').textContent = state.bestScore;
+
+        const countEl = document.getElementById('prepCountdownNum');
+        let count = 3;
+
+        function setCountVal(val) {
+          countEl.textContent = val;
+          countEl.style.animation = 'none';
+          void countEl.offsetWidth;
+          countEl.style.animation = 'countPop 0.75s cubic-bezier(0.22, 1, 0.36, 1)';
+        }
+
+        setCountVal(count);
+
+        timers.countdownInterval = setInterval(() => {
+          count--;
+          if (count > 0) {
+            setCountVal(count);
+          } else {
+            clearInterval(timers.countdownInterval);
+            timers.countdownInterval = null;
+            runMemorizationPhase();
+          }
+        }, 780);
+      }
+
+      function runMemorizationPhase() {
+        clearAllTimers();
+        showScreen('memorize');
+
+        const seqLen = getSequenceLengthForLevel(state.level);
+        const durationMs = getDisplayDurationMs(state.level);
+        state.currentSequence = generateRandomSequence(seqLen);
+        state.userInput = [];
+        state.isSubmitting = false;
+
+        document.getElementById('memLevel').textContent = state.level;
+        document.getElementById('memScore').textContent = state.score;
+        document.getElementById('memStreak').textContent = state.streak;
+        document.getElementById('memLengthLabel').textContent = `Memorize ${seqLen} Digits`;
+        document.getElementById('memoryTip').textContent = MEMORY_TIPS[(state.level - 1) % MEMORY_TIPS.length];
+
+        const displayEl = document.getElementById('sequenceDisplay');
+        displayEl.innerHTML = '';
+        displayEl.style.animation = 'none';
+        void displayEl.offsetWidth;
+        displayEl.style.animation = 'seqAppear 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
+
+        state.currentSequence.forEach(digit => {
+          const tile = document.createElement('div');
+          tile.className = 'digit-tile';
+          tile.textContent = digit;
+          displayEl.appendChild(tile);
+        });
+
+        const barEl = document.getElementById('memTimerBar');
+        const timerTextEl = document.getElementById('memTimerText');
+        const readoutEl = document.getElementById('timerReadout');
+        barEl.style.width = '100%';
+        barEl.style.background = 'linear-gradient(90deg, var(--sky), var(--purple))';
+
+        const startTime = performance.now();
+
+        function tick(now) {
+          if (state.phase !== 'memorize') return;
+          const elapsed = now - startTime;
+          const remaining = Math.max(0, durationMs - elapsed);
+          const pct = (remaining / durationMs) * 100;
+
+          barEl.style.width = pct + '%';
+          if (pct < 28) {
+            barEl.style.background = 'linear-gradient(90deg, var(--coral), var(--yellow))';
+          }
+
+          timerTextEl.textContent = `${(remaining / 1000).toFixed(1)}s`;
+          readoutEl.textContent = remaining > 0 ? 'Memorize the exact order...' : 'Time up!';
+
+          if (remaining <= 0) {
+            timers.memRafId = null;
+            runInputPhase();
+          } else {
+            timers.memRafId = requestAnimationFrame(tick);
+          }
+        }
+
+        timers.memRafId = requestAnimationFrame(tick);
+      }
+
+      function runInputPhase() {
+        clearAllTimers();
+        showScreen('input');
+
+        const targetLen = state.currentSequence.length;
+        state.userInput = [];
+        state.isSubmitting = false;
+
+        document.getElementById('inLevel').textContent = state.level;
+        document.getElementById('inScore').textContent = state.score;
+        document.getElementById('inStreak').textContent = state.streak;
+        document.getElementById('targetDigitsBadge').textContent = `Target: ${targetLen}`;
+
+        renderInputSlots(targetLen);
+      }
+
+      function renderInputSlots(targetLen) {
+        const slotsBox = document.getElementById('slotsBox');
+        slotsBox.innerHTML = '';
+
+        for (let i = 0; i < targetLen; i++) {
+          if (i < state.userInput.length) {
+            const filled = document.createElement('div');
+            filled.className = 'slot-dot';
+            filled.textContent = state.userInput[i];
+            slotsBox.appendChild(filled);
+          } else {
+            const empty = document.createElement('div');
+            empty.className = 'slot-empty';
+            slotsBox.appendChild(empty);
+          }
+        }
+
+        document.getElementById('digitCountLabel').textContent =
+          `Entered: ${state.userInput.length} of ${targetLen} digits`;
+        document.getElementById('btnSubmitSeq').disabled =
+          state.userInput.length !== targetLen || state.isSubmitting;
+      }
+
+      function handleDigitPress(digitStr) {
+        if (state.phase !== 'input' || state.isSubmitting) return;
+        const targetLen = state.currentSequence.length;
+        if (state.userInput.length >= targetLen) return;
+
+        state.userInput.push(Number(digitStr));
+        renderInputSlots(targetLen);
+
+        const btn = document.querySelector(`.key-btn[data-digit="${digitStr}"]`);
+        if (btn) {
+          btn.classList.add('pressed');
+          setTimeout(() => btn.classList.remove('pressed'), 120);
+        }
+      }
+
+      function handleBackspace() {
+        if (state.phase !== 'input' || state.isSubmitting) return;
+        if (state.userInput.length === 0) return;
+        state.userInput.pop();
+        renderInputSlots(state.currentSequence.length);
+      }
+
+      function handleClear() {
+        if (state.phase !== 'input' || state.isSubmitting) return;
+        if (state.userInput.length === 0) return;
+        state.userInput = [];
+        renderInputSlots(state.currentSequence.length);
+      }
+
+      function submitSequence() {
+        if (state.phase !== 'input' || state.isSubmitting) return;
+        if (state.userInput.length !== state.currentSequence.length) return;
+
+        state.isSubmitting = true;
+        document.getElementById('btnSubmitSeq').disabled = true;
+
+        const isExactMatch = state.currentSequence.every(
+          (val, idx) => val === state.userInput[idx]
+        );
+
+        showScreen('validate');
+        document.getElementById('valLevel').textContent = state.level;
+
+        const banner = document.getElementById('resultBanner');
+        const heading = document.getElementById('resultHeading');
+        const detail = document.getElementById('resultDetail');
+        const pointsBadge = document.getElementById('pointsBadge');
+        const compareBox = document.getElementById('compareBox');
+        const actionsEl = document.getElementById('validateActions');
+
+        actionsEl.innerHTML = '';
+        compareBox.style.display = 'none';
+        pointsBadge.style.display = 'none';
+
+        if (isExactMatch) {
+          state.streak += 1;
+          state.bestStreak = Math.max(state.bestStreak, state.streak);
+          state.correctCount += 1;
+          state.longestSequence = Math.max(state.longestSequence, state.currentSequence.length);
+
+          const mult = getLevelMultiplier(state.level);
+          const basePoints = state.currentSequence.length * 20;
+          const streakBonus = Math.max(0, (state.streak - 1) * 15);
+          const earned = Math.round((basePoints + streakBonus) * mult);
+          state.score += earned;
+          updatePersonalBestIfNeeded();
+
+          document.getElementById('valScore').textContent = state.score;
+          document.getElementById('valStreak').textContent = state.streak;
+
+          banner.className = 'result-banner result-success';
+          heading.textContent = 'PERFECT MEMORY!';
+          detail.textContent = `Level ${state.level} cleared! Moving to Level ${state.level + 1}...`;
+          pointsBadge.style.display = 'inline-block';
+          pointsBadge.textContent = `+${earned} PTS (Streak ${state.streak}x)`;
+
+          const nextBtn = document.createElement('button');
+          nextBtn.type = 'button';
+          nextBtn.className = 'btn btn-mint btn-block';
+          nextBtn.textContent = 'NEXT LEVEL NOW';
+          nextBtn.addEventListener('click', () => {
+            clearAllTimers();
+            state.level += 1;
+            runMemorizationPhase();
+          });
+          actionsEl.appendChild(nextBtn);
+
+          timers.autoAdvanceTimeout = setTimeout(() => {
+            if (state.phase === 'validate') {
+              state.level += 1;
+              runMemorizationPhase();
+            }
+          }, 1350);
+        } else {
+          state.streak = 0;
+          updatePersonalBestIfNeeded();
+
+          document.getElementById('valScore').textContent = state.score;
+          document.getElementById('valStreak').textContent = state.streak;
+
+          banner.className = 'result-banner result-fail';
+          heading.textContent = 'NOT QUITE!';
+          detail.textContent = 'Every digit and its exact position in the sequence matters.';
+
+          compareBox.style.display = 'block';
+          compareBox.innerHTML =
+            `<div>Correct Sequence:</div><code>${state.currentSequence.join(' ')}</code>` +
+            `<div style="margin-top: 8px;">Your Entry:</div><code>${state.userInput.join(' ')}</code>`;
+
+          const endBtn = document.createElement('button');
+          endBtn.type = 'button';
+          endBtn.className = 'btn btn-primary btn-block';
+          endBtn.textContent = 'END GAME';
+          endBtn.addEventListener('click', showSummaryScreen);
+          actionsEl.appendChild(endBtn);
+        }
+      }
+
+      /* -----------------------------------------------------------
+       * 6. GAME OVER / SUMMARY SCREEN WITH SCORE-BASED TITLE
+       * --------------------------------------------------------- */
+      function getTitleByScore(scoreVal) {
+        if (scoreVal >= 2500) return 'GRANDMASTER OF RECALL';
+        if (scoreVal >= 1400) return 'MEMORY VIRTUOSO';
+        if (scoreVal >= 700) return 'SHARP MIND';
+        if (scoreVal >= 250) return 'FOCUS SEEKER';
+        return 'NOVICE RECALLER';
+      }
+
+      function showSummaryScreen() {
+        clearAllTimers();
+        updatePersonalBestIfNeeded();
+        showScreen('summary');
+
+        document.getElementById('newBestBanner').style.display =
+          state.isNewPersonalBest && state.score > 0 ? 'block' : 'none';
+
+        document.getElementById('sumFinalScore').textContent = state.score;
+        document.getElementById('sumRankTitle').textContent = getTitleByScore(state.score);
+        document.getElementById('sumLevel').textContent = state.level;
+        document.getElementById('sumBest').textContent = state.bestScore;
+        document.getElementById('sumCorrect').textContent = state.correctCount;
+        document.getElementById('sumLongest').textContent =
+          `${state.longestSequence} ${state.longestSequence === 1 ? 'digit' : 'digits'}`;
+        document.getElementById('sumBestStreak').textContent = state.bestStreak;
+        document.getElementById('sumMultiplier').textContent = `${getLevelMultiplier(state.level).toFixed(1)}×`;
+      }
+
+      /* -----------------------------------------------------------
+       * 7. EVENT WIRING (TOUCH, CLICK, KEYBOARD)
+       * --------------------------------------------------------- */
+      document.getElementById('btnStartChallenge').addEventListener('click', startNewSession);
+
+      document.querySelectorAll('[data-action="restart"]').forEach(btn => {
+        btn.addEventListener('click', startNewSession);
+      });
+
+      document.querySelectorAll('.key-btn[data-digit]').forEach(btn => {
+        btn.addEventListener('click', () => handleDigitPress(btn.getAttribute('data-digit')));
+      });
+
+      document.getElementById('btnBackspace').addEventListener('click', handleBackspace);
+      document.getElementById('btnClear').addEventListener('click', handleClear);
+      document.getElementById('btnSubmitSeq').addEventListener('click', submitSequence);
+
+      document.getElementById('btnPlayAgain').addEventListener('click', startNewSession);
+      document.getElementById('btnBackHome').addEventListener('click', () => {
+        clearAllTimers();
+        refreshBestDisplay();
+        showScreen('welcome');
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (state.phase !== 'input' || state.isSubmitting) return;
+        if (e.key >= '0' && e.key <= '9') {
+          e.preventDefault();
+          handleDigitPress(e.key);
+        } else if (e.key === 'Backspace') {
+          e.preventDefault();
+          handleBackspace();
+        } else if (e.key === 'Escape' || e.key === 'Delete') {
+          e.preventDefault();
+          handleClear();
+        } else if (e.key === 'Enter') {
+          if (state.userInput.length === state.currentSequence.length) {
+            e.preventDefault();
+            submitSequence();
+          }
+        }
+      });
+
+      refreshBestDisplay();
+    })();
+  </script>
+</body>
+</html>

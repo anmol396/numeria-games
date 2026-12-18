@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NUMERIA — Math Games Hub</title>
+  <style>
+    :root {
+      --bg-cream: #FFFDF8;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F7F3EB;
+      --text-main: #2D2A32;
+      --text-muted: #6B6575;
+      --purple: #8B5CF6;
+      --purple-soft: #EDE9FE;
+      --mint: #10B981;
+      --mint-soft: #D1FAE5;
+      --coral: #F43F5E;
+      --coral-soft: #FFE4E6;
+      --yellow: #F59E0B;
+      --yellow-soft: #FEF3C7;
+      --border: #EAE4D9;
+      --shadow: 0 10px 25px -5px rgba(45, 42, 50, 0.06), 0 4px 10px -4px rgba(45, 42, 50, 0.04);
+      --shadow-hover: 0 18px 35px -8px rgba(139, 92, 246, 0.16), 0 6px 14px -4px rgba(45, 42, 50, 0.06);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(237, 233, 254, 0.7) 0%, transparent 32%),
+        radial-gradient(circle at 88% 15%, rgba(254, 243, 199, 0.7) 0%, transparent 30%),
+        radial-gradient(circle at 80% 85%, rgba(209, 250, 229, 0.65) 0%, transparent 34%),
+        radial-gradient(circle at 15% 82%, rgba(255, 228, 230, 0.65) 0%, transparent 30%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 34px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--purple);
+      background: var(--purple-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .tagline {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--purple);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 20px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(139, 92, 246, 0.28);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .share-btn:hover {
+      background: #7C3AED;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(139, 92, 246, 0.34);
+    }
+
+    .share-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .game-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      overflow: hidden;
+    }
+
+    .game-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: var(--accent, var(--purple));
+    }
+
+    .game-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(139, 92, 246, 0.35);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      background: var(--accent-soft, var(--purple-soft));
+      color: var(--accent, var(--purple));
+      font-weight: 700;
+    }
+
+    .card-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--text-muted);
+    }
+
+    .card-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent, var(--purple));
+    }
+
+    .card-cta span {
+      transition: transform 0.18s ease;
+    }
+
+    .game-card:hover .card-cta span {
+      transform: translateX(4px);
+    }
+
+    /* Accent variants */
+    .accent-purple { --accent: var(--purple); --accent-soft: var(--purple-soft); }
+    .accent-mint   { --accent: var(--mint);   --accent-soft: var(--mint-soft); }
+    .accent-coral  { --accent: var(--coral);  --accent-soft: var(--coral-soft); }
+    .accent-yellow { --accent: var(--yellow); --accent-soft: var(--yellow-soft); }
+
+    /* Footer with QR preview */
+    footer {
+      margin-top: 48px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .footer-info h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .footer-info p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .footer-qr-preview {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .footer-qr-preview:hover {
+      transform: translateY(-2px);
+      border-color: var(--purple);
+    }
+
+    .footer-qr-preview img {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      padding: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .footer-qr-text {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .footer-qr-text small {
+      display: block;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 42, 50, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      max-width: 400px;
+      width: 100%;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 24px 48px rgba(45, 42, 50, 0.18);
+      position: relative;
+      animation: popIn 0.18s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .modal p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .modal-qr {
+      width: 220px;
+      height: 220px;
+      margin: 0 auto 16px;
+      padding: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      display: block;
+    }
+
+    .modal-url {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--purple);
+      background: var(--purple-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      word-break: break-all;
+      margin-bottom: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-secondary:hover {
+      background: #EFE9DD;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 20px;
+      }
+      .share-btn {
+        width: 100%;
+        justify-content: center;
+      }
+      footer {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span class="brand-badge">9 Interactive Math Puzzles</span>
+        <h1>NUMERIA — Math Games Hub</h1>
+        <p class="tagline">Playful logic, number sense, and geometry challenges — ready on any screen.</p>
+      </div>
+      <button class="share-btn" id="openQrBtn" type="button" aria-haspopup="dialog">
+        <span>📱</span> Share / QR Code
+      </button>
+    </header>
+
+    <main class="games-grid">
+      <a class="game-card accent-purple" href="code_breaker.html">
+        <div>
+          <div class="card-top">
+            <div class="card-icon">🔐</div>
+            <span class="card-tag">Logic</span>
+          </div>
+          <h2 class="card-title">Code Breaker</h2>
+          <p class="card-desc">Deduce the hidden sequence using logic clues and elimination.</p>
+        </div>
+        <div class="card-cta">Play now <span>→</span></div>
+      </a>
+
+      <a class="game-card accent-coral" href="crack_the_code.html">
+        <div>
+          <div class="card-top">
+            <div class="card-icon">🗝️</div>
+            <span class="card-tag">Deduction</span>
+          </div>
+          <h2 class="card-title">Crack the Code</h2>
+          <p class="card-desc">Test your number-guessing instincts and unlock the vault.</p>
+        </div>
+        <div class="card-cta">Play now <span>→</span></div>
+      </a>
+
+      <a class="game-card accent-yellow" href="mathemagician.html">
+        <div>
+          <div class="card-top">
+            <div class="card-icon">🪄</div>
+            <span class="card-tag">Arithmetic</span>
+          </div>
+          <h2 class="card-title">Mathemagician</h2>
+          <p class="card-desc">Fast-paced mental math tricks and number magic challenges.</p>
+        </div>
+        <div class="card-cta">Play now <span>→</span></div>
+      </a>
+
+      <a class="game-card accent-mint" href="memorix.html">
+        <div>
+          <div class="card-top">
+            <div class="card-icon">🧠</div>
+            <span class="card-tag">Memory</span>
+          </div>
+          <h2 class="card-title">Memorix</h2>
+          <p class="card-desc">Sharpen your recall with pattern and number memory rounds.</p>
+        </div>
+        <div class="card-cta">Play now <span>→</span></div>
+      </a>
+
+      <a class="game-card accent-purple" href="numerge.html">
+        <div>
+          <div class="card-top">
+            <div class="card-icon">➕</div>
+            <span class="card-tag">Numbers</span>
+          </div>
+          <h2 class="card-title">Numerge</h2>
+          <p class="card-desc">Combine and merge numbers strategically to reach higher totals.</p>
+        </div>
+        <div class="card-cta">Play now <span>→</span></div>
+      </a>
+
+      <a class="game-card accent-coral" href="routerush-auto-random-v8.html">
+        <div>
+          <div class="card-top">
+            <div class="card-icon">🧭</div>
+            <span class="card-tag">Paths</span>
+          </div>
+          <h2 class="card-title">RouteRush</h2>
+          <p class="card-desc">Navigate randomized routes and optimize your path to the goal.</p>
+        </div>
+        <div class="card-cta">Play now <span>→</span></div>
+      </a>
+
+      <a class="game-card accent-mint" href="snap_symmetry.html">
+        <div>
+          <div class="card-top">
+            <div class="card-icon">🪞</div>
+            <span class="card-tag">Geometry</span>
+          </div>
+          <h2 class="card-title">Snap Symmetry</h2>
+          <p class="card-desc">Spot and complete balanced reflections across symmetry lines.</p>
+        </div>
+        <div class="card-cta">Play now <span>→</span></div>
+      </a>
+
+      <a class="game-card accent-yellow" href="stickit.html">
+        <div>
+          <div class="card-top">
+            <div class="card-icon">🧩</div>
+            <span class="card-tag">Spatial</span>
+          </div>
+          <h2 class="card-title">StickIt</h2>
+          <p class="card-desc">Arrange and fit pieces with precision to solve each board.</p>
+        </div>
+        <div class="card-cta">Play now <span>→</span></div>
+      </a>
+
+      <a class="game-card accent-purple" href="tangram_takeover.html">
+        <div>
+          <div class="card-top">
+            <div class="card-icon">🔷</div>
+            <span class="card-tag">Shapes</span>
+          </div>
+          <h2 class="card-title">Tangram Takeover</h2>
+          <p class="card-desc">Rotate and place geometric tangram tiles to master every shape.</p>
+        </div>
+        <div class="card-cta">Play now <span>→</span></div>
+      </a>
+    </main>
+
+    <footer>
+      <div class="footer-info">
+        <h2>Share Numeria with a Friend</h2>
+        <p>Scan the QR code to open the hub on any phone or tablet.</p>
+      </div>
+      <button class="footer-qr-preview" id="footerQrBtn" type="button" aria-label="Open QR Code Modal">
+        <img src="numeria-games-qr.png" alt="QR code for Numeria Math Games Hub" />
+        <div class="footer-qr-text">
+          Tap to enlarge QR
+          <small>anmol396.github.io/numeria-games</small>
+        </div>
+      </button>
+    </footer>
+  </div>
+
+  <!-- QR Modal -->
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal">
+      <button class="modal-close" id="closeQrBtn" type="button" aria-label="Close modal">✕</button>
+      <h3 id="qrModalTitle">Scan to Play</h3>
+      <p>Point your camera at the QR code to open NUMERIA on mobile.</p>
+      <img class="modal-qr" src="numeria-games-qr.png" alt="Scannable QR code for https://anmol396.github.io/numeria-games/" />
+      <div class="modal-url">https://anmol396.github.io/numeria-games/</div>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="copyUrlBtn" type="button">Copy Link</button>
+        <a class="btn-secondary" href="numeria-games-qr.png" download="numeria-games-qr.png">Download PNG</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const qrModal = document.getElementById("qrModal");
+    const openQrBtn = document.getElementById("openQrBtn");
+    const footerQrBtn = document.getElementById("footerQrBtn");
+    const closeQrBtn = document.getElementById("closeQrBtn");
+    const copyUrlBtn = document.getElementById("copyUrlBtn");
+    const hubUrl = "https://anmol396.github.io/numeria-games/";
+
+    function openModal() {
+      qrModal.classList.add("open");
+    }
+
+    function closeModal() {
+      qrModal.classList.remove("open");
+    }
+
+    openQrBtn.addEventListener("click", openModal);
+    footerQrBtn.addEventListener("click", openModal);
+    closeQrBtn.addEventListener("click", closeModal);
+
+    qrModal.addEventListener("click", (e) => {
+      if (e.target === qrModal) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && qrModal.classList.contains("open")) {
+        closeModal();
+      }
+    });
+
+    copyUrlBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(hubUrl);
+        copyUrlBtn.textContent = "Copied!";
+        setTimeout(() => {
+          copyUrlBtn.textContent = "Copy Link";
+        }, 1800);
+      } catch {
+        copyUrlBtn.textContent = "Copy failed";
+      }
+    });
+  </script>
+</body>
+</html>

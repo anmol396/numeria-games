@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CODEBREAKER – VAULT | Crack The Numbers. Unlock The Mystery!</title>
+  <style>
+    :root {
+      --bg: #F8FAFF;
+      --surface: #FFFFFF;
+      --surface-soft: #F2F5FF;
+      --purple: #7654D6;
+      --violet: #48347F;
+      --purple-soft: #EFEAFE;
+      --sky: #48A9E8;
+      --sky-soft: #E5F4FF;
+      --gold: #FFD45C;
+      --gold-soft: #FFF6D6;
+      --mint: #65CBA0;
+      --mint-dark: #2E8B63;
+      --mint-soft: #E6F9F0;
+      --coral: #FF8290;
+      --coral-dark: #C84555;
+      --coral-soft: #FFEBEF;
+      --text: #24243A;
+      --muted: #565672;
+      --border: #DCE3F6;
+      --shadow: 0 22px 48px -16px rgba(72, 52, 127, 0.16), 0 6px 16px rgba(36, 36, 58, 0.05);
+      --shadow-sm: 0 6px 14px rgba(36, 36, 58, 0.06);
+      --radius: 26px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(118, 84, 214, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(255, 212, 92, 0.24) 0%, transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(72, 169, 232, 0.16) 0%, transparent 44%),
+        radial-gradient(circle at 14% 88%, rgba(101, 203, 160, 0.16) 0%, transparent 40%);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: max(12px, env(safe-area-inset-top)) 12px max(26px, env(safe-area-inset-bottom));
+      line-height: 1.45;
+    }
+
+    .vault-shell {
+      width: 100%;
+      max-width: 650px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .screen {
+      display: none;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 16px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .screen::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--violet), var(--purple), var(--gold), var(--sky), var(--mint));
+    }
+
+    .screen.active {
+      display: block;
+      animation: screenReveal 0.36s var(--ease) forwards;
+    }
+
+    @keyframes screenReveal {
+      from { opacity: 0; transform: translateY(14px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .text-center { text-align: center; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 15px;
+      padding: 12px 16px;
+      min-height: 46px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s var(--ease), box-shadow 0.16s ease, background-color 0.16s ease, opacity 0.16s ease;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .btn:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn:active:not(:disabled) { transform: translateY(1px) scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+    .btn-block { width: 100%; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--violet) 0%, var(--purple) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 12px 24px rgba(72, 52, 127, 0.28);
+    }
+
+    .btn-secondary {
+      background: #F2F5FF;
+      color: var(--violet);
+      border: 1.5px solid #D5DCF4;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #F6C33B, var(--gold));
+      color: var(--text);
+      box-shadow: 0 8px 18px rgba(255, 212, 92, 0.35);
+    }
+
+    .btn-mint {
+      background: linear-gradient(135deg, #43B886, var(--mint));
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px rgba(101, 203, 160, 0.32);
+    }
+
+    .btn-coral {
+      background: linear-gradient(135deg, #EC6878, var(--coral));
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px rgba(255, 130, 144, 0.28);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      border-radius: 11px;
+    }
+
+    /* Intro Screen */
+    .intro-title {
+      font-size: clamp(1.9rem, 7.5vw, 2.85rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.08;
+      background: linear-gradient(125deg, var(--violet) 15%, var(--purple) 55%, var(--sky) 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+    }
+
+    .intro-tagline {
+      font-size: clamp(0.98rem, 3.8vw, 1.16rem);
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .vault-hero-stage {
+      position: relative;
+      background: linear-gradient(145deg, #F3F0FF 0%, #EDF6FF 55%, #FFFDF3 100%);
+      border: 2px solid #D5CDF7;
+      border-radius: 24px;
+      padding: 18px 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .vault-door-svg {
+      width: 156px;
+      height: 156px;
+      margin: 0 auto 8px;
+      display: block;
+    }
+
+    .vault-wheel-spin {
+      transform-origin: 78px 78px;
+      animation: vaultSpin 14s linear infinite;
+    }
+
+    @keyframes vaultSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .intro-story {
+      font-size: 0.94rem;
+      color: var(--muted);
+      max-width: 500px;
+      margin: 0 auto 14px;
+    }
+
+    .best-record-pill {
+      display: inline-block;
+      background: var(--gold-soft);
+      border: 1.5px solid #F4D87B;
+      color: #7A5400;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 99px;
+      margin-bottom: 14px;
+    }
+
+    /* Chamber Top Bar & 5 Vault Locks */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mini-brand {
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--violet);
+    }
+
+    .top-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .locks-track {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .lock-slot {
+      border: 1.5px solid #DCE3F6;
+      background: #F7F9FF;
+      border-radius: 13px;
+      padding: 7px 4px;
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 900;
+      color: var(--muted);
+      transition: all 0.2s var(--ease);
+    }
+
+    .lock-slot.completed {
+      background: var(--mint-soft);
+      border-color: var(--mint);
+      color: var(--mint-dark);
+    }
+
+    .lock-slot.active {
+      background: var(--purple-soft);
+      border-color: var(--purple);
+      color: var(--violet);
+      box-shadow: 0 0 0 3px rgba(118, 84, 214, 0.16);
+    }
+
+    /* Interactive Vault Chamber Panel */
+    .vault-chamber-card {
+      background: linear-gradient(145deg, #F6F8FF 0%, #FFFFFF 100%);
+      border: 2px solid #D7DDF2;
+      border-radius: 22px;
+      padding: 16px 14px;
+      margin-bottom: 12px;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .vault-chamber-card.shake {
+      animation: vaultShake 0.42s ease;
+      border-color: var(--coral);
+    }
+
+    .vault-chamber-card.unlocked {
+      border-color: var(--mint);
+      background: linear-gradient(145deg, #E8FAF2 0%, #FFFFFF 100%);
+    }
+
+    @keyframes vaultShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .chamber-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chamber-name {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--violet);
+    }
+
+    .lock-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--purple-soft);
+      color: var(--violet);
+    }
+
+    .lock-status-badge.status-err {
+      background: var(--coral-soft);
+      color: var(--coral-dark);
+    }
+
+    .lock-status-badge.status-ok {
+      background: var(--mint-soft);
+      color: var(--mint-dark);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--purple);
+    }
+
+    .status-err .status-dot { background: var(--coral-dark); }
+    .status-ok .status-dot { background: var(--mint-dark); }
+
+    .narrative-line {
+      font-size: 0.82rem;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .instruction-line {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    /* Puzzle Visual Presentation */
+    .puzzle-display-box {
+      background: #FFFFFF;
+      border: 2px solid #DCE3F6;
+      border-radius: 18px;
+      padding: 14px 12px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .sequence-pills {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: clamp(1.1rem, 4.5vw, 1.45rem);
+      font-weight: 900;
+    }
+
+    .seq-item {
+      min-width: 42px;
+      height: 44px;
+      padding: 0 10px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1.5px solid #D5DCF4;
+      display: inline-grid;
+      place-items: center;
+      color: var(--text);
+    }
+
+    .seq-item.missing {
+      background: var(--gold-soft);
+      border: 2px dashed #D8A518;
+      color: #7D5600;
+    }
+
+    .pattern-grid {
+      display: inline-grid;
+      grid-template-columns: repeat(3, minmax(56px, 1fr));
+      gap: 7px;
+      margin: 0 auto;
+    }
+
+    .grid-cell {
+      height: 44px;
+      padding: 0 10px;
+      border-radius: 12px;
+      background: var(--sky-soft);
+      border: 1.5px solid #B6DEF9;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #155A8A;
+    }
+
+    .grid-cell.missing {
+      background: var(--gold-soft);
+      border: 2px dashed #D8A518;
+      color: #7D5600;
+    }
+
+    .riddle-text {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Code Display & Numerical Keypad */
+    .code-readout {
+      min-height: 52px;
+      background: #FFFFFF;
+      border: 2px solid #D2D9F0;
+      border-radius: 16px;
+      padding: 8px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .code-digits {
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: var(--violet);
+    }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .key-btn {
+      min-height: 50px;
+      border-radius: 15px;
+      border: 1.5px solid #D6DCF5;
+      background: #FFFFFF;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1.18rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.1s ease, background-color 0.12s ease;
+      touch-action: manipulation;
+    }
+
+    .key-btn:hover:not(:disabled) {
+      background: var(--purple-soft);
+      border-color: var(--purple);
+    }
+
+    .key-btn:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .key-btn.key-util {
+      font-size: 0.85rem;
+      background: #F4F6FE;
+      color: var(--muted);
+    }
+
+    .message-banner {
+      min-height: 44px;
+      border-radius: 14px;
+      background: #F5F7FF;
+      border: 1.5px solid #DCE3F6;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .message-banner.denied {
+      background: var(--coral-soft);
+      border-color: #F6BAC3;
+      color: var(--coral-dark);
+    }
+
+    .message-banner.hint {
+      background: var(--purple-soft);
+      border-color: #C9B9F7;
+      color: var(--violet);
+    }
+
+    .message-banner.unlocked-msg {
+      background: var(--mint-soft);
+      border-color: #93DFBD;
+      color: var(--mint-dark);
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 8px;
+    }
+
+    /* Final Reveal & Summary */
+    .final-banner {
+      background: linear-gradient(135deg, #E8FAF2 0%, #F1EEFF 100%);
+      border: 2px solid #8CDDB9;
+      border-radius: 20px;
+      padding: 16px 14px;
+      margin-bottom: 14px;
+    }
+
+    .final-access-title {
+      font-size: clamp(1.35rem, 5.2vw, 1.85rem);
+      font-weight: 900;
+      color: var(--mint-dark);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .final-secret-quote {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--violet);
+      margin-top: 4px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .summary-cell {
+      background: #F6F8FF;
+      border: 1.5px solid #E1E7F8;
+      border-radius: 15px;
+      padding: 11px 12px;
+    }
+
+    .summary-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .summary-val {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .stack-col {
+      display: grid;
+      gap: 9px;
+    }
+
+    @media (max-width: 460px) {
+      .screen {
+        padding: 18px 12px;
+        border-radius: 22px;
+      }
+      .lock-slot {
+        font-size: 0.64rem;
+        padding: 6px 2px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="vault-shell">
+    <!-- 1. INTRODUCTION SCREEN -->
+    <section id="screen-intro" class="screen active text-center" aria-label="CODEBREAKER – VAULT Introduction">
+      <h1 class="intro-title">CODEBREAKER – VAULT</h1>
+      <p class="intro-tagline">Crack The Numbers. Unlock The Mystery!</p>
+
+      <div class="vault-hero-stage" aria-hidden="true">
+        <svg class="vault-door-svg" viewBox="0 0 156 156">
+          <circle cx="78" cy="78" r="70" fill="#FFFFFF" stroke="#48347F" stroke-width="5" />
+          <circle cx="78" cy="78" r="56" fill="#F4F1FF" stroke="#7654D6" stroke-width="2.5" stroke-dasharray="6 5" />
+          <g class="vault-wheel-spin">
+            <circle cx="78" cy="78" r="34" fill="#FFF8E1" stroke="#EAB308" stroke-width="3" />
+            <line x1="78" y1="44" x2="78" y2="112" stroke="#48347F" stroke-width="3.5" stroke-linecap="round" />
+            <line x1="44" y1="78" x2="112" y2="78" stroke="#48347F" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="78" cy="44" r="5" fill="#7654D6" />
+            <circle cx="78" cy="112" r="5" fill="#7654D6" />
+            <circle cx="44" cy="78" r="5" fill="#48A9E8" />
+            <circle cx="112" cy="78" r="5" fill="#48A9E8" />
+          </g>
+          <circle cx="78" cy="78" r="14" fill="#48347F" />
+          <circle cx="78" cy="78" r="6" fill="#FFD45C" />
+        </svg>
+      </div>
+
+      <p class="intro-story">
+        An ancient vault has been sealed behind a series of mathematical mysteries. Only the sharpest minds can crack the codes and discover what lies inside.
+      </p>
+
+      <div class="best-record-pill">
+        Best Time: <span id="introBestTime">—</span> • Vaults Cleared: <span id="introBestRuns">0</span>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block" id="btnEnterVault">
+        ENTER THE VAULT
+      </button>
+    </section>
+
+    <!-- 2. FIVE VAULT CHAMBERS SCREEN -->
+    <section id="screen-chamber" class="screen" aria-label="Active Vault Chamber">
+      <div class="top-bar">
+        <div class="mini-brand">CODEBREAKER – VAULT</div>
+        <div class="top-meta">
+          <span>Attempts: <strong id="hudAttempts">0</strong></span>
+          <span>Hints: <strong id="hudHints">0</strong></span>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnRestartVault">RESTART</button>
+        </div>
+      </div>
+
+      <div class="locks-track" id="locksTrack" aria-label="Five vault locks progress">
+        <div class="lock-slot active" data-idx="0">1. SEQUENCE</div>
+        <div class="lock-slot" data-idx="1">2. EQUATION</div>
+        <div class="lock-slot" data-idx="2">3. PATTERN</div>
+        <div class="lock-slot" data-idx="3">4. LOGIC</div>
+        <div class="lock-slot" data-idx="4">5. FINAL CODE</div>
+      </div>
+
+      <div class="vault-chamber-card" id="vaultChamberCard">
+        <div class="chamber-header-row">
+          <div class="chamber-name" id="chamberTitle">1. THE NUMBER SEQUENCE</div>
+          <div class="lock-status-badge" id="lockStatusBadge">
+            <span class="status-dot"></span>
+            <span id="lockStatusText">LOCKED</span>
+          </div>
+        </div>
+
+        <p class="narrative-line" id="chamberNarrative"></p>
+        <p class="instruction-line" id="chamberInstruction"></p>
+
+        <div class="puzzle-display-box" id="puzzleDisplayBox"></div>
+
+        <div class="code-readout">
+          <span style="font-size: 0.74rem; font-weight: 800; color: var(--muted); text-transform: uppercase;">Code</span>
+          <span class="code-digits" id="codeDigitsDisplay">—</span>
+        </div>
+
+        <div class="keypad-grid" id="keypadGrid" role="group" aria-label="Numerical keypad">
+          <button type="button" class="key-btn" data-digit="1">1</button>
+          <button type="button" class="key-btn" data-digit="2">2</button>
+          <button type="button" class="key-btn" data-digit="3">3</button>
+          <button type="button" class="key-btn" data-digit="4">4</button>
+          <button type="button" class="key-btn" data-digit="5">5</button>
+          <button type="button" class="key-btn" data-digit="6">6</button>
+          <button type="button" class="key-btn" data-digit="7">7</button>
+          <button type="button" class="key-btn" data-digit="8">8</button>
+          <button type="button" class="key-btn" data-digit="9">9</button>
+          <button type="button" class="key-btn key-util" data-action="clear">CLEAR</button>
+          <button type="button" class="key-btn" data-digit="0">0</button>
+          <button type="button" class="key-btn key-util" data-action="delete">DELETE</button>
+        </div>
+
+        <div class="message-banner" id="messageBanner" role="status" aria-live="polite">
+          Enter the code using the keypad or your number keys.
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-gold" id="btnHint">HINT</button>
+          <button type="button" class="btn btn-mint" id="btnSubmitCode">SUBMIT CODE</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FINAL VAULT REVEAL & CELEBRATION SCREEN -->
+    <section id="screen-complete" class="screen text-center" aria-label="Vault Unlocked Celebration">
+      <div class="final-banner">
+        <div class="final-access-title">ACCESS GRANTED</div>
+        <div style="font-weight: 900; color: var(--text); font-size: 0.95rem;">
+          ALL VAULTS UNLOCKED — THE SECRET IS YOURS!
+        </div>
+        <div class="final-secret-quote">
+          “THE GREATEST CODE IS THE POWER OF YOUR MIND!”
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-cell">
+          <div class="summary-label">Chambers Completed</div>
+          <div class="summary-val">5 / 5</div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-label">Total Completion Time</div>
+          <div class="summary-val" id="finalTimeVal">0.0s</div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-label">Total Attempts</div>
+          <div class="summary-val" id="finalAttemptsVal">0</div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-label">Hints Used</div>
+          <div class="summary-val" id="finalHintsVal">0</div>
+        </div>
+        <div class="summary-cell" style="grid-column: 1 / -1;">
+          <div class="summary-label">Final Achievement</div>
+          <div class="summary-val" id="finalAchievementVal">Master Codebreaker</div>
+        </div>
+      </div>
+
+      <div class="stack-col">
+        <button type="button" class="btn btn-primary btn-block" id="btnPlayAgain">
+          PLAY AGAIN
+        </button>
+        <button type="button" class="btn btn-secondary btn-block" id="btnBackHome">
+          BACK TO HOME
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+       * 1. RANDOMIZATION, HISTORY & LOCALSTORAGE HELPERS
+       * =================================================================== */
+      const STORAGE_KEYS = {
+        bestTimeSec: 'cb_vault_best_time_v1',
+        completedRuns: 'cb_vault_runs_v1',
+        historyIds: 'cb_vault_history_v1'
+      };
+
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function pickRandom(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function readHistory() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.historyIds);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function recordHistoryKey(key) {
+        const list = readHistory();
+        if (!list.includes(key)) list.push(key);
+        try {
+          localStorage.setItem(STORAGE_KEYS.historyIds, JSON.stringify(list.slice(-120)));
+        } catch (e) {}
+      }
+
+      function getBestTimeSec() {
+        try {
+          const v = Number(localStorage.getItem(STORAGE_KEYS.bestTimeSec));
+          return Number.isFinite(v) && v > 0 ? v : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveBestTimeSec(sec) {
+        const prev = getBestTimeSec();
+        if (prev === null || sec < prev) {
+          try {
+            localStorage.setItem(STORAGE_KEYS.bestTimeSec, sec.toFixed(1));
+          } catch (e) {}
+        }
+      }
+
+      function getCompletedRuns() {
+        try {
+          return Math.max(0, Number(localStorage.getItem(STORAGE_KEYS.completedRuns)) || 0);
+        } catch (e) {
+          return 0;
+        }
+      }
+
+      function incrementCompletedRuns() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.completedRuns, String(getCompletedRuns() + 1));
+        } catch (e) {}
+      }
+
+      /* =====================================================================
+       * 2. FIVE DISTINCT MATHEMATICAL CHAMBER GENERATORS
+       * =================================================================== */
+
+      function generateChamber1(seenSet) {
+        for (let attempt = 0; attempt < 80; attempt++) {
+          const mode = randInt(0, 3);
+          let terms = [];
+          let missingIdx = 3;
+          let hint1 = '';
+          let hint2 = '';
+
+          if (mode === 0) {
+            const start = randInt(2, 12);
+            const d0 = randInt(2, 6);
+            const stepInc = randInt(1, 3);
+            let cur = start;
+            let diff = d0;
+            terms = [cur];
+            for (let i = 1; i < 6; i++) {
+              cur += diff;
+              terms.push(cur);
+              diff += stepInc;
+            }
+            missingIdx = randInt(2, 4);
+            hint1 = 'Look at how the jump between consecutive numbers changes.';
+            hint2 = `The gap increases by +${stepInc} each step, starting with a jump of +${d0}.`;
+          } else if (mode === 1) {
+            const offset = randInt(0, 6);
+            const startN = randInt(1, 3);
+            terms = [];
+            for (let k = 0; k < 6; k++) {
+              const n = startN + k;
+              terms.push((n * (n + 1)) / 2 + offset);
+            }
+            missingIdx = randInt(2, 4);
+            hint1 = 'Compare the numbers to triangular numbers (1, 3, 6, 10, 15, 21...).';
+            hint2 = offset === 0
+              ? 'Each term matches n × (n + 1) ÷ 2.'
+              : `Each term is a triangular number plus ${offset}.`;
+          } else if (mode === 2) {
+            const shift = randInt(-2, 5);
+            const startN = randInt(1, 4);
+            terms = [];
+            for (let k = 0; k < 6; k++) {
+              const n = startN + k;
+              terms.push(n * n + shift);
+            }
+            missingIdx = randInt(2, 4);
+            hint1 = 'Think about square numbers (4, 9, 16, 25, 36...).';
+            hint2 = shift === 0
+              ? 'Each term is a consecutive square number.'
+              : `Take each square and ${shift > 0 ? 'add ' + shift : 'subtract ' + Math.abs(shift)}.`;
+          } else {
+            const start = randInt(2, 15);
+            const step = randInt(3, 11);
+            terms = [];
+            for (let k = 0; k < 6; k++) terms.push(start + k * step);
+            missingIdx = randInt(2, 4);
+            hint1 = 'Check if adding the same value repeatedly connects every term.';
+            hint2 = `Each step adds ${step} to the previous number.`;
+          }
+
+          const answer = terms[missingIdx];
+          if (answer <= 0 || answer > 9999) continue;
+          const sig = `c1:${terms.join(',')}:${missingIdx}`;
+          if (seenSet.has(sig)) continue;
+
+          return {
+            chamberIndex: 0,
+            title: '1. THE NUMBER SEQUENCE',
+            narrative: 'Ancient numerals are etched along the first iron ring.',
+            instruction: 'What number completes the sequence?',
+            unlockMessage: 'FIRST LOCK BROKEN!',
+            kind: 'sequence',
+            terms,
+            missingIdx,
+            answer,
+            hints: [hint1, hint2]
+          };
+        }
+        return {
+          chamberIndex: 0,
+          title: '1. THE NUMBER SEQUENCE',
+          narrative: 'Ancient numerals are etched along the first iron ring.',
+          instruction: 'What number completes the sequence?',
+          unlockMessage: 'FIRST LOCK BROKEN!',
+          kind: 'sequence',
+          terms: [2, 6, 12, 20, 30, 42],
+          missingIdx: 4,
+          answer: 30,
+          hints: ['Look at the differences between adjacent numbers.', 'Differences go +4, +6, +8, +10, +12.']
+        };
+      }
+
+      function generateChamber2(seenSet) {
+        for (let attempt = 0; attempt < 80; attempt++) {
+          const x = randInt(2, 16);
+          const pattern = randInt(0, 3);
+          let eqText = '';
+          let hint1 = '';
+          let hint2 = '';
+
+          if (pattern === 0) {
+            const a = randInt(4, 24);
+            const b = randInt(2, 7);
+            const total = a + x * b;
+            eqText = `${a} + ? × ${b} = ${total}`;
+            hint1 = 'Multiplication happens before addition.';
+            hint2 = `First subtract ${a} from ${total}, then divide by ${b}.`;
+          } else if (pattern === 1) {
+            const a = randInt(4, 9);
+            const b = randInt(4, 9);
+            const maxX = Math.min(18, a * b - 2);
+            if (maxX < 2) continue;
+            const valX = randInt(2, maxX);
+            const total = a * b - valX;
+            eqText = `${a} × ${b} − ? = ${total}`;
+            hint1 = 'Compute the product first, then see how much is subtracted.';
+            hint2 = `${a} × ${b} equals ${a * b}; find how much brings it down to ${total}.`;
+            const sig = `c2:${eqText}:${valX}`;
+            if (seenSet.has(sig)) continue;
+            return {
+              chamberIndex: 1,
+              title: '2. THE MISSING EQUATION',
+              narrative: 'A brass balance dial clicks as you step into the second chamber.',
+              instruction: 'Find the missing number (?) using standard order of operations.',
+              unlockMessage: 'SECOND LOCK BROKEN!',
+              kind: 'equation',
+              equationText: eqText,
+              answer: valX,
+              hints: [hint1, hint2]
+            };
+          } else if (pattern === 2) {
+            const divisor = randInt(2, 6);
+            const q = randInt(3, 12);
+            const ans = q * divisor;
+            if (ans > 99) continue;
+            const addend = randInt(3, 20);
+            const total = q + addend;
+            eqText = `? ÷ ${divisor} + ${addend} = ${total}`;
+            hint1 = 'Division is performed before addition.';
+            hint2 = `The quotient (? ÷ ${divisor}) must equal ${total} − ${addend} = ${q}.`;
+            const sig = `c2:${eqText}:${ans}`;
+            if (seenSet.has(sig)) continue;
+            return {
+              chamberIndex: 1,
+              title: '2. THE MISSING EQUATION',
+              narrative: 'A brass balance dial clicks as you step into the second chamber.',
+              instruction: 'Find the missing number (?) using standard order of operations.',
+              unlockMessage: 'SECOND LOCK BROKEN!',
+              kind: 'equation',
+              equationText: eqText,
+              answer: ans,
+              hints: [hint1, hint2]
+            };
+          } else {
+            const base = randInt(10, 30);
+            const sub = randInt(3, 12);
+            const ans = randInt(3, 25);
+            const total = base + ans - sub;
+            if (total < 1) continue;
+            eqText = `${base} + ? − ${sub} = ${total}`;
+            hint1 = 'Addition and subtraction evaluate left to right.';
+            hint2 = `Undo − ${sub} by adding ${sub} to ${total}, then subtract ${base}.`;
+            const sig = `c2:${eqText}:${ans}`;
+            if (seenSet.has(sig)) continue;
+            return {
+              chamberIndex: 1,
+              title: '2. THE MISSING EQUATION',
+              narrative: 'A brass balance dial clicks as you step into the second chamber.',
+              instruction: 'Find the missing number (?) using standard order of operations.',
+              unlockMessage: 'SECOND LOCK BROKEN!',
+              kind: 'equation',
+              equationText: eqText,
+              answer: ans,
+              hints: [hint1, hint2]
+            };
+          }
+
+          const a = Number(eqText.split(' ')[0]);
+          const b = Number(eqText.split(' ')[4]);
+          const total = Number(eqText.split(' ')[6]);
+          const ans = (total - a) / b;
+          if (!Number.isInteger(ans) || ans < 1 || ans > 99) continue;
+          const sig = `c2:${eqText}:${ans}`;
+          if (seenSet.has(sig)) continue;
+
+          return {
+            chamberIndex: 1,
+            title: '2. THE MISSING EQUATION',
+            narrative: 'A brass balance dial clicks as you step into the second chamber.',
+            instruction: 'Find the missing number (?) using standard order of operations.',
+            unlockMessage: 'SECOND LOCK BROKEN!',
+            kind: 'equation',
+            equationText: eqText,
+            answer: ans,
+            hints: [hint1, hint2]
+          };
+        }
+
+        return {
+          chamberIndex: 1,
+          title: '2. THE MISSING EQUATION',
+          narrative: 'A brass balance dial clicks as you step into the second chamber.',
+          instruction: 'Find the missing number (?) using standard order of operations.',
+          unlockMessage: 'SECOND LOCK BROKEN!',
+          kind: 'equation',
+          equationText: '18 + ? × 3 = 33',
+          answer: 5,
+          hints: ['Multiply before you add.', '33 minus 18 is 15; which number times 3 gives 15?']
+        };
+      }
+
+      function generateChamber3(seenSet) {
+        for (let attempt = 0; attempt < 80; attempt++) {
+          const style = randInt(0, 2);
+          let rows = [];
+          let missingPos = [2, 2];
+          let answer = 0;
+          let hint1 = '';
+          let hint2 = '';
+
+          if (style === 0) {
+            const m1 = randInt(2, 4);
+            const m2 = m1 + randInt(1, 2);
+            const bases = [randInt(2, 7), randInt(2, 8), randInt(2, 9)];
+            rows = bases.map(k => [k, k * m1, k * m2]);
+            missingPos = [2, randInt(1, 2)];
+            answer = rows[missingPos[0]][missingPos[1]];
+            hint1 = 'Look across each row to see how the 2nd and 3rd numbers scale from the 1st.';
+            hint2 = `In each row, column 2 is ×${m1} and column 3 is ×${m2} of column 1.`;
+          } else if (style === 1) {
+            rows = [];
+            for (let r = 0; r < 3; r++) {
+              const a = randInt(2, 12);
+              const b = randInt(2, 12);
+              rows.push([a, b, a + b]);
+            }
+            missingPos = [2, 2];
+            answer = rows[2][2];
+            hint1 = 'Check how the first two numbers in a row connect to the third.';
+            hint2 = 'Add the first two numbers in each row to get the third.';
+          } else {
+            const cols = [0, 1, 2].map(() => {
+              const start = randInt(2, 10);
+              const diff = randInt(2, 6);
+              return [start, start + diff, start + 2 * diff];
+            });
+            rows = [
+              [cols[0][0], cols[1][0], cols[2][0]],
+              [cols[0][1], cols[1][1], cols[2][1]],
+              [cols[0][2], cols[1][2], cols[2][2]]
+            ];
+            missingPos = [2, randInt(0, 2)];
+            answer = rows[missingPos[0]][missingPos[1]];
+            hint1 = 'Read vertically down the columns rather than just across.';
+            hint2 = 'Each column steps by a constant difference from top to bottom.';
+          }
+
+          if (answer <= 0 || answer > 999) continue;
+          const sig = `c3:${JSON.stringify(rows)}:${missingPos.join(',')}`;
+          if (seenSet.has(sig)) continue;
+
+          return {
+            chamberIndex: 2,
+            title: '3. THE PATTERN LOCK',
+            narrative: 'Nine luminous tiles form a matrix across the third door.',
+            instruction: 'Identify the missing number (?) that completes the grid pattern.',
+            unlockMessage: 'THIRD LOCK BROKEN!',
+            kind: 'grid',
+            rows,
+            missingPos,
+            answer,
+            hints: [hint1, hint2]
+          };
+        }
+
+        return {
+          chamberIndex: 2,
+          title: '3. THE PATTERN LOCK',
+          narrative: 'Nine luminous tiles form a matrix across the third door.',
+          instruction: 'Identify the missing number (?) that completes the grid pattern.',
+          unlockMessage: 'THIRD LOCK BROKEN!',
+          kind: 'grid',
+          rows: [
+            [4, 8, 12],
+            [3, 6, 9],
+            [5, 10, 15]
+          ],
+          missingPos: [2, 2],
+          answer: 15,
+          hints: ['Each row is a multiple table of its first number.', 'Multiply 5 by 3 to finish the bottom row.']
+        };
+      }
+
+      function generateChamber4(seenSet) {
+        const templates = [];
+
+        for (let u = 1; u <= 3; u++) {
+          for (let k = 2; k <= 3; k++) {
+            const t = u * k;
+            if (t >= 1 && t <= 9) {
+              const ans = t * 10 + u;
+              const sum = t + u;
+              templates.push({
+                sig: `c4:dig:${ans}`,
+                riddle: `I am a two-digit number. My digits add up to ${sum}, and my tens digit is ${k} times my units digit. What number am I?`,
+                answer: ans,
+                hints: [
+                  `Let the units digit be a small number so ${k} times it stays a single digit.`,
+                  `The two digits sum to ${sum} with tens = ${k} × units (${t} and ${u}).`
+                ]
+              });
+            }
+          }
+        }
+
+        for (let small = 4; small <= 18; small++) {
+          const diff = randInt(3, 10);
+          const large = small + diff;
+          const sum = small + large;
+          templates.push({
+            sig: `c4:sumdiff:${large}:${diff}`,
+            riddle: `Two numbers add up to ${sum}, and their difference is ${diff}. Enter the larger of the two numbers.`,
+            answer: large,
+            hints: [
+              'If you add the sum and the difference together, you get twice the larger number.',
+              `(${sum} + ${diff}) ÷ 2 gives the larger number.`
+            ]
+          });
+        }
+
+        for (let age = 6; age <= 14; age++) {
+          const mult = 2;
+          const years = age * (mult - 1);
+          templates.push({
+            sig: `c4:age:${age}:${years}`,
+            riddle: `In ${years} years, a young codebreaker will be twice as old as they are today. How old are they now?`,
+            answer: age,
+            hints: [
+              'Being twice as old in Y years means gaining Y more years equal to your current age.',
+              `The current age equals the number of years (${years}) divided by (2 − 1).`
+            ]
+          });
+        }
+
+        const unseen = templates.filter(t => !seenSet.has(t.sig));
+        const chosen = pickRandom(unseen.length > 0 ? unseen : templates);
+
+        return {
+          chamberIndex: 3,
+          title: '4. THE LOGIC CHAMBER',
+          narrative: 'A quiet stone chamber echoes with a single riddle of deduction.',
+          instruction: 'Solve the logical puzzle and enter the resulting number.',
+          unlockMessage: 'FOURTH LOCK BROKEN!',
+          kind: 'logic',
+          riddle: chosen.riddle,
+          answer: chosen.answer,
+          hints: chosen.hints
+        };
+      }
+
+      function generateChamber5(seenSet) {
+        for (let attempt = 0; attempt < 80; attempt++) {
+          const s0 = randInt(3, 11);
+          const step = randInt(2, 6);
+          const seq = [s0, s0 + step, s0 + 2 * step, s0 + 3 * step];
+          const nextVal = s0 + 4 * step;
+          const mult = randInt(2, 4);
+          const bonus = randInt(1, 9);
+          const code = nextVal * mult + bonus;
+
+          if (code < 10 || code > 9999) continue;
+          const sig = `c5:${seq.join(',')}:${mult}:${bonus}`;
+          if (seenSet.has(sig)) continue;
+
+          return {
+            chamberIndex: 4,
+            title: '5. THE FINAL CODE',
+            narrative: 'THE FINAL VAULT IS WAITING. Heavy golden bolts hum before you.',
+            instruction: `Find the next number in ${seq.join(', ')}, multiply it by ${mult}, then add ${bonus} to crack the final code.`,
+            unlockMessage: 'FINAL LOCK BROKEN!',
+            kind: 'final',
+            sequence: seq,
+            mult,
+            bonus,
+            answer: code,
+            hints: [
+              `First find the 5th term of ${seq.join(', ')} (it increases by +${step} each time).`,
+              `The next sequence term is ${nextVal}; calculate (${nextVal} × ${mult}) + ${bonus}.`
+            ]
+          };
+        }
+
+        return {
+          chamberIndex: 4,
+          title: '5. THE FINAL CODE',
+          narrative: 'THE FINAL VAULT IS WAITING. Heavy golden bolts hum before you.',
+          instruction: 'Find the next number in 4, 8, 12, 16, multiply it by 3, then add 5 to crack the final code.',
+          unlockMessage: 'FINAL LOCK BROKEN!',
+          kind: 'final',
+          sequence: [4, 8, 12, 16],
+          mult: 3,
+          bonus: 5,
+          answer: 65,
+          hints: ['The sequence adds 4 each time, making the next number 20.', '20 × 3 + 5 = 65.']
+        };
+      }
+
+      function buildFiveChambers() {
+        const seen = new Set(readHistory());
+        const c1 = generateChamber1(seen);
+        seen.add(`c1:${c1.terms.join(',')}:${c1.missingIdx}`);
+
+        const c2 = generateChamber2(seen);
+        seen.add(`c2:${c2.equationText}:${c2.answer}`);
+
+        const c3 = generateChamber3(seen);
+        seen.add(`c3:${JSON.stringify(c3.rows)}:${c3.missingPos.join(',')}`);
+
+        const c4 = generateChamber4(seen);
+        const c5 = generateChamber5(seen);
+
+        return [c1, c2, c3, c4, c5];
+      }
+
+      /* =====================================================================
+       * 3. GAME STATE & RENDERING
+       * =================================================================== */
+      const state = {
+        chambers: [],
+        currentIdx: 0,
+        completedFlags: [false, false, false, false, false],
+        codeBuffer: '',
+        hintLevel: 0,
+        attempts: 0,
+        hintsUsed: 0,
+        startTimeMs: 0,
+        isTransitioning: false,
+        transitionTimer: null
+      };
+
+      const screens = {
+        intro: document.getElementById('screen-intro'),
+        chamber: document.getElementById('screen-chamber'),
+        complete: document.getElementById('screen-complete')
+      };
+
+      function showScreen(name) {
+        Object.values(screens).forEach(s => s.classList.remove('active'));
+        screens[name].classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function clearTransitionTimer() {
+        if (state.transitionTimer) {
+          clearTimeout(state.transitionTimer);
+          state.transitionTimer = null;
+        }
+        state.isTransitioning = false;
+      }
+
+      function refreshIntroStats() {
+        const best = getBestTimeSec();
+        document.getElementById('introBestTime').textContent = best !== null ? `${best.toFixed(1)}s` : '—';
+        document.getElementById('introBestRuns').textContent = String(getCompletedRuns());
+      }
+
+      function setBanner(text, type = 'normal') {
+        const el = document.getElementById('messageBanner');
+        el.textContent = text;
+        el.className = 'message-banner';
+        if (type === 'denied') el.classList.add('denied');
+        if (type === 'hint') el.classList.add('hint');
+        if (type === 'unlocked') el.classList.add('unlocked-msg');
+      }
+
+      function setLockBadge(text, mode = 'normal') {
+        const badge = document.getElementById('lockStatusBadge');
+        badge.className = 'lock-status-badge';
+        if (mode === 'err') badge.classList.add('status-err');
+        if (mode === 'ok') badge.classList.add('status-ok');
+        document.getElementById('lockStatusText').textContent = text;
+      }
+
+      function renderLocksIndicator() {
+        const slots = document.querySelectorAll('#locksTrack .lock-slot');
+        slots.forEach((slot, i) => {
+          slot.classList.remove('completed', 'active');
+          if (state.completedFlags[i]) {
+            slot.classList.add('completed');
+          } else if (i === state.currentIdx) {
+            slot.classList.add('active');
+          }
+        });
+      }
+
+      function renderChamber() {
+        const ch = state.chambers[state.currentIdx];
+        if (!ch) return;
+
+        document.getElementById('hudAttempts').textContent = String(state.attempts);
+        document.getElementById('hudHints').textContent = String(state.hintsUsed);
+        document.getElementById('chamberTitle').textContent = ch.title;
+        document.getElementById('chamberNarrative').textContent = ch.narrative;
+        document.getElementById('chamberInstruction').textContent = ch.instruction;
+
+        const card = document.getElementById('vaultChamberCard');
+        card.classList.remove('unlocked', 'shake');
+        setLockBadge('LOCKED', 'normal');
+
+        const box = document.getElementById('puzzleDisplayBox');
+        box.innerHTML = '';
+
+        if (ch.kind === 'sequence') {
+          const wrap = document.createElement('div');
+          wrap.className = 'sequence-pills';
+          ch.terms.forEach((val, idx) => {
+            const pill = document.createElement('span');
+            if (idx === ch.missingIdx) {
+              pill.className = 'seq-item missing';
+              pill.textContent = '?';
+            } else {
+              pill.className = 'seq-item';
+              pill.textContent = String(val);
+            }
+            wrap.appendChild(pill);
+          });
+          box.appendChild(wrap);
+        } else if (ch.kind === 'equation') {
+          const eqDiv = document.createElement('div');
+          eqDiv.style.fontSize = 'clamp(1.25rem, 5vw, 1.75rem)';
+          eqDiv.style.fontWeight = '900';
+          eqDiv.style.color = 'var(--violet)';
+          eqDiv.textContent = ch.equationText;
+          box.appendChild(eqDiv);
+        } else if (ch.kind === 'grid') {
+          const grid = document.createElement('div');
+          grid.className = 'pattern-grid';
+          ch.rows.forEach((row, rIdx) => {
+            row.forEach((cellVal, cIdx) => {
+              const cell = document.createElement('div');
+              if (rIdx === ch.missingPos[0] && cIdx === ch.missingPos[1]) {
+                cell.className = 'grid-cell missing';
+                cell.textContent = '?';
+              } else {
+                cell.className = 'grid-cell';
+                cell.textContent = String(cellVal);
+              }
+              grid.appendChild(cell);
+            });
+          });
+          box.appendChild(grid);
+        } else {
+          const p = document.createElement('p');
+          p.className = 'riddle-text';
+          p.textContent = ch.riddle;
+          box.appendChild(p);
+        }
+
+        renderCodeDigits();
+        renderLocksIndicator();
+        setBanner('Enter your code using the keypad below.');
+      }
+
+      function renderCodeDigits() {
+        const el = document.getElementById('codeDigitsDisplay');
+        el.textContent = state.codeBuffer.length > 0 ? state.codeBuffer : '—';
+      }
+
+      /* =====================================================================
+       * 4. KEYPAD, SUBMISSION, HINTS & UNLOCKING
+       * =================================================================== */
+      function appendDigit(digit) {
+        if (state.isTransitioning) return;
+        if (state.codeBuffer.length >= 6) return;
+        if (state.codeBuffer === '0') {
+          state.codeBuffer = String(digit);
+        } else {
+          state.codeBuffer += String(digit);
+        }
+        renderCodeDigits();
+      }
+
+      function deleteDigit() {
+        if (state.isTransitioning || state.codeBuffer.length === 0) return;
+        state.codeBuffer = state.codeBuffer.slice(0, -1);
+        renderCodeDigits();
+      }
+
+      function clearCode() {
+        if (state.isTransitioning) return;
+        state.codeBuffer = '';
+        renderCodeDigits();
+      }
+
+      function submitCode() {
+        if (state.isTransitioning) return;
+        const ch = state.chambers[state.currentIdx];
+        if (!ch) return;
+
+        if (!state.codeBuffer || !/^\d+$/.test(state.codeBuffer)) {
+          setBanner('Enter a numerical code first.', 'denied');
+          return;
+        }
+
+        state.attempts++;
+        document.getElementById('hudAttempts').textContent = String(state.attempts);
+
+        const entered = Number(state.codeBuffer);
+        if (entered === ch.answer) {
+          clearTransitionTimer();
+          state.isTransitioning = true;
+          state.completedFlags[state.currentIdx] = true;
+          renderLocksIndicator();
+
+          const card = document.getElementById('vaultChamberCard');
+          card.classList.add('unlocked');
+          setLockBadge('UNLOCKED', 'ok');
+          setBanner(ch.unlockMessage, 'unlocked');
+
+          state.transitionTimer = setTimeout(() => {
+            state.isTransitioning = false;
+            if (state.currentIdx + 1 < state.chambers.length) {
+              state.currentIdx++;
+              state.codeBuffer = '';
+              state.hintLevel = 0;
+              renderChamber();
+            } else {
+              completeAllVaults();
+            }
+          }, 1150);
+        } else {
+          const card = document.getElementById('vaultChamberCard');
+          card.classList.remove('shake');
+          void card.offsetWidth;
+          card.classList.add('shake');
+          setLockBadge('ACCESS DENIED', 'err');
+          setBanner('ACCESS DENIED! The vault remains locked. Examine the numbers again!', 'denied');
+          state.codeBuffer = '';
+          renderCodeDigits();
+        }
+      }
+
+      function showNextHint() {
+        if (state.isTransitioning) return;
+        const ch = state.chambers[state.currentIdx];
+        if (!ch) return;
+
+        if (state.hintLevel < ch.hints.length) {
+          state.hintLevel++;
+          state.hintsUsed++;
+          document.getElementById('hudHints').textContent = String(state.hintsUsed);
+        }
+
+        const idx = Math.min(state.hintLevel - 1, ch.hints.length - 1);
+        setBanner(`Hint ${idx + 1}: ${ch.hints[idx]}`, 'hint');
+      }
+
+      function completeAllVaults() {
+        clearTransitionTimer();
+        const elapsedSec = Math.max(0.5, (performance.now() - state.startTimeMs) / 1000);
+        saveBestTimeSec(elapsedSec);
+        incrementCompletedRuns();
+
+        const achievement =
+          state.hintsUsed === 0 && state.attempts === 5
+            ? 'Flawless Vault Architect'
+            : state.hintsUsed === 0
+              ? 'Unassisted Cipher Master'
+              : 'Relentless Codebreaker';
+
+        document.getElementById('finalTimeVal').textContent = `${elapsedSec.toFixed(1)}s`;
+        document.getElementById('finalAttemptsVal').textContent = String(state.attempts);
+        document.getElementById('finalHintsVal').textContent = String(state.hintsUsed);
+        document.getElementById('finalAchievementVal').textContent = achievement;
+
+        refreshIntroStats();
+        showScreen('complete');
+      }
+
+      function startNewVaultRun() {
+        clearTransitionTimer();
+        state.chambers = buildFiveChambers();
+        state.currentIdx = 0;
+        state.completedFlags = [false, false, false, false, false];
+        state.codeBuffer = '';
+        state.hintLevel = 0;
+        state.attempts = 0;
+        state.hintsUsed = 0;
+        state.startTimeMs = performance.now();
+
+        showScreen('chamber');
+        renderChamber();
+      }
+
+      /* =====================================================================
+       * 5. EVENT BINDINGS & KEYBOARD SUPPORT
+       * =================================================================== */
+      document.getElementById('btnEnterVault').addEventListener('click', startNewVaultRun);
+      document.getElementById('btnPlayAgain').addEventListener('click', startNewVaultRun);
+      document.getElementById('btnRestartVault').addEventListener('click', startNewVaultRun);
+
+      document.getElementById('btnBackHome').addEventListener('click', () => {
+        clearTransitionTimer();
+        refreshIntroStats();
+        showScreen('intro');
+      });
+
+      document.querySelectorAll('#keypadGrid .key-btn[data-digit]').forEach(btn => {
+        btn.addEventListener('click', () => appendDigit(btn.dataset.digit));
+      });
+
+      document.querySelector('#keypadGrid .key-btn[data-action="clear"]').addEventListener('click', clearCode);
+      document.querySelector('#keypadGrid .key-btn[data-action="delete"]').addEventListener('click', deleteDigit);
+      document.getElementById('btnSubmitCode').addEventListener('click', submitCode);
+      document.getElementById('btnHint').addEventListener('click', showNextHint);
+
+      document.addEventListener('keydown', (e) => {
+        if (!document.getElementById('screen-chamber').classList.contains('active')) return;
+        if (e.key >= '0' && e.key <= '9') {
+          e.preventDefault();
+          appendDigit(e.key);
+        } else if (e.key === 'Backspace') {
+          e.preventDefault();
+          deleteDigit();
+        } else if (e.key === 'Escape' || e.key === 'Delete') {
+          e.preventDefault();
+          clearCode();
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          submitCode();
+        }
+      });
+
+      refreshIntroStats();
+    })();
+  </script>
+</body>
+</html>
