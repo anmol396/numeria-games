@@ -609,10 +609,6 @@
           <div class="metric-label">Time</div>
           <div class="metric-val" id="metricTime">00:00</div>
         </div>
-        <div class="metric-box">
-          <div class="metric-label">Best Time</div>
-          <div class="metric-val" id="metricBest">--:--</div>
-        </div>
       </div>
 
       <div class="progress-track" aria-hidden="true">
@@ -987,8 +983,6 @@
         document.getElementById('metricRemaining').textContent = remaining;
         document.getElementById('metricMoves').textContent = state.moves;
         document.getElementById('metricTime').textContent = formatTime(state.elapsedSec);
-        document.getElementById('metricBest').textContent =
-          state.bestTimeSec !== null ? formatTime(state.bestTimeSec) : '--:--';
         document.getElementById('progressFill').style.width = `${pct}%`;
         document.getElementById('btnUndo').disabled = state.history.length === 0;
       }
