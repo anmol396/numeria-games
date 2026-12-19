@@ -83,7 +83,6 @@
     animation: dashFlowSlow 2.2s linear infinite;
   }
 
-
   .level-selector {
     display: flex;
     flex-wrap: wrap;
@@ -184,20 +183,8 @@
     line-height: 1.55;
     color: #4A5168;
     max-width: 520px;
-    margin: 0 auto 18px;
+    margin: 0 auto 22px;
     font-weight: 500;
-  }
-  .best-score-pill {
-    display: inline-block;
-    background: #FFF6CC;
-    border: 1.5px solid #F2DC79;
-    color: #3D351A;
-    font-size: 0.92rem;
-    font-weight: 800;
-    padding: 8px 20px;
-    border-radius: 999px;
-    margin-bottom: 22px;
-    box-shadow: 0 4px 10px rgba(201, 143, 0, 0.12);
   }
   .btn-start-journey {
     width: 100%;
@@ -853,16 +840,6 @@
     font-size: 0.9rem;
     color: var(--text-muted);
   }
-
-  .footer-note {
-    text-align: center;
-    margin-top: 26px;
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    font-weight: 700;
-  }
 </style>
 </head>
 <body>
@@ -934,10 +911,6 @@
         Your mission is simple: visit every city, return to where you started and discover whether you can find the shortest possible route!
       </p>
 
-      <div>
-        <span class="best-score-pill" id="bestScoreBadge">Best Score: &mdash;</span>
-      </div>
-
       <button type="button" class="btn-start-journey" id="btnStartChallenge">START JOURNEY</button>
     </div>
   </section>
@@ -946,7 +919,7 @@
   <section class="screen" id="screenGame" aria-label="Interactive Route Builder">
     <div class="hud-bar">
       <div class="hud-box">
-        <div class="hud-label">Random Challenge</div>
+        <div class="hud-label">CHALLENGE</div>
         <div class="hud-value" id="hudCities">0 / 10</div>
       </div>
       <div class="hud-box">
@@ -1072,11 +1045,6 @@
       </div>
     </div>
   </section>
-
-  <footer class="footer-note">
-    NUMERIA &ndash; Where Shortest Paths Lead to Victory!<br>
-    College Mathematics Day Celebration &bull; Route Rush &ndash; TSP Challenge
-  </footer>
 </div>
 
 <!-- SOLVING ANIMATION OVERLAY -->
@@ -1122,7 +1090,6 @@
 
   const els = {
     btnHomeBrand: document.getElementById("btnHomeBrand"),
-    bestScoreBadge: document.getElementById("bestScoreBadge"),
     btnTopFormula: document.getElementById("btnTopFormula"),
     btnStartChallenge: document.getElementById("btnStartChallenge"),
     hudCities: document.getElementById("hudCities"),
@@ -1151,16 +1118,6 @@
     btnBackToResults: document.getElementById("btnBackToResults")
   };
 
-
-  function updateBestScoreUI() {
-    try {
-      const saved = localStorage.getItem("routerush_best_eff");
-      if (saved) {
-        els.bestScoreBadge.textContent = "Best Score: " + saved + "%";
-      }
-    } catch (e) {}
-  }
-
   function factorialToursText(n) {
     let f = 1;
     for (let i = 2; i < n; i++) f *= i;
@@ -1172,7 +1129,6 @@
       const prev = parseFloat(localStorage.getItem("routerush_best_eff") || "0");
       if (eff > prev) {
         localStorage.setItem("routerush_best_eff", eff.toFixed(1));
-        updateBestScoreUI();
       }
     } catch (e) {}
   }
@@ -1209,7 +1165,6 @@
         }
       }
       if (!placed) {
-        // Fallback with slightly smaller spacing if needed
         const x = Math.round(PAD_X + Math.random() * (SVG_W - 2 * PAD_X));
         const y = Math.round(PAD_Y + Math.random() * (SVG_H - 2 * PAD_Y));
         cities.push({ label: LABELS[i], x, y });
@@ -1381,12 +1336,10 @@
     const visitedSet = new Set(route);
     drawStarGuide(svg);
 
-    // Confirmed route edges
     for (let i = 0; i < route.length - 1; i++) {
       drawEdgeWithLabel(svg, route[i], route[i + 1], "#7654D6", 3.5, null, true, "#F8FAFF", "#24243A", 1);
     }
 
-    // Hover-only distance preview layer (keeps the map clean until hovered)
     const hoverLayer = svgEl("g", { id: "hoverPreviewLayer" });
     svg.appendChild(hoverLayer);
 
@@ -1463,7 +1416,6 @@
       });
       g.addEventListener("pointerdown", (e) => {
         if (e.pointerType !== "mouse") {
-          // On touch devices, briefly preview distances from the touched node
           state.hoveredCity = idx;
           renderHoverPreview();
         }
@@ -1497,7 +1449,6 @@
     }
   }
 
-
   function renderHoverPreview() {
     const layer = els.gameSvg.querySelector("#hoverPreviewLayer");
     if (!layer) return;
@@ -1524,7 +1475,6 @@
       }
     }
 
-    // Pass 1: draw all dashed lines first so no line covers a distance pill
     targets.forEach(j => {
       const a = state.cities[idx];
       const b = state.cities[j];
@@ -1541,7 +1491,6 @@
       }));
     });
 
-    // Pass 2: compute non-overlapping pill positions along each edge
     const placedBoxes = [];
     const pillW = 40;
     const pillH = 18;
@@ -1761,7 +1710,6 @@
   const CITY_POOL = [5, 6, 8, 10, 12];
 
   function pickRandomCityCount() {
-    // Avoid picking the exact same count twice in a row when possible
     const options = CITY_POOL.filter(n => n !== N);
     const chosen = options[Math.floor(Math.random() * options.length)];
     N = chosen;
@@ -1829,7 +1777,6 @@
     }
   });
 
-  updateBestScoreUI();
   pickRandomCityCount();
   generateCities();
   renderGameMap();
