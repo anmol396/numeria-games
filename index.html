@@ -12,10 +12,9 @@
       --ink: #131616;
       --ink-muted: #5a5f5f;
       --orange: #ff5624;
-      --orange-dark: #c93b10;
       --border: #c8cac4;
       --shell: #262929;
-      --shell-top: #353939;
+      --shell-top: #383c3c;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -38,53 +37,36 @@
       inset: 0;
       z-index: 100;
       background: var(--bg);
+      background-image: radial-gradient(rgba(19, 22, 22, 0.06) 1px, transparent 0);
+      background-size: 20px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 20px 24px 24px;
-      transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
+      padding: 20px 28px 24px;
+      transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
     }
-    #welcome.hide {
-      opacity: 0;
-      transform: scale(1.03);
-      pointer-events: none;
-    }
+    #welcome.hide { opacity: 0; transform: scale(1.03); pointer-events: none; }
 
     .splash-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      position: relative;
       z-index: 2;
     }
-
     .splash-event {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.78rem;
       font-weight: 800;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 6px 12px;
-      border-radius: 99px;
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
     }
-    .splash-event i {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--orange);
-      display: inline-block;
-      animation: pulseDot 1.6s infinite;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.6; }
+    .splash-bars {
+      color: var(--orange);
+      font-weight: 900;
+      letter-spacing: -2px;
     }
 
     .universe {
@@ -94,66 +76,68 @@
       overflow: hidden;
       z-index: 1;
     }
-
-    .paths {
-      width: 100%;
-      height: 100%;
-      opacity: 0.22;
-    }
-    .paths ellipse {
-      fill: none;
-      stroke: var(--ink);
-      stroke-width: 1.5;
-    }
-    .paths circle {
-      fill: var(--orange);
-    }
+    .paths { width: 100%; height: 100%; opacity: 0.22; }
+    .paths ellipse { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+    .paths circle { fill: var(--orange); }
 
     .glyphs b {
       position: absolute;
       font-family: Georgia, serif;
       font-size: clamp(1.5rem, 3vw, 2.4rem);
-      color: rgba(19, 22, 22, 0.12);
+      color: rgba(19, 22, 22, 0.14);
       animation: floatGlyph 8s ease-in-out infinite;
       user-select: none;
     }
-    .glyphs b:nth-child(1) { top: 16%; left: 10%; animation-delay: 0s; }
-    .glyphs b:nth-child(2) { top: 24%; right: 12%; animation-delay: 1.2s; }
-    .glyphs b:nth-child(3) { bottom: 26%; left: 14%; animation-delay: 2.4s; }
-    .glyphs b:nth-child(4) { bottom: 20%; right: 16%; animation-delay: 0.8s; }
-    .glyphs b:nth-child(5) { top: 45%; left: 6%; animation-delay: 3.1s; }
-    .glyphs b:nth-child(6) { top: 60%; right: 8%; animation-delay: 1.8s; }
+    .glyphs b:nth-child(1) { top: 18%; left: 14%; animation-delay: 0s; }
+    .glyphs b:nth-child(2) { top: 20%; right: 16%; animation-delay: 1.2s; }
+    .glyphs b:nth-child(3) { bottom: 26%; left: 18%; animation-delay: 2.4s; }
+    .glyphs b:nth-child(4) { bottom: 22%; right: 18%; animation-delay: 0.8s; }
+    .glyphs b:nth-child(5) { top: 48%; left: 8%; animation-delay: 3.1s; }
+    .glyphs b:nth-child(6) { top: 55%; right: 10%; animation-delay: 1.8s; }
 
     @keyframes floatGlyph {
       0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-16px) rotate(8deg); }
+      50% { transform: translateY(-14px) rotate(8deg); }
     }
 
     .splash-center {
       position: relative;
       z-index: 2;
       text-align: center;
-      max-width: 560px;
+      max-width: 520px;
       margin: auto;
     }
-
     .splash-title {
-      font-size: clamp(3rem, 11vw, 5.2rem);
+      font-size: clamp(3.2rem, 11vw, 5.4rem);
       font-weight: 900;
       letter-spacing: -0.04em;
       line-height: 0.95;
       color: var(--ink);
-      margin-bottom: 10px;
     }
-    .splash-title span {
-      color: var(--orange);
+    .orange-rule {
+      width: 240px;
+      max-width: 70%;
+      height: 4px;
+      background: var(--orange);
+      margin: 12px auto 10px;
+      position: relative;
     }
-
-    .splash-sub {
-      font-size: 1rem;
-      color: var(--ink-muted);
+    .orange-rule::after {
+      content: "";
+      position: absolute;
+      right: -12px;
+      top: -3px;
+      width: 10px;
+      height: 10px;
+      background: var(--orange);
+    }
+    .splash-crew {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.45em;
+      color: var(--ink);
       margin-bottom: 28px;
-      font-weight: 600;
     }
 
     .key-btn {
@@ -162,26 +146,20 @@
       justify-content: center;
       gap: 10px;
       background: var(--orange);
-      color: #fff;
+      color: #131616;
       border: 2px solid var(--ink);
-      border-radius: 14px;
-      padding: 14px 28px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      border-radius: 12px;
+      padding: 13px 28px;
+      font-family: inherit;
       font-size: 1rem;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 5px 0 var(--ink);
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      box-shadow: 0 4px 0 var(--ink);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
-    .key-btn:active {
-      transform: translateY(4px);
-      box-shadow: 0 1px 0 var(--ink);
-    }
+    .key-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
 
     .splash-foot {
-      position: relative;
       z-index: 2;
       display: flex;
       justify-content: space-between;
@@ -189,238 +167,279 @@
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--ink-muted);
+      letter-spacing: 0.08em;
     }
 
-    /* Top Bar */
+    /* Header */
     header.top {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(229, 230, 226, 0.9);
+      background: rgba(229, 230, 226, 0.92);
       backdrop-filter: blur(8px);
-      border-bottom: 2px solid var(--border);
+      border-bottom: 1.5px solid var(--border);
     }
-
     .bar {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 12px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
     }
-
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
     .brand {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 900;
-      letter-spacing: -0.03em;
+      letter-spacing: 0.06em;
       color: var(--ink);
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
-    .brand span {
-      width: 10px;
-      height: 10px;
-      background: var(--orange);
-      display: inline-block;
-      border-radius: 2px;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .brand span { width: 8px; height: 8px; background: var(--orange); display: inline-block; }
+    .brand-sub {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+      border-left: 1.5px solid var(--border);
+      padding-left: 14px;
     }
 
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
     .nav-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--bg-card);
+      background: transparent;
       color: var(--ink);
-      border: 1.5px solid var(--ink);
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.78rem;
-      font-weight: 800;
+      border: 1.5px solid transparent;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 2px 0 var(--ink);
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
-    .nav-pill:active {
-      transform: translateY(2px);
-      box-shadow: 0 0 0 var(--ink);
-    }
-    .nav-pill.active {
-      background: var(--ink);
-      color: #fff;
-    }
+    .nav-pill:hover { background: rgba(19, 22, 22, 0.06); }
+    .nav-pill.sound-on { color: var(--orange); }
 
-    /* Main Hub */
+    /* Main Carousel Stage */
     main {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 28px 20px 56px;
+      padding: 24px 24px 48px;
     }
 
     .hub-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 24px;
-      flex-wrap: wrap;
+      margin-bottom: 18px;
     }
-
     .hub-head h1 {
-      font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+      font-size: clamp(1.8rem, 4.5vw, 2.5rem);
       font-weight: 900;
       letter-spacing: -0.03em;
     }
-    .hub-head h1 span {
-      color: var(--orange);
-    }
-
+    .hub-head h1 span { color: var(--orange); }
     .hub-count {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.9rem;
-      font-weight: 800;
+      font-size: 1.5rem;
+      font-weight: 900;
       color: var(--ink-muted);
     }
-    .hub-count b {
-      color: var(--ink);
+    .hub-count b { color: var(--ink); }
+
+    /* Carousel */
+    .stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 0 22px;
+    }
+    .pointer-tri {
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-top: 9px solid var(--orange);
+      margin-bottom: 10px;
+    }
+    .rack {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      width: 100%;
+      overflow: hidden;
+      padding: 10px 0 18px;
     }
 
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 20px;
-    }
-
-    /* Cartridge Card */
-    .cart-card {
+    .cartridge {
       background: linear-gradient(180deg, var(--shell-top) 0%, var(--shell) 100%);
       border: 2.5px solid var(--ink);
-      border-radius: 18px;
-      padding: 14px;
+      border-radius: 16px;
+      padding: 12px 14px 14px;
       color: #f4f4f1;
-      box-shadow: 0 6px 0 var(--ink), 0 14px 24px -10px rgba(0, 0, 0, 0.25);
+      width: 240px;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.28s var(--ease), opacity 0.28s var(--ease), box-shadow 0.28s var(--ease);
+      box-shadow: 0 6px 0 #131616, 0 14px 24px -10px rgba(0, 0, 0, 0.3);
+      opacity: 0.55;
+      transform: scale(0.86);
+    }
+    .cartridge.active {
+      width: 290px;
+      opacity: 1;
+      transform: scale(1);
+      box-shadow: 0 8px 0 #131616, 0 22px 36px -12px rgba(0, 0, 0, 0.42);
+    }
+    .cartridge.far { opacity: 0.32; transform: scale(0.76); }
+
+    .cart-plate {
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: 0.14em;
+      color: #8b9090;
+      background: #1d2020;
+      border-radius: 99px;
+      padding: 3px 10px;
+      width: fit-content;
+      margin: 0 auto 10px;
+    }
+    .cart-screen {
+      background: var(--accent, #ff5624);
+      border: 2px solid #131616;
+      border-radius: 10px;
+      padding: 18px 14px 12px;
+      min-height: 150px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+      color: #fff;
     }
-    .cart-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 0 var(--ink), 0 20px 30px -12px rgba(0, 0, 0, 0.35);
+    .cart-screen h2 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.1;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.25);
+    }
+    .cart-screen p {
+      font-size: 0.78rem;
+      opacity: 0.92;
+      margin-top: 6px;
+    }
+    .cart-strip {
+      background: rgba(255, 255, 255, 0.9);
+      color: #131616;
+      border-radius: 5px;
+      padding: 3px 8px;
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.66rem;
+      font-weight: 800;
     }
 
-    .cart-top {
+    .bay-slot {
+      width: 290px;
+      max-width: 85%;
+      height: 18px;
+      background: #131616;
+      border-radius: 99px;
+      border: 2px solid #9ea29d;
+      box-shadow: inset 0 3px 6px rgba(0,0,0,0.7);
+      position: relative;
+    }
+    .bay-slot::after {
+      content: "";
+      position: absolute;
+      right: 10px;
+      top: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    /* Controls Bar */
+    .controls {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: #aeb3b3;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 14px;
     }
-
-    .cart-num {
-      background: #171919;
-      color: var(--orange);
-      padding: 3px 8px;
-      border-radius: 6px;
-      border: 1px solid #3c4040;
-    }
-
-    .cart-label {
-      background: var(--bg-card);
-      color: var(--ink);
-      border: 2px solid var(--ink);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 12px;
-      flex: 1;
-      position: relative;
-      overflow: hidden;
-    }
-    .cart-label::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 5px;
-      background: var(--accent, var(--orange));
-    }
-
-    .cart-title {
-      font-size: 1.25rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-      color: var(--ink);
-    }
-
-    .cart-desc {
-      font-size: 0.88rem;
-      color: var(--ink-muted);
-    }
-
-    .cart-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .play-link {
-      flex: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: var(--orange);
-      color: #fff;
-      text-decoration: none;
-      border: 2px solid var(--ink);
+    .ctrl-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .arrow-btn {
+      width: 44px;
+      height: 44px;
       border-radius: 10px;
-      padding: 10px 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.82rem;
+      border: 2px solid var(--ink);
+      background: var(--bg-card);
+      font-size: 1.1rem;
       font-weight: 900;
-      text-transform: uppercase;
-      box-shadow: 0 3px 0 #131616;
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--ink);
     }
-    .play-link:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #131616;
+    .arrow-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+
+    .num-pills { display: flex; gap: 5px; flex-wrap: wrap; }
+    .num-pill {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.45);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .num-pill.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
     }
 
+    .active-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      margin-left: 6px;
+    }
+
+    .ctrl-right { display: flex; align-items: center; gap: 10px; }
     .qr-btn {
       background: var(--bg-card);
       color: var(--ink);
       border: 2px solid var(--ink);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 11px 14px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 3px 0 #131616;
+      box-shadow: 0 3px 0 var(--ink);
     }
-    .qr-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #131616;
-    }
+    .qr-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
 
-    /* QR Modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -435,94 +454,81 @@
     .modal-backdrop.open { display: flex; }
 
     .modal {
-      background: var(--bg-card);
-      border: 2.5px solid var(--ink);
-      border-radius: 20px;
-      max-width: 390px;
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      max-width: 440px;
       width: 100%;
-      padding: 24px;
-      text-align: center;
+      padding: 22px;
       box-shadow: 0 10px 0 var(--ink), 0 24px 48px rgba(0, 0, 0, 0.25);
       position: relative;
-      animation: popIn 0.18s var(--ease);
+      max-height: 85vh;
+      overflow-y: auto;
     }
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.94); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
     .modal-close {
       position: absolute;
-      top: 14px;
-      right: 14px;
-      width: 32px;
-      height: 32px;
+      top: 12px;
+      right: 12px;
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
       border: 1.5px solid var(--ink);
       background: var(--bg);
-      color: var(--ink);
       font-weight: 900;
       cursor: pointer;
     }
 
-    .modal h3 {
-      font-size: 1.2rem;
-      font-weight: 900;
-      margin-bottom: 6px;
+    /* Games List Modal */
+    .search-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      outline: none;
     }
-    .modal p {
-      font-size: 0.86rem;
-      color: var(--ink-muted);
-      margin-bottom: 14px;
+    .game-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--ink);
     }
+    .game-list-item:hover { background: var(--bg); border-radius: 8px; }
+    .game-list-item strong { display: block; font-size: 0.95rem; }
+    .game-list-item small { color: var(--ink-muted); font-size: 0.8rem; }
 
+    /* QR Modal */
+    .qr-modal-body { text-align: center; }
     .modal-qr {
       width: 210px;
       height: 210px;
-      margin: 0 auto 14px;
-      padding: 10px;
+      margin: 12px auto;
+      padding: 8px;
       background: #fff;
       border: 2px solid var(--ink);
-      border-radius: 14px;
+      border-radius: 12px;
       display: block;
     }
-
     .modal-url {
-      display: inline-block;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--ink);
       background: var(--bg);
-      border: 1px solid var(--border);
       padding: 6px 10px;
       border-radius: 8px;
       word-break: break-all;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
+    .modal-actions { display: flex; gap: 8px; justify-content: center; }
 
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-    }
-
-    .btn-sec {
-      background: var(--bg);
-      color: var(--ink);
-      border: 1.5px solid var(--ink);
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    @media (max-width: 600px) {
-      main { padding: 20px 14px 40px; }
-      .games-grid { grid-template-columns: 1fr; gap: 16px; }
+    @media (max-width: 720px) {
+      .brand-sub { display: none; }
+      .cartridge:not(.active) { display: none; }
+      .controls { justify-content: center; }
     }
   </style>
 </head>
@@ -530,8 +536,8 @@
   <!-- Welcome Splash -->
   <section id="welcome" aria-label="NUMERIA welcome">
     <div class="splash-top">
-      <div class="splash-event"><i></i><span>Numeria Math Games Hub</span></div>
-      <button type="button" class="nav-pill active" id="splashSoundBtn" aria-pressed="true">🔊 Sound On</button>
+      <div class="splash-event"><span class="splash-bars">///</span><span>NUMERIA — MATH GAMES HUB</span></div>
+      <button type="button" class="nav-pill sound-on" id="splashSoundBtn" aria-pressed="true">🔊 Sound on</button>
     </div>
 
     <div class="universe" aria-hidden="true">
@@ -543,295 +549,229 @@
     </div>
 
     <div class="splash-center">
-      <h1 class="splash-title">NUMERIA<span>.</span></h1>
-      <p class="splash-sub">9 Interactive Math, Logic &amp; Geometry Cartridges</p>
+      <h1 class="splash-title">NUMERIA</h1>
+      <div class="orange-rule"></div>
+      <div class="splash-crew">MATH GAMES</div>
       <button class="key-btn" id="startBtn" type="button">Press Start ▶</button>
     </div>
 
     <div class="splash-foot">
-      <span>anmol396.github.io/numeria-games</span>
-      <span>09 Cartridges</span>
+      <span>● ANMOL396.GITHUB.IO</span>
+      <span>09 CARTRIDGES ///////</span>
     </div>
   </section>
 
-  <!-- Top Bar -->
+  <!-- Header -->
   <header class="top">
     <div class="bar">
-      <a class="brand" href="index.html">NUMERIA<span></span></a>
-      <div class="nav-actions">
-        <button type="button" class="nav-pill" id="hubQrBtn">QR</button>
-        <button type="button" class="nav-pill active" id="soundToggleBtn" aria-pressed="true">🔊 Sound On</button>
+      <div class="brand-wrap">
+        <a class="brand" href="index.html">NUMERIA<span></span></a>
+        <span class="brand-sub">MATH GAMES HUB</span>
       </div>
+      <nav class="nav-actions">
+        <button type="button" class="nav-pill" id="allGamesBtn">☰ Games</button>
+        <button type="button" class="nav-pill" id="hubQrBtn">⊞ QR</button>
+        <button type="button" class="nav-pill sound-on" id="soundToggleBtn" aria-pressed="true">🔊 Sound on</button>
+      </nav>
     </div>
   </header>
 
-  <!-- Main Cartridge Grid -->
+  <!-- Main Carousel -->
   <main>
     <div class="hub-head">
       <h1>Pick a cartridge<span>.</span></h1>
-      <div class="hub-count"><b>09</b> / 09 GAMES</div>
+      <div class="hub-count"><b id="numDisplay">01</b> / 09</div>
     </div>
 
-    <section class="games-grid" id="gamesGrid">
-      <article class="cart-card" style="--accent: #ff5624;">
-        <div class="cart-top"><span class="cart-num">#01</span><span>LOGIC</span></div>
-        <div class="cart-label">
-          <h2 class="cart-title">Code Breaker</h2>
-          <p class="cart-desc">Deduce the hidden sequence using logic clues and elimination.</p>
-        </div>
-        <div class="cart-actions">
-          <a class="play-link" href="code_breaker.html">Insert &amp; Play ▶</a>
-          <button class="qr-btn" type="button" data-game="code_breaker.html" data-title="Code Breaker">QR</button>
-        </div>
-      </article>
+    <div class="stage">
+      <div class="pointer-tri"></div>
+      <div class="rack" id="rack"></div>
+      <div class="bay-slot"></div>
+    </div>
 
-      <article class="cart-card" style="--accent: #e11d48;">
-        <div class="cart-top"><span class="cart-num">#02</span><span>DEDUCTION</span></div>
-        <div class="cart-label">
-          <h2 class="cart-title">Crack the Code</h2>
-          <p class="cart-desc">Test your number-guessing instincts and unlock the vault.</p>
-        </div>
-        <div class="cart-actions">
-          <a class="play-link" href="crack_the_code.html">Insert &amp; Play ▶</a>
-          <button class="qr-btn" type="button" data-game="crack_the_code.html" data-title="Crack the Code">QR</button>
-        </div>
-      </article>
-
-      <article class="cart-card" style="--accent: #d97706;">
-        <div class="cart-top"><span class="cart-num">#03</span><span>ARITHMETIC</span></div>
-        <div class="cart-label">
-          <h2 class="cart-title">Mathemagician</h2>
-          <p class="cart-desc">Fast-paced mental math tricks and number magic challenges.</p>
-        </div>
-        <div class="cart-actions">
-          <a class="play-link" href="mathemagician.html">Insert &amp; Play ▶</a>
-          <button class="qr-btn" type="button" data-game="mathemagician.html" data-title="Mathemagician">QR</button>
-        </div>
-      </article>
-
-      <article class="cart-card" style="--accent: #059669;">
-        <div class="cart-top"><span class="cart-num">#04</span><span>MEMORY</span></div>
-        <div class="cart-label">
-          <h2 class="cart-title">Memorix</h2>
-          <p class="cart-desc">Sharpen your recall with pattern and number memory rounds.</p>
-        </div>
-        <div class="cart-actions">
-          <a class="play-link" href="memorix.html">Insert &amp; Play ▶</a>
-          <button class="qr-btn" type="button" data-game="memorix.html" data-title="Memorix">QR</button>
-        </div>
-      </article>
-
-      <article class="cart-card" style="--accent: #7c3aed;">
-        <div class="cart-top"><span class="cart-num">#05</span><span>NUMBERS</span></div>
-        <div class="cart-label">
-          <h2 class="cart-title">Numerge</h2>
-          <p class="cart-desc">Combine and merge numbers strategically to reach higher totals.</p>
-        </div>
-        <div class="cart-actions">
-          <a class="play-link" href="numerge.html">Insert &amp; Play ▶</a>
-          <button class="qr-btn" type="button" data-game="numerge.html" data-title="Numerge">QR</button>
-        </div>
-      </article>
-
-      <article class="cart-card" style="--accent: #ff5624;">
-        <div class="cart-top"><span class="cart-num">#06</span><span>PATHS</span></div>
-        <div class="cart-label">
-          <h2 class="cart-title">RouteRush</h2>
-          <p class="cart-desc">Navigate randomized routes and optimize your path to the goal.</p>
-        </div>
-        <div class="cart-actions">
-          <a class="play-link" href="routerush.html">Insert &amp; Play ▶</a>
-          <button class="qr-btn" type="button" data-game="routerush.html" data-title="RouteRush">QR</button>
-        </div>
-      </article>
-
-      <article class="cart-card" style="--accent: #0d9488;">
-        <div class="cart-top"><span class="cart-num">#07</span><span>GEOMETRY</span></div>
-        <div class="cart-label">
-          <h2 class="cart-title">Snap Symmetry</h2>
-          <p class="cart-desc">Spot and complete balanced reflections across symmetry lines.</p>
-        </div>
-        <div class="cart-actions">
-          <a class="play-link" href="snap_symmetry.html">Insert &amp; Play ▶</a>
-          <button class="qr-btn" type="button" data-game="snap_symmetry.html" data-title="Snap Symmetry">QR</button>
-        </div>
-      </article>
-
-      <article class="cart-card" style="--accent: #ca8a04;">
-        <div class="cart-top"><span class="cart-num">#08</span><span>SPATIAL</span></div>
-        <div class="cart-label">
-          <h2 class="cart-title">StickIt</h2>
-          <p class="cart-desc">Arrange and fit pieces with precision to solve each board.</p>
-        </div>
-        <div class="cart-actions">
-          <a class="play-link" href="stickit.html">Insert &amp; Play ▶</a>
-          <button class="qr-btn" type="button" data-game="stickit.html" data-title="StickIt">QR</button>
-        </div>
-      </article>
-
-      <article class="cart-card" style="--accent: #4f46e5;">
-        <div class="cart-top"><span class="cart-num">#09</span><span>SHAPES</span></div>
-        <div class="cart-label">
-          <h2 class="cart-title">Tangram Takeover</h2>
-          <p class="cart-desc">Rotate and place geometric tangram tiles to master every shape.</p>
-        </div>
-        <div class="cart-actions">
-          <a class="play-link" href="tangram_takeover.html">Insert &amp; Play ▶</a>
-          <button class="qr-btn" type="button" data-game="tangram_takeover.html" data-title="Tangram Takeover">QR</button>
-        </div>
-      </article>
-    </section>
+    <div class="controls">
+      <div class="ctrl-left">
+        <button type="button" class="arrow-btn" id="prevBtn" aria-label="Previous game">←</button>
+        <button type="button" class="arrow-btn" id="nextBtn" aria-label="Next game">→</button>
+        <div class="num-pills" id="numPills"></div>
+        <div class="active-title" id="activeTitle">Code Breaker</div>
+      </div>
+      <div class="ctrl-right">
+        <button type="button" class="qr-btn" id="activeQrBtn">QR</button>
+        <a class="key-btn" id="launchBtn" href="code_breaker.html" style="text-decoration:none;">Insert &amp; play ▶</a>
+      </div>
+    </div>
   </main>
 
-  <!-- QR Modal -->
-  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+  <!-- All Games Modal -->
+  <div class="modal-backdrop" id="gamesModal" role="dialog" aria-modal="true">
     <div class="modal">
-      <button class="modal-close" id="closeQrBtn" type="button" aria-label="Close modal">✕</button>
+      <button class="modal-close" id="closeGamesBtn" type="button">✕</button>
+      <input class="search-input" id="gameSearch" type="search" placeholder="Game, topic or number..." />
+      <div id="gamesList"></div>
+    </div>
+  </div>
+
+  <!-- QR Modal -->
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true">
+    <div class="modal qr-modal-body">
+      <button class="modal-close" id="closeQrBtn" type="button">✕</button>
       <h3 id="qrModalTitle">Scan to Play</h3>
-      <p>Point your camera at the QR code to open on mobile.</p>
+      <p style="font-size:0.85rem;color:var(--ink-muted);">Point your camera at the QR code to open on mobile.</p>
       <img class="modal-qr" id="modalQrImg" src="qr/numeria-games-qr.png" alt="Scannable QR code" />
       <div class="modal-url" id="modalUrlText">https://anmol396.github.io/numeria-games/</div>
       <div class="modal-actions">
-        <button class="btn-sec" id="copyUrlBtn" type="button">Copy Link</button>
-        <a class="btn-sec" id="downloadQrLink" href="qr/numeria-games-qr.png" download="numeria-games-qr.png">Download PNG</a>
+        <button class="qr-btn" id="copyUrlBtn" type="button">Copy Link</button>
+        <a class="qr-btn" id="downloadQrLink" href="qr/numeria-games-qr.png" download="numeria-games-qr.png" style="text-decoration:none;">Download PNG</a>
       </div>
     </div>
   </div>
 
   <script>
-    // Web Audio API Retro Cartridge Sound Engine
+    const GAMES = [
+      { num: '01', cat: 'LOGIC', title: 'Code Breaker', desc: 'Deduce the hidden sequence using logic clues and elimination.', file: 'code_breaker.html', accent: '#7c3aed' },
+      { num: '02', cat: 'DEDUCTION', title: 'Crack the Code', desc: 'Test your number-guessing instincts and unlock the vault.', file: 'crack_the_code.html', accent: '#e11d48' },
+      { num: '03', cat: 'ARITHMETIC', title: 'Mathemagician', desc: 'Fast-paced mental math tricks and number magic challenges.', file: 'mathemagician.html', accent: '#d97706' },
+      { num: '04', cat: 'MEMORY', title: 'Memorix', desc: 'Sharpen your recall with pattern and number memory rounds.', file: 'memorix.html', accent: '#059669' },
+      { num: '05', cat: 'NUMBERS', title: 'Numerge', desc: 'Combine and merge numbers strategically to reach higher totals.', file: 'numerge.html', accent: '#2563eb' },
+      { num: '06', cat: 'PATHS', title: 'RouteRush', desc: 'Navigate randomized routes and optimize your path to the goal.', file: 'routerush.html', accent: '#ff5624' },
+      { num: '07', cat: 'GEOMETRY', title: 'Snap Symmetry', desc: 'Spot and complete balanced reflections across symmetry lines.', file: 'snap_symmetry.html', accent: '#0d9488' },
+      { num: '08', cat: 'SPATIAL', title: 'StickIt', desc: 'Arrange and fit pieces with precision to solve each board.', file: 'stickit.html', accent: '#ca8a04' },
+      { num: '09', cat: 'SHAPES', title: 'Tangram Takeover', desc: 'Rotate and place geometric tangram tiles to master every shape.', file: 'tangram_takeover.html', accent: '#4f46e5' }
+    ];
+
     const Sound = (() => {
-      let ctx = null;
-      let enabled = true;
-
-      function ensureCtx() {
-        if (!enabled) return null;
-        if (!ctx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (AC) ctx = new AC();
-        }
-        if (ctx && ctx.state === 'suspended') ctx.resume();
-        return ctx;
-      }
-
-      function tone(freq, dur = 0.08, type = 'square', vol = 0.06, delay = 0) {
-        const c = ensureCtx();
-        if (!c) return;
-        const osc = c.createOscillator();
-        const gain = c.createGain();
+      let ctx = null, enabled = true;
+      function tone(freq, dur = 0.06, type = 'triangle', vol = 0.06, delay = 0) {
+        if (!enabled) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!ctx) ctx = new AC();
+        if (ctx.state === 'suspended') ctx.resume();
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
         osc.type = type;
-        osc.frequency.setValueAtTime(freq, c.currentTime + delay);
-        gain.gain.setValueAtTime(vol, c.currentTime + delay);
-        gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + delay + dur);
-        osc.connect(gain);
-        gain.connect(c.destination);
-        osc.start(c.currentTime + delay);
-        osc.stop(c.currentTime + delay + dur);
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay); osc.stop(ctx.currentTime + delay + dur);
       }
-
       return {
-        isEnabled: () => enabled,
-        toggle: () => {
-          enabled = !enabled;
-          if (enabled) tone(660, 0.07, 'triangle', 0.08);
-          return enabled;
-        },
-        click: () => tone(520, 0.05, 'triangle', 0.06),
-        start: () => {
-          tone(440, 0.08, 'square', 0.05, 0);
-          tone(554, 0.08, 'square', 0.05, 0.07);
-          tone(659, 0.14, 'square', 0.06, 0.14);
-        },
-        launch: () => {
-          tone(587, 0.07, 'triangle', 0.07, 0);
-          tone(880, 0.12, 'triangle', 0.07, 0.06);
-        }
+        toggle: () => { enabled = !enabled; if (enabled) tone(660, 0.07); return enabled; },
+        click: () => tone(520, 0.045),
+        start: () => { tone(440, 0.07, 'square', 0.05, 0); tone(554, 0.07, 'square', 0.05, 0.06); tone(659, 0.12, 'square', 0.06, 0.12); },
+        launch: () => { tone(587, 0.06, 'triangle', 0.07, 0); tone(880, 0.12, 'triangle', 0.07, 0.06); }
       };
     })();
 
-    const welcome = document.getElementById('welcome');
-    const startBtn = document.getElementById('startBtn');
-    const splashSoundBtn = document.getElementById('splashSoundBtn');
-    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    let activeIdx = 0;
+    const rack = document.getElementById('rack');
+    const numPills = document.getElementById('numPills');
+    const numDisplay = document.getElementById('numDisplay');
+    const activeTitle = document.getElementById('activeTitle');
+    const launchBtn = document.getElementById('launchBtn');
 
-    function syncSoundUI(on) {
-      const label = on ? '🔊 Sound On' : '🔇 Sound Off';
-      splashSoundBtn.textContent = label;
-      soundToggleBtn.textContent = label;
-      splashSoundBtn.classList.toggle('active', on);
-      soundToggleBtn.classList.toggle('active', on);
-      splashSoundBtn.setAttribute('aria-pressed', String(on));
-      soundToggleBtn.setAttribute('aria-pressed', String(on));
+    function renderCarousel() {
+      rack.innerHTML = '';
+      numPills.innerHTML = '';
+      [-2, -1, 0, 1, 2].forEach((offset) => {
+        const idx = (activeIdx + offset + GAMES.length) % GAMES.length;
+        const g = GAMES[idx];
+        const card = document.createElement('div');
+        card.className = 'cartridge' + (offset === 0 ? ' active' : Math.abs(offset) === 2 ? ' far' : '');
+        card.style.setProperty('--accent', g.accent);
+        card.innerHTML = `
+          <div class="cart-plate">NUMERIA</div>
+          <div class="cart-screen">
+            <div><h2>${g.title}</h2><p>${g.desc}</p></div>
+            <div class="cart-strip"><span>Nº ${g.num}</span><span>${g.cat}</span></div>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          if (offset === 0) { Sound.launch(); window.location.href = g.file; }
+          else { Sound.click(); activeIdx = idx; renderCarousel(); }
+        });
+        rack.appendChild(card);
+      });
+
+      GAMES.forEach((g, i) => {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'num-pill' + (i === activeIdx ? ' active' : '');
+        pill.textContent = g.num;
+        pill.addEventListener('click', () => { Sound.click(); activeIdx = i; renderCarousel(); });
+        numPills.appendChild(pill);
+      });
+
+      const cur = GAMES[activeIdx];
+      numDisplay.textContent = cur.num;
+      activeTitle.textContent = cur.title;
+      launchBtn.href = cur.file;
     }
 
-    splashSoundBtn.addEventListener('click', () => syncSoundUI(Sound.toggle()));
-    soundToggleBtn.addEventListener('click', () => syncSoundUI(Sound.toggle()));
+    document.getElementById('prevBtn').addEventListener('click', () => { Sound.click(); activeIdx = (activeIdx - 1 + GAMES.length) % GAMES.length; renderCarousel(); });
+    document.getElementById('nextBtn').addEventListener('click', () => { Sound.click(); activeIdx = (activeIdx + 1) % GAMES.length; renderCarousel(); });
+    launchBtn.addEventListener('click', () => Sound.launch());
 
-    startBtn.addEventListener('click', () => {
+    // Sound toggles
+    const splashSoundBtn = document.getElementById('splashSoundBtn');
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    function syncSound(on) {
+      const txt = on ? '🔊 Sound on' : '🔇 Sound off';
+      splashSoundBtn.textContent = txt; soundToggleBtn.textContent = txt;
+      splashSoundBtn.classList.toggle('sound-on', on); soundToggleBtn.classList.toggle('sound-on', on);
+    }
+    splashSoundBtn.addEventListener('click', () => syncSound(Sound.toggle()));
+    soundToggleBtn.addEventListener('click', () => syncSound(Sound.toggle()));
+
+    document.getElementById('startBtn').addEventListener('click', () => {
       Sound.start();
-      welcome.classList.add('hide');
-      setTimeout(() => { welcome.style.display = 'none'; }, 450);
+      const w = document.getElementById('welcome');
+      w.classList.add('hide');
+      setTimeout(() => { w.style.display = 'none'; }, 400);
     });
 
-    document.querySelectorAll('.play-link').forEach((link) => {
-      link.addEventListener('click', () => Sound.launch());
-    });
+    // Games list modal
+    const gamesModal = document.getElementById('gamesModal');
+    const gamesList = document.getElementById('gamesList');
+    const gameSearch = document.getElementById('gameSearch');
+    function renderGamesList(q = '') {
+      const term = q.trim().toLowerCase();
+      gamesList.innerHTML = GAMES.filter(g => !term || g.title.toLowerCase().includes(term) || g.cat.toLowerCase().includes(term) || g.num.includes(term))
+        .map(g => `<a class="game-list-item" href="${g.file}"><div><strong>${g.num} · ${g.title}</strong><small>${g.cat} — ${g.desc}</small></div><span>▶</span></a>`).join('');
+    }
+    document.getElementById('allGamesBtn').addEventListener('click', () => { Sound.click(); renderGamesList(); gamesModal.classList.add('open'); gameSearch.focus(); });
+    document.getElementById('closeGamesBtn').addEventListener('click', () => { Sound.click(); gamesModal.classList.remove('open'); });
+    gameSearch.addEventListener('input', (e) => renderGamesList(e.target.value));
+    gamesModal.addEventListener('click', (e) => { if (e.target === gamesModal) gamesModal.classList.remove('open'); });
 
     // QR Modal
     const qrModal = document.getElementById('qrModal');
-    const closeQrBtn = document.getElementById('closeQrBtn');
-    const hubQrBtn = document.getElementById('hubQrBtn');
-    const modalQrImg = document.getElementById('modalQrImg');
-    const modalUrlText = document.getElementById('modalUrlText');
-    const downloadQrLink = document.getElementById('downloadQrLink');
-    const qrModalTitle = document.getElementById('qrModalTitle');
-    const copyUrlBtn = document.getElementById('copyUrlBtn');
     const hubUrl = 'https://anmol396.github.io/numeria-games/';
     let currentQrUrl = hubUrl;
-
-    function openModal(url, title, qrSrc) {
+    function openQr(url, title, src) {
       Sound.click();
       currentQrUrl = url;
-      qrModalTitle.textContent = title;
-      modalUrlText.textContent = url;
-      modalQrImg.src = qrSrc;
-      modalQrImg.alt = `Scannable QR code for ${url}`;
-      downloadQrLink.href = qrSrc;
-      downloadQrLink.download = qrSrc.split('/').pop();
+      document.getElementById('qrModalTitle').textContent = title;
+      document.getElementById('modalUrlText').textContent = url;
+      document.getElementById('modalQrImg').src = src;
+      document.getElementById('downloadQrLink').href = src;
+      document.getElementById('downloadQrLink').download = src.split('/').pop();
       qrModal.classList.add('open');
     }
-
-    function closeModal() {
+    document.getElementById('hubQrBtn').addEventListener('click', () => openQr(hubUrl, 'Scan to Play — Hub', 'qr/numeria-games-qr.png'));
+    document.getElementById('activeQrBtn').addEventListener('click', () => {
+      const g = GAMES[activeIdx];
+      openQr(hubUrl + g.file, `Scan to Play — ${g.title}`, 'qr/' + g.file.replace('.html', '.png'));
+    });
+    document.getElementById('closeQrBtn').addEventListener('click', () => { Sound.click(); qrModal.classList.remove('open'); });
+    qrModal.addEventListener('click', (e) => { if (e.target === qrModal) qrModal.classList.remove('open'); });
+    document.getElementById('copyUrlBtn').addEventListener('click', async () => {
       Sound.click();
-      qrModal.classList.remove('open');
-    }
-
-    hubQrBtn.addEventListener('click', () => openModal(hubUrl, 'Scan to Play — Hub', 'qr/numeria-games-qr.png'));
-    closeQrBtn.addEventListener('click', closeModal);
-    qrModal.addEventListener('click', (e) => { if (e.target === qrModal) closeModal(); });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && qrModal.classList.contains('open')) closeModal();
+      try { await navigator.clipboard.writeText(currentQrUrl); document.getElementById('copyUrlBtn').textContent = 'Copied!'; setTimeout(() => document.getElementById('copyUrlBtn').textContent = 'Copy Link', 1500); } catch {}
     });
 
-    document.querySelectorAll('.qr-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const game = btn.getAttribute('data-game');
-        const title = btn.getAttribute('data-title');
-        const qrPath = 'qr/' + game.replace('.html', '.png');
-        openModal(hubUrl + game, `Scan to Play — ${title}`, qrPath);
-      });
-    });
-
-    copyUrlBtn.addEventListener('click', async () => {
-      Sound.click();
-      try {
-        await navigator.clipboard.writeText(currentQrUrl);
-        copyUrlBtn.textContent = 'Copied!';
-        setTimeout(() => { copyUrlBtn.textContent = 'Copy Link'; }, 1600);
-      } catch {
-        copyUrlBtn.textContent = 'Copy failed';
-      }
-    });
+    renderCarousel();
   </script>
 </body>
 </html>
