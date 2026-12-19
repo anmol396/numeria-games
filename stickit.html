@@ -3,44 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>STICK IT! – MATCHSTICK MYSTERY | NUMERIA</title>
+  <title>MEMORIX – Soft Pink Cartridge Edition</title>
   <style>
-    /* =========================================================================
-       NUMERIA: STICK IT! – MATCHSTICK MYSTERY
-       Light Exhibition Theme · 100% Standalone & Offline-Ready
-       Palette: #F8FAFF bg | #7654D6 purple | #48A9E8 sky | #FFD45C yellow
-                #65CBA0 mint | #FF8290 coral | #FFFFFF cards | #24243A text
-       ========================================================================= */
     :root {
-      --bg: #F8FAFF;
-      --card: #FFFFFF;
-      --text: #24243A;
-      --text-muted: #5A5A78;
-      --border: #E4E8F5;
-      --purple: #7654D6;
-      --purple-soft: #F2EEFF;
-      --sky: #48A9E8;
-      --sky-soft: #EAF6FE;
-      --yellow: #FFD45C;
-      --yellow-soft: #FFF8E1;
-      --mint: #65CBA0;
-      --mint-dark: #2E9B6E;
-      --mint-soft: #EAF9F2;
-      --coral: #FF8290;
-      --coral-dark: #D94B5C;
-      --coral-soft: #FFF0F2;
+      /* Page Backdrop */
+      --page-bg: #F2ECEC;
 
-      --radius-xl: 1.5rem;
-      --radius-lg: 1.1rem;
-      --radius-md: 0.85rem;
-      --radius-sm: 0.65rem;
+      /* Dark Matte Charcoal Cartridge Shell */
+      --shell-top: #414141;
+      --shell-mid: #323232;
+      --shell-bot: #262626;
+      --shell-edge: #1B1B1B;
 
-      --shadow-sm: 0 2px 10px rgba(36, 36, 58, 0.05);
-      --shadow-md: 0 10px 28px rgba(36, 36, 58, 0.08);
-      --shadow-lg: 0 18px 46px rgba(118, 84, 214, 0.12);
+      /* Soft Muted Pink Screen (no purple, no neon) */
+      --screen-deep: #2B1A1E;
+      --screen-mid: #4A2C34;
+      --screen-soft: #6E434E;
 
-      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      /* Warm Cream Text & Dusty Blush Strip */
+      --cream: #FAF3EC;
+      --cream-soft: #EEDFD6;
+      --blush: #E8C0C8;
+      --blush-dark: #C996A0;
+      --strip-text: #2B1A1E;
+
+      /* Tactile Accents */
+      --rose-btn: #D4909C;
+      --rose-btn-dark: #9E5C68;
+      --danger: #F08A95;
+
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -51,1195 +43,1557 @@
     }
 
     html, body {
-      min-height: 100vh;
-      min-height: 100dvh;
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
+      min-height: 100%;
       overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--page-bg);
+      background-image:
+        radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 0),
+        radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 0);
+      background-size: 18px 18px;
+      background-position: 0 0, 9px 9px;
+      color: var(--cream);
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: max(18px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
+      line-height: 1.45;
     }
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image:
-        radial-gradient(circle at 12% 10%, rgba(118, 84, 214, 0.09) 0%, transparent 40%),
-        radial-gradient(circle at 88% 12%, rgba(72, 169, 232, 0.10) 0%, transparent 40%),
-        radial-gradient(circle at 80% 88%, rgba(101, 203, 160, 0.09) 0%, transparent 42%),
-        radial-gradient(circle, rgba(36, 36, 58, 0.055) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+    .app-shell {
+      width: 100%;
+      max-width: 600px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Matte Charcoal Game Cartridge Chassis */
+    .cartridge {
+      position: relative;
+      background: linear-gradient(180deg, var(--shell-top) 0%, var(--shell-mid) 45%, var(--shell-bot) 100%);
+      border: 3px solid var(--shell-edge);
+      border-radius: 22px;
+      padding: 16px 34px 18px;
+      box-shadow:
+        0 26px 52px -18px rgba(0, 0, 0, 0.4),
+        0 6px 0 #181818,
+        inset 0 2px 1px rgba(255, 255, 255, 0.14),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Side Grip Notches */
+    .side-grips {
+      position: absolute;
+      top: 96px;
+      bottom: 86px;
+      width: 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       pointer-events: none;
-      z-index: 0;
+    }
+    .side-grips.left { left: 10px; }
+    .side-grips.right { right: 10px; }
+
+    .side-grips span {
+      display: block;
+      width: 100%;
+      height: 44px;
+      border-radius: 6px;
+      background: #232323;
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.85),
+        0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
-    .hidden { display: none !important; }
+    /* Top Header: Side Vents + Embossed Pill Nameplate */
+    .cart-header {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
+    .vent-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .vent-lines span {
+      display: block;
+      height: 4px;
+      border-radius: 99px;
+      background: #1B1B1B;
+      box-shadow:
+        inset 0 1px 2px rgba(0, 0, 0, 0.9),
+        0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .nameplate {
+      padding: 6px 26px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #3A3A3A 0%, #2C2C2C 100%);
+      border: 2px solid #202020;
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.4),
+        0 1px 0 rgba(255, 255, 255, 0.12);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 1.05rem;
+      letter-spacing: 0.16em;
+      color: #161616;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.16);
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    /* Inner Screen Frame */
+    .label-frame {
+      border: 3px solid #161616;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--screen-deep);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+        0 2px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Calm Muted Pink Display Area */
+    .pink-stage {
+      position: relative;
+      min-height: 350px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse at 70% 28%, var(--screen-soft) 0%, var(--screen-mid) 46%, var(--screen-deep) 88%),
+        var(--screen-deep);
+      overflow: hidden;
+    }
+
+    .pink-stage > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Dusty Blush Bottom Strip */
+    .blush-strip {
+      background: linear-gradient(180deg, #EFCDD4 0%, var(--blush) 100%);
+      border-top: 2px solid #241318;
+      color: var(--strip-text);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Bottom Hardware Footer */
+    .cart-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 2px 0;
+    }
+
+    .screw {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #9B9B9B, #4A4A4A 70%, #242424);
+      border: 1.5px solid #181818;
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.35),
+        0 1px 0 rgba(255, 255, 255, 0.14);
+      position: relative;
+    }
+    .screw::before,
+    .screw::after {
+      content: "";
+      position: absolute;
+      background: #232323;
+      border-radius: 1px;
+      top: 50%;
+      left: 50%;
+    }
+    .screw::before {
+      width: 9px;
+      height: 2px;
+      transform: translate(-50%, -50%) rotate(-32deg);
+    }
+    .screw::after {
+      width: 2px;
+      height: 9px;
+      transform: translate(-50%, -50%) rotate(-32deg);
+    }
+
+    .speaker-slits {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .speaker-slits span {
+      display: block;
+      width: 4px;
+      height: 20px;
+      border-radius: 99px;
+      background: #171717;
+      box-shadow:
+        inset 0 1px 3px rgba(0, 0, 0, 0.9),
+        1px 0 0 rgba(255, 255, 255, 0.1);
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      width: 100%;
+    }
+
+    .screen.active {
+      display: block;
+      animation: screenIn 0.28s var(--ease) forwards;
+    }
+
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    @keyframes shakeX {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-8px); }
-      40% { transform: translateX(8px); }
-      60% { transform: translateX(-5px); }
-      80% { transform: translateX(5px); }
+    .text-center { text-align: center; }
+
+    /* Typography */
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blush);
+      margin-bottom: 6px;
     }
 
-    @keyframes popIn {
-      0% { transform: scale(0.92); opacity: 0; }
-      65% { transform: scale(1.04); opacity: 1; }
+    .game-title {
+      font-size: clamp(2.5rem, 8.5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 0.96;
+      letter-spacing: 0.02em;
+      color: var(--cream);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .game-subtitle {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--cream-soft);
+      margin-bottom: 4px;
+    }
+
+    .game-hook {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--blush);
+      margin-bottom: 18px;
+    }
+
+    .welcome-digits {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 0 auto 18px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      background: rgba(29, 16, 20, 0.55);
+      border: 1.5px solid rgba(232, 192, 200, 0.35);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      color: var(--cream);
+    }
+
+    .welcome-desc {
+      font-size: 0.88rem;
+      color: #EFE0E3;
+      max-width: 420px;
+      margin: 0 auto 16px;
+    }
+
+    .best-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(29, 16, 20, 0.6);
+      border: 1px solid rgba(232, 192, 200, 0.42);
+      border-radius: 99px;
+      padding: 6px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--cream);
+      margin-bottom: 18px;
+    }
+
+    /* HUD */
+    .hud-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(29, 16, 20, 0.52);
+      border: 1px solid rgba(232, 192, 200, 0.25);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      flex-wrap: wrap;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hud-chip {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #E2C4CB;
+    }
+
+    .hud-chip strong {
+      color: var(--cream);
+      font-size: 0.86rem;
+    }
+
+    .streak-chip strong {
+      color: #FFD9B8;
+    }
+
+    .btn-mini {
+      background: rgba(232, 192, 200, 0.14);
+      border: 1px solid rgba(232, 192, 200, 0.4);
+      color: var(--cream);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-mini:hover {
+      background: rgba(232, 192, 200, 0.28);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 10px;
+      padding: 13px 20px;
+      min-height: 48px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.92rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.15s ease;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-block { width: 100%; }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #FCF6F0 0%, #ECDAD2 100%);
+      color: #2B1A1E;
+      border: 2px solid #2B1A1E;
+      box-shadow: 0 4px 0 #1C0F12;
+    }
+    .btn-primary:active:not(:disabled) {
+      box-shadow: 0 1px 0 #1C0F12;
+    }
+
+    .btn-secondary {
+      background: rgba(29, 16, 20, 0.62);
+      color: var(--cream);
+      border: 2px solid rgba(232, 192, 200, 0.45);
+      box-shadow: 0 4px 0 #1C0F12;
+    }
+    .btn-secondary:active:not(:disabled) {
+      box-shadow: 0 1px 0 #1C0F12;
+    }
+
+    .btn-blush {
+      background: linear-gradient(180deg, #F0CFD6 0%, var(--blush) 100%);
+      color: #2B1A1E;
+      border: 2px solid #351D23;
+      box-shadow: 0 4px 0 #241318;
+    }
+    .btn-blush:active:not(:disabled) {
+      box-shadow: 0 1px 0 #241318;
+    }
+
+    /* Prep Screen */
+    .prep-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .prep-stat-box {
+      background: rgba(29, 16, 20, 0.52);
+      border: 1px solid rgba(232, 192, 200, 0.28);
+      border-radius: 10px;
+      padding: 10px 6px;
+    }
+
+    .prep-stat-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blush);
+    }
+
+    .prep-stat-val {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--cream);
+      margin-top: 2px;
+    }
+
+    .countdown-circle {
+      width: 118px;
+      height: 118px;
+      margin: 8px auto 12px;
+      border-radius: 50%;
+      border: 4px solid var(--cream);
+      background: rgba(29, 16, 20, 0.52);
+      display: grid;
+      place-items: center;
+    }
+
+    .countdown-num {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 3.6rem;
+      font-weight: 900;
+      color: var(--cream);
+      line-height: 1;
+      animation: countPop 0.72s var(--ease);
+    }
+
+    @keyframes countPop {
+      0% { transform: scale(0.4); opacity: 0; }
+      65% { transform: scale(1.12); opacity: 1; }
       100% { transform: scale(1); opacity: 1; }
     }
 
-    .anim-up { animation: fadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .anim-pop { animation: popIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .shake { animation: shakeX 0.38s ease; }
-
-    /* =========================================================================
-       TOP NUMERIA BRAND BAR
-       ========================================================================= */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1.5px solid var(--border);
-      padding: 0.7rem 1rem;
-      box-shadow: var(--shadow-sm);
+    /* Progress Bar */
+    .level-progress-wrap {
+      margin-bottom: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
-    .header-inner {
-      max-width: 1020px;
-      margin: 0 auto;
+    .level-progress-meta {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-    }
-
-    .brand-logo {
-      width: 2.5rem;
-      height: 2.5rem;
-      border-radius: 0.8rem;
-      background: linear-gradient(135deg, var(--purple), var(--sky));
-      color: #ffffff;
-      font-weight: 900;
-      font-size: 1.15rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(118, 84, 214, 0.28);
-      flex-shrink: 0;
-    }
-
-    .brand-name {
-      font-size: 0.76rem;
-      font-weight: 900;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--purple);
-      line-height: 1.1;
-    }
-
-    .brand-game {
-      font-size: 1.02rem;
-      font-weight: 900;
-      color: var(--text);
-      line-height: 1.2;
-    }
-
-    .header-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: var(--purple-soft);
-      border: 1.5px solid rgba(118, 84, 214, 0.2);
-      color: var(--purple);
       font-size: 0.78rem;
-      font-weight: 800;
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
+      font-weight: 700;
+      color: var(--blush);
+      margin-bottom: 6px;
     }
 
-    /* =========================================================================
-       MAIN STAGE
-       ========================================================================= */
-    main {
-      position: relative;
-      z-index: 5;
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.1rem 0.9rem 2rem;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 980px;
-      margin: 0 auto;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-xl);
-      padding: 1.5rem 1.2rem;
-      box-shadow: var(--shadow-lg);
-      position: relative;
-    }
-
-    @media (min-width: 640px) {
-      .card { padding: 2.2rem 2.4rem; }
-    }
-
-    /* =========================================================================
-       SCREEN 1: WELCOME
-       ========================================================================= */
-    .welcome-wrap {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    .numeria-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: var(--sky-soft);
-      border: 1.5px solid rgba(72, 169, 232, 0.35);
-      color: #1B74B3;
-      font-size: 0.78rem;
-      font-weight: 900;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      margin-bottom: 1rem;
-    }
-
-    .hero-title {
-      font-size: clamp(2.1rem, 6vw, 3.2rem);
-      font-weight: 950;
-      letter-spacing: -0.025em;
-      line-height: 1.05;
-      color: var(--text);
-      margin-bottom: 0.3rem;
-    }
-
-    .hero-title span { color: var(--purple); }
-
-    .hero-subtitle {
-      font-size: clamp(0.95rem, 2.5vw, 1.18rem);
-      font-weight: 800;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--sky);
-      margin-bottom: 0.85rem;
-    }
-
-    .hero-tagline {
-      display: inline-block;
-      background: var(--yellow-soft);
-      border: 1.5px solid var(--yellow);
-      color: #7A5800;
-      font-weight: 800;
-      font-size: 0.98rem;
-      padding: 0.45rem 1.05rem;
-      border-radius: 999px;
-      margin-bottom: 1.5rem;
-    }
-
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.75rem;
-      text-align: left;
-      margin-bottom: 1.75rem;
-    }
-
-    @media (max-width: 560px) {
-      .steps-grid { grid-template-columns: 1fr; }
-    }
-
-    .step-item {
-      background: var(--bg);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 0.85rem 0.95rem;
-      display: flex;
-      gap: 0.7rem;
-      align-items: flex-start;
-    }
-
-    .step-num {
-      width: 1.75rem;
-      height: 1.75rem;
-      border-radius: 0.55rem;
-      background: var(--purple);
-      color: #ffffff;
-      font-size: 0.85rem;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .step-item p {
-      font-size: 0.88rem;
-      line-height: 1.45;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      min-height: 54px;
-      padding: 0.95rem 2.1rem;
-      border-radius: var(--radius-lg);
-      border: none;
-      background: linear-gradient(135deg, var(--purple), #5C3BC4);
-      color: #ffffff;
-      font-size: 1.05rem;
-      font-weight: 900;
-      letter-spacing: 0.03em;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(118, 84, 214, 0.28);
-      transition: transform 0.14s ease, filter 0.14s ease;
-    }
-
-    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.05); }
-    .btn-primary:active { transform: scale(0.98); }
-
-    /* =========================================================================
-       SCREEN 2: PUZZLE GAME HUD & STAGE
-       ========================================================================= */
-    .hud-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.7rem;
-      margin-bottom: 0.9rem;
-    }
-
-    .level-badge {
-      font-size: 0.92rem;
-      font-weight: 900;
-      color: var(--purple);
-      background: var(--purple-soft);
-      border: 1.5px solid rgba(118, 84, 214, 0.2);
-      padding: 0.42rem 0.9rem;
-      border-radius: var(--radius-sm);
-    }
-
-    .hud-stats {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .stat-pill {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      font-weight: 900;
-      padding: 0.42rem 0.85rem;
-      border-radius: var(--radius-sm);
-      background: var(--bg);
-      border: 1.5px solid var(--border);
-      color: var(--text);
-    }
-
-    .stat-pill.moves-ok {
-      background: var(--mint-soft);
-      border-color: var(--mint);
-      color: var(--mint-dark);
-    }
-
-    .stat-pill.moves-warn {
-      background: var(--coral-soft);
-      border-color: var(--coral);
-      color: var(--coral-dark);
-    }
-
-    .progress-wrap {
+    .progress-track {
       width: 100%;
       height: 10px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 999px;
+      background: rgba(29, 16, 20, 0.62);
+      border: 1px solid rgba(232, 192, 200, 0.28);
+      border-radius: 99px;
       overflow: hidden;
-      margin-bottom: 1.15rem;
     }
 
     .progress-fill {
       height: 100%;
-      width: 10%;
-      background: linear-gradient(90deg, var(--sky), var(--purple));
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-
-    .puzzle-instruction {
-      text-align: center;
-      font-size: 1.08rem;
-      font-weight: 900;
-      color: var(--text);
-      margin-bottom: 0.3rem;
-    }
-
-    .puzzle-subhint {
-      text-align: center;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-bottom: 1rem;
-    }
-
-    .board-card {
-      background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FF 100%);
-      border: 2px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 0.9rem 0.5rem;
-      margin-bottom: 1.05rem;
-      box-shadow: inset 0 2px 10px rgba(36, 36, 58, 0.04);
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: none;
-      overflow: hidden;
-    }
-
-    #matchstick-svg {
-      display: block;
       width: 100%;
-      height: auto;
-      max-height: 360px;
-      margin: 0 auto;
-      touch-action: none;
+      background: linear-gradient(90deg, var(--blush), var(--cream));
+      border-radius: 99px;
+      transition: width 0.08s linear;
     }
 
-    .stick-group { cursor: grab; }
-    .stick-group:active { cursor: grabbing; }
-    .stick-group.is-selected .stick-glow { opacity: 1; }
-    .stick-group.is-dragging { opacity: 0.25; }
-    .stick-group.is-removed { opacity: 0.22; filter: grayscale(0.6); }
-
-    .stick-glow {
-      opacity: 0;
-      fill: none;
-      stroke: var(--purple);
-      stroke-width: 7;
-      transition: opacity 0.14s ease;
+    /* Memorization Sequence */
+    .sequence-stage {
+      min-height: 148px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(29, 16, 20, 0.48);
+      border: 1.5px solid rgba(232, 192, 200, 0.3);
+      border-radius: 12px;
+      padding: 20px 14px;
+      margin-bottom: 14px;
     }
 
-    .board-meta {
+    .sequence-display {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 0.65rem;
-      margin-top: 0.6rem;
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--text-muted);
+      gap: 10px;
     }
 
-    .mode-toggle {
-      display: inline-flex;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border);
-      overflow: hidden;
-      background: var(--card);
+    .digit-tile {
+      min-width: 50px;
+      height: 62px;
+      padding: 0 10px;
+      border-radius: 10px;
+      background: #4E2F37;
+      border: 2px solid var(--blush);
+      box-shadow: -3px 4px 0 #1F1115;
+      display: grid;
+      place-items: center;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(1.8rem, 6vw, 2.4rem);
+      font-weight: 900;
+      color: var(--cream);
     }
 
-    .mode-btn {
-      padding: 0.35rem 0.75rem;
+    .timer-readout {
+      margin-top: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.78rem;
-      font-weight: 800;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-
-    .mode-btn.active {
-      background: var(--purple);
-      color: #ffffff;
-    }
-
-    .hint-box {
-      background: var(--yellow-soft);
-      border: 1.5px solid var(--yellow);
-      color: #6B4E00;
-      border-radius: var(--radius-md);
-      padding: 0.7rem 1rem;
-      font-size: 0.88rem;
       font-weight: 700;
-      text-align: center;
-      margin-bottom: 0.95rem;
+      color: var(--blush);
     }
 
-    .feedback-box {
-      border-radius: var(--radius-md);
-      padding: 0.85rem 1.05rem;
-      font-size: 0.95rem;
-      font-weight: 800;
-      text-align: center;
-      margin-bottom: 1rem;
+    .tip-banner {
+      border-left: 3px solid var(--blush);
+      background: rgba(29, 16, 20, 0.42);
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      color: #EFE0E3;
+      text-align: left;
+      border-radius: 0 8px 8px 0;
     }
 
-    .feedback-box.ok {
-      background: var(--mint-soft);
-      border: 2px solid var(--mint);
-      color: var(--mint-dark);
+    /* Input & Keypad */
+    .input-status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--blush);
+      margin-bottom: 10px;
     }
 
-    .feedback-box.bad {
-      background: var(--coral-soft);
-      border: 2px solid var(--coral);
-      color: var(--coral-dark);
-    }
-
-    .controls-row {
+    .slots-box {
+      min-height: 68px;
+      background: rgba(29, 16, 20, 0.58);
+      border: 1.5px solid rgba(232, 192, 200, 0.32);
+      border-radius: 10px;
+      padding: 10px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 0.65rem;
+      gap: 7px;
+      margin-bottom: 14px;
     }
 
-    .btn-ctrl {
-      min-height: 48px;
-      padding: 0.7rem 1.25rem;
-      border-radius: var(--radius-md);
-      font-size: 0.92rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      transition: all 0.14s ease;
-      border: 2px solid var(--border);
-      background: var(--card);
-      color: var(--text);
+    .slot-dot {
+      width: 34px;
+      height: 42px;
+      border-radius: 7px;
+      background: #4E2F37;
+      border: 2px solid var(--cream);
+      color: var(--cream);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.2rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      animation: slotPop 0.14s var(--ease);
     }
 
-    .btn-ctrl:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-sm);
+    .slot-empty {
+      width: 34px;
+      height: 42px;
+      border-radius: 7px;
+      border: 1.5px dashed rgba(232, 192, 200, 0.38);
+      display: grid;
+      place-items: center;
     }
 
-    .btn-ctrl:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-hint {
-      background: var(--yellow-soft);
-      border-color: var(--yellow);
-      color: #6B4E00;
-    }
-
-    .btn-reset {
-      background: var(--sky-soft);
-      border-color: var(--sky);
-      color: #16689E;
-    }
-
-    .btn-check {
-      background: linear-gradient(135deg, var(--mint), #47B284);
-      border-color: var(--mint-dark);
-      color: #FFFFFF;
-      padding: 0.7rem 1.65rem;
-      box-shadow: 0 6px 18px rgba(101, 203, 160, 0.35);
-    }
-
-    .btn-next {
-      background: linear-gradient(135deg, var(--purple), #5C3BC4);
-      border: none;
-      color: #FFFFFF;
-      padding: 0.75rem 1.85rem;
-      box-shadow: 0 6px 18px rgba(118, 84, 214, 0.3);
-    }
-
-    /* =========================================================================
-       SCREEN 4: FINAL SCORE
-       ========================================================================= */
-    .summary-wrap {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto;
-    }
-
-    .trophy-circle {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 1rem;
+    .slot-empty::after {
+      content: "";
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--yellow-soft), #FFF1B8);
-      border: 3px solid var(--yellow);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.8rem;
-      box-shadow: var(--shadow-md);
+      background: rgba(232, 192, 200, 0.35);
     }
 
-    .achievement-badge {
-      display: inline-block;
-      background: var(--purple-soft);
-      border: 2px solid var(--purple);
-      color: var(--purple);
-      font-size: 1.05rem;
-      font-weight: 950;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.5rem 1.25rem;
-      border-radius: 999px;
-      margin: 0.5rem 0 1.4rem;
+    @keyframes slotPop {
+      from { transform: scale(0.8); opacity: 0.4; }
+      to { transform: scale(1); opacity: 1; }
     }
 
-    .score-grid {
+    .keypad {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.75rem;
-      margin-bottom: 1.7rem;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
-    @media (max-width: 500px) {
-      .score-grid { grid-template-columns: 1fr; }
-    }
-
-    .score-card {
-      background: var(--bg);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1rem 0.7rem;
-    }
-
-    .score-card .lbl {
-      font-size: 0.72rem;
+    .key-btn {
+      min-height: 46px;
+      border-radius: 8px;
+      border: 2px solid #241318;
+      background: linear-gradient(180deg, #633D47 0%, #4A2B33 100%);
+      color: var(--cream);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.22rem;
       font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #1F1115;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .key-btn:active,
+    .key-btn.pressed {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #1F1115;
+    }
+
+    .key-action {
+      font-size: 0.84rem;
+      background: linear-gradient(180deg, #754C57 0%, #58353F 100%);
+    }
+
+    .key-clear {
+      background: linear-gradient(180deg, var(--rose-btn) 0%, #B8727E 100%);
+      color: #FFFFFF;
+      border-color: #6B343E;
+      box-shadow: 0 3px 0 var(--rose-btn-dark);
+    }
+
+    /* Validation */
+    .result-banner {
+      border-radius: 12px;
+      padding: 20px 16px;
+      margin-bottom: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .result-success {
+      background: rgba(232, 192, 200, 0.14);
+      border: 2px solid var(--blush);
+    }
+
+    .result-fail {
+      background: rgba(240, 138, 149, 0.14);
+      border: 2px solid var(--danger);
+    }
+
+    .result-heading {
+      font-size: clamp(1.5rem, 5.5vw, 2rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--cream);
+      margin-bottom: 6px;
+    }
+
+    .result-fail .result-heading {
+      color: #FFB5BD;
+    }
+
+    .points-earned {
+      display: inline-block;
+      background: var(--cream);
+      color: #2B1A1E;
+      font-weight: 900;
+      font-size: 0.84rem;
+      padding: 5px 12px;
+      border-radius: 99px;
+      margin-top: 8px;
+    }
+
+    .compare-seq {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: #EFE0E3;
+    }
+
+    .compare-seq code {
+      display: inline-block;
+      background: rgba(29, 16, 20, 0.8);
+      border: 1px solid rgba(232, 192, 200, 0.45);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--cream);
+      letter-spacing: 0.14em;
+      margin-top: 4px;
+    }
+
+    /* Summary */
+    .new-best-banner {
+      background: var(--cream);
+      color: #2B1A1E;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 900;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .summary-hero-score {
+      background: rgba(29, 16, 20, 0.55);
+      border: 2px solid var(--blush);
+      border-radius: 12px;
+      padding: 18px 14px;
+      margin-bottom: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .summary-hero-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blush);
+    }
+
+    .summary-hero-num {
+      font-size: clamp(2.4rem, 8vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--cream);
+      margin: 4px 0;
+    }
+
+    .summary-title-badge {
+      display: inline-block;
+      border: 1px solid var(--cream);
+      color: var(--cream);
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-top: 4px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+      text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .stat-card {
+      background: rgba(29, 16, 20, 0.48);
+      border: 1px solid rgba(232, 192, 200, 0.28);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .stat-card-title {
+      font-size: 0.66rem;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--text-muted);
+      color: var(--blush);
     }
 
-    .score-card .val {
-      font-family: var(--font-mono);
-      font-size: 1.65rem;
-      font-weight: 950;
-      color: var(--text);
-      margin-top: 0.25rem;
+    .stat-card-value {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--cream);
+      margin-top: 2px;
+    }
+
+    .action-stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .cartridge {
+        padding: 14px 18px 14px;
+        border-radius: 18px;
+      }
+      .side-grips {
+        display: none;
+      }
+      .nameplate {
+        padding: 5px 16px;
+        font-size: 0.9rem;
+      }
+      .pink-stage {
+        min-height: 310px;
+        padding: 18px 14px;
+      }
+      .blush-strip {
+        padding: 8px 12px;
+        font-size: 0.74rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
+  <main class="app-shell">
+    <div class="cartridge">
+      <!-- Side Grip Notches -->
+      <div class="side-grips left" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="side-grips right" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <div class="brand-logo" aria-hidden="true">N</div>
-        <div>
-          <div class="brand-name">NUMERIA</div>
-          <div class="brand-game">STICK IT! – MATCHSTICK MYSTERY</div>
+      <!-- Embossed Header Nameplate -->
+      <header class="cart-header">
+        <div class="vent-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="nameplate">MEMORIX</div>
+        <div class="vent-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+      </header>
+
+      <!-- Recessed Screen Label Frame -->
+      <div class="label-frame">
+        <div class="pink-stage">
+          <!-- SCREEN 1: WELCOME -->
+          <section id="screen-welcome" class="screen active text-center" aria-label="Welcome Screen">
+            <div class="eyebrow">Memory Recall Unit</div>
+            <h1 class="game-title">MEMORIX</h1>
+            <p class="game-subtitle">Train Your Brain. Challenge Your Memory.</p>
+            <p class="game-hook">How powerful is your memory?</p>
+
+            <div class="welcome-digits" aria-hidden="true">7 2 9 4</div>
+
+            <p class="welcome-desc">
+              Start with a 4-digit sequence and watch it grow longer and faster with every level you clear. Enter the digits back in exact order.
+            </p>
+
+            <div class="best-strip">
+              PERSONAL BEST: <span id="welcomeBestScore">0</span>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-block" id="btnStartChallenge">
+              START CHALLENGE
+            </button>
+          </section>
+
+          <!-- SCREEN 2: PREPARATION -->
+          <section id="screen-prep" class="screen text-center" aria-label="Game Preparation">
+            <div class="eyebrow">Get Ready</div>
+            <h2 style="font-size: clamp(1.35rem, 5vw, 1.8rem); font-weight: 900; color: var(--cream);">
+              Get ready to test your memory!
+            </h2>
+
+            <div class="prep-stats">
+              <div class="prep-stat-box">
+                <div class="prep-stat-label">Level</div>
+                <div class="prep-stat-val" id="prepLevel">1</div>
+              </div>
+              <div class="prep-stat-box">
+                <div class="prep-stat-label">Score</div>
+                <div class="prep-stat-val" id="prepScore">0</div>
+              </div>
+              <div class="prep-stat-box">
+                <div class="prep-stat-label">Best</div>
+                <div class="prep-stat-val" id="prepBest">0</div>
+              </div>
+            </div>
+
+            <div class="countdown-circle">
+              <span id="prepCountdownNum" class="countdown-num">3</span>
+            </div>
+            <p style="font-family: ui-monospace, monospace; font-size: 0.78rem; color: var(--blush);">
+              Starting sequence automatically...
+            </p>
+          </section>
+
+          <!-- SCREEN 3: NUMBER MEMORIZATION -->
+          <section id="screen-memorize" class="screen text-center" aria-label="Memorize Sequence">
+            <div class="hud-bar">
+              <div class="hud-group">
+                <span class="hud-chip">LVL <strong id="memLevel">1</strong></span>
+                <span class="hud-chip">SCORE <strong id="memScore">0</strong></span>
+                <span class="hud-chip streak-chip">STRK <strong id="memStreak">0</strong></span>
+              </div>
+              <button type="button" class="btn-mini" data-action="restart">RESTART</button>
+            </div>
+
+            <div class="level-progress-wrap">
+              <div class="level-progress-meta">
+                <span id="memLengthLabel">MEMORIZE 4 DIGITS</span>
+                <span id="memTimerText">3.6s</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="memTimerBar"></div>
+              </div>
+            </div>
+
+            <div class="sequence-stage">
+              <div id="sequenceDisplay" class="sequence-display" aria-live="off"></div>
+              <div id="timerReadout" class="timer-readout">Watch closely...</div>
+            </div>
+
+            <div class="tip-banner" id="memoryTip"></div>
+          </section>
+
+          <!-- SCREEN 4: PLAYER INPUT -->
+          <section id="screen-input" class="screen text-center" aria-label="Reproduce Sequence">
+            <div class="hud-bar">
+              <div class="hud-group">
+                <span class="hud-chip">LVL <strong id="inLevel">1</strong></span>
+                <span class="hud-chip">SCORE <strong id="inScore">0</strong></span>
+                <span class="hud-chip streak-chip">STRK <strong id="inStreak">0</strong></span>
+              </div>
+              <button type="button" class="btn-mini" data-action="restart">RESTART</button>
+            </div>
+
+            <h2 style="font-size: clamp(1.2rem, 4.5vw, 1.55rem); font-weight: 900; color: var(--cream); margin-bottom: 6px; letter-spacing: 0.03em;">
+              Now reproduce the sequence!
+            </h2>
+
+            <div class="input-status-row">
+              <span id="digitCountLabel">Entered: 0 of 4 digits</span>
+              <span id="targetDigitsBadge">Target: 4</span>
+            </div>
+
+            <div class="slots-box" id="slotsBox" aria-label="Entered digits"></div>
+
+            <div class="keypad" role="group" aria-label="Numeric Keypad">
+              <button type="button" class="key-btn" data-digit="1">1</button>
+              <button type="button" class="key-btn" data-digit="2">2</button>
+              <button type="button" class="key-btn" data-digit="3">3</button>
+              <button type="button" class="key-btn" data-digit="4">4</button>
+              <button type="button" class="key-btn" data-digit="5">5</button>
+              <button type="button" class="key-btn" data-digit="6">6</button>
+              <button type="button" class="key-btn" data-digit="7">7</button>
+              <button type="button" class="key-btn" data-digit="8">8</button>
+              <button type="button" class="key-btn" data-digit="9">9</button>
+              <button type="button" class="key-btn key-action key-clear" id="btnClear">CLR</button>
+              <button type="button" class="key-btn" data-digit="0">0</button>
+              <button type="button" class="key-btn key-action" id="btnBackspace" aria-label="Backspace">⌫</button>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-block" id="btnSubmitSeq" disabled>
+              SUBMIT SEQUENCE
+            </button>
+          </section>
+
+          <!-- SCREEN 5: VALIDATION -->
+          <section id="screen-validate" class="screen text-center" aria-label="Answer Validation">
+            <div class="hud-bar">
+              <div class="hud-group">
+                <span class="hud-chip">LVL <strong id="valLevel">1</strong></span>
+                <span class="hud-chip">SCORE <strong id="valScore">0</strong></span>
+                <span class="hud-chip streak-chip">STRK <strong id="valStreak">0</strong></span>
+              </div>
+              <button type="button" class="btn-mini" data-action="restart">RESTART</button>
+            </div>
+
+            <div id="resultBanner" class="result-banner">
+              <div id="resultHeading" class="result-heading">PERFECT MEMORY!</div>
+              <p id="resultDetail" style="font-size: 0.86rem; color: #EFE0E3;"></p>
+              <div id="pointsBadge" class="points-earned" style="display: none;"></div>
+              <div id="compareBox" class="compare-seq" style="display: none;"></div>
+            </div>
+
+            <div id="validateActions" class="action-stack"></div>
+          </section>
+
+          <!-- SCREEN 6: SUMMARY -->
+          <section id="screen-summary" class="screen text-center" aria-label="Game Results">
+            <div class="eyebrow">Session Complete</div>
+            <div id="newBestBanner" class="new-best-banner" style="display: none;">
+              NEW PERSONAL BEST RECORD!
+            </div>
+
+            <div class="summary-hero-score">
+              <div class="summary-hero-label">Final Score</div>
+              <div class="summary-hero-num" id="sumFinalScore">0</div>
+              <div class="summary-title-badge" id="sumRankTitle">NOVICE RECALLER</div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-card-title">Highest Level</div>
+                <div class="stat-card-value" id="sumLevel">1</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-title">Personal Best</div>
+                <div class="stat-card-value" id="sumBest">0</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-title">Correct Sequences</div>
+                <div class="stat-card-value" id="sumCorrect">0</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-title">Longest Sequence</div>
+                <div class="stat-card-value" id="sumLongest">0 digits</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-title">Best Streak</div>
+                <div class="stat-card-value" id="sumBestStreak">0</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-title">Score Multiplier</div>
+                <div class="stat-card-value" id="sumMultiplier">1.0×</div>
+              </div>
+            </div>
+
+            <div class="action-stack">
+              <button type="button" class="btn btn-primary btn-block" id="btnPlayAgain">
+                PLAY AGAIN
+              </button>
+              <button type="button" class="btn btn-secondary btn-block" id="btnBackHome">
+                BACK TO HOME
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Dusty Blush Bottom Cartridge Strip -->
+        <div class="blush-strip">
+          <span id="stripLeft">Nº 01</span>
+          <span id="stripRight">NUMBER MEMORY</span>
         </div>
       </div>
-      <div class="header-pill">Puzzle Monster 10-Challenge Edition</div>
-    </div>
-  </header>
 
-  <main>
-    <div class="container">
-
-      <!-- SCREEN 1: WELCOME -->
-      <section id="screen-welcome" class="card anim-up">
-        <div class="welcome-wrap">
-          <div class="numeria-chip">✦ NUMERIA Mathematics Day Exhibition</div>
-          <h1 class="hero-title"><span>STICK IT!</span></h1>
-          <div class="hero-subtitle">MATCHSTICK MYSTERY</div>
-          <div class="hero-tagline">“One equation. One matchstick. Can you fix it?”</div>
-
-          <div class="steps-grid">
-            <div class="step-item">
-              <div class="step-num">1</div>
-              <p>Solve all <strong>10 geometric matchstick puzzles</strong> from the Puzzle Monster challenge.</p>
-            </div>
-            <div class="step-item">
-              <div class="step-num">2</div>
-              <p><strong>Drag</strong> any matchstick freely with mouse or touch, or <strong>tap</strong> to select.</p>
-            </div>
-            <div class="step-item">
-              <div class="step-num">3</div>
-              <p>Use <strong>Rotate</strong> or <strong>Remove</strong> mode when a puzzle asks to remove sticks.</p>
-            </div>
-            <div class="step-item">
-              <div class="step-num">4</div>
-              <p>Click <strong>Check Answer</strong> once your matchstick budget matches the prompt.</p>
-            </div>
-          </div>
-
-          <button id="btn-start" class="btn-primary" type="button">
-            START CHALLENGE →
-          </button>
+      <!-- Bottom Screws & Speaker Slits -->
+      <footer class="cart-footer" aria-hidden="true">
+        <span class="screw"></span>
+        <div class="speaker-slits">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
-      </section>
-
-      <!-- SCREEN 2: PUZZLE GAME -->
-      <section id="screen-game" class="card anim-up hidden">
-        <div class="hud-top">
-          <div id="level-badge" class="level-badge">Puzzle 1 of 10</div>
-          <div class="hud-stats">
-            <div id="budget-pill" class="stat-pill">Moved: 0 · Removed: 0</div>
-            <div id="score-pill" class="stat-pill">Score: 0</div>
-          </div>
-        </div>
-
-        <div class="progress-wrap" aria-label="Puzzle progress">
-          <div id="progress-fill" class="progress-fill"></div>
-        </div>
-
-        <div id="puzzle-instruction" class="puzzle-instruction">Move 1 stick to make a square</div>
-        <div class="puzzle-subhint">Drag sticks freely to reposition · Use Rotate ↻ to turn 90° · Toggle Remove mode to take sticks off the board.</div>
-
-        <div class="board-card">
-          <svg id="matchstick-svg" viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive matchstick geometry board"></svg>
-          <div class="board-meta">
-            <div class="mode-toggle" role="group" aria-label="Interaction mode">
-              <button id="mode-move" class="mode-btn active" type="button">✋ Move / Drag</button>
-              <button id="mode-remove" class="mode-btn" type="button">✕ Remove Stick</button>
-            </div>
-            <button id="btn-rotate" class="btn-ctrl" style="min-height:36px;padding:0.35rem 0.8rem;font-size:0.8rem;" type="button">↻ Rotate 90°</button>
-          </div>
-        </div>
-
-        <div id="hint-box" class="hint-box hidden"></div>
-        <div id="feedback-box" class="feedback-box hidden"></div>
-
-        <div class="controls-row">
-          <button id="btn-reset" class="btn-ctrl btn-reset" type="button">↺ RESET</button>
-          <button id="btn-hint" class="btn-ctrl btn-hint" type="button">💡 HINT (-30 pts)</button>
-          <button id="btn-check" class="btn-ctrl btn-check" type="button">✓ CHECK ANSWER</button>
-          <button id="btn-next" class="btn-ctrl btn-next hidden" type="button">NEXT PUZZLE →</button>
-        </div>
-      </section>
-
-      <!-- SCREEN 4: FINAL SCORE -->
-      <section id="screen-final" class="card anim-up hidden">
-        <div class="summary-wrap">
-          <div class="trophy-circle" id="trophy-emoji">🏆</div>
-          <h2 class="hero-title" style="font-size: clamp(1.8rem, 4.5vw, 2.5rem);">Challenge Complete!</h2>
-          <div id="achievement-badge" class="achievement-badge">MATCHSTICK MASTER</div>
-
-          <div class="score-grid">
-            <div class="score-card">
-              <div class="lbl">Total Score</div>
-              <div id="final-score" class="val">0</div>
-            </div>
-            <div class="score-card">
-              <div class="lbl">Puzzles Solved</div>
-              <div id="final-solved" class="val">0 / 10</div>
-            </div>
-            <div class="score-card">
-              <div class="lbl">Accuracy</div>
-              <div id="final-accuracy" class="val">0%</div>
-            </div>
-          </div>
-
-          <div class="controls-row">
-            <button id="btn-play-again" class="btn-primary" type="button">↺ PLAY AGAIN</button>
-            <button id="btn-back-numeria" class="btn-ctrl" type="button">← BACK TO NUMERIA</button>
-          </div>
-        </div>
-      </section>
-
+        <span class="screw"></span>
+      </footer>
     </div>
   </main>
 
   <script>
-    /* =========================================================================
-       EXACT 10 PUZZLES FROM YOUTUBE VIDEO:
-       "10 Matchstick Puzzles Only Geniuses Can Solve - Try Them!" (Puzzle Monster)
-       Each stick: { x, y, len, angle } where (x,y) is center, len=76, angle=0 (horiz) or 90 (vert)
-       ========================================================================= */
-    const LEN = 76;
+    (function () {
+      'use strict';
 
-    function hStick(x, y) { return { x, y, len: LEN, angle: 0, removed: false }; }
-    function vStick(x, y) { return { x, y, len: LEN, angle: 90, removed: false }; }
+      const GAME_CONFIG = {
+        startLength: 4,
+        startDurationMs: 3600,
+        stepDecreaseMs: 220,
+        minDurationMs: 1200
+      };
 
-    function makeSquare(ox, oy) {
-      const h = LEN / 2;
-      return [
-        hStick(ox, oy - h),
-        hStick(ox, oy + h),
-        vStick(ox - h, oy),
-        vStick(ox + h, oy)
+      const MEMORY_TIPS = [
+        'Tip: Group digits into small pairs or triplets as you read them.',
+        'Tip: Say the digits silently in a steady rhythm while they are visible.',
+        'Tip: Picture the digits on a phone keypad to anchor your recall.',
+        'Tip: Lock in the opening and closing digits first as speeds ramp up.'
       ];
-    }
 
-    function makeTriangle(ox, oy) {
-      const h = LEN * 0.866;
-      const baseY = oy + h * 0.35;
-      const topY = oy - h * 0.65;
-      const half = LEN / 2;
-      return [
-        hStick(ox, baseY),
-        { x: ox - half / 2, y: (baseY + topY) / 2, len: LEN, angle: -60, removed: false },
-        { x: ox + half / 2, y: (baseY + topY) / 2, len: LEN, angle: 60, removed: false }
-      ];
-    }
+      const STORAGE_KEY = 'memorix_best_score_gradual_v1';
 
-    const PUZZLES = [
-      // Puzzle 1 (0:12): Move 1 stick to make a square (cross of 4 sticks)
-      {
-        prompt: "Move 1 stick to make a square",
-        reqMove: 1, reqRemove: 0,
-        hint: "Slide one outer arm of the cross so it closes the gap into a square.",
-        sticks: [
-          hStick(340 - LEN, 170),
-          hStick(340 + LEN, 170),
-          vStick(340, 170 - LEN),
-          vStick(340, 170 + LEN)
-        ]
-      },
-      // Puzzle 2 (0:56): Remove 2 sticks to leave only 4 squares (staircase grid)
-      {
-        prompt: "Remove 2 sticks to leave only 4 squares",
-        reqMove: 0, reqRemove: 2,
-        hint: "Look for two interior dividing sticks whose removal keeps 4 closed squares.",
-        sticks: [
-          ...makeSquare(260, 210),
-          ...makeSquare(336, 210),
-          ...makeSquare(336, 134),
-          ...makeSquare(412, 210)
-        ].filter((s, i, arr) => !arr.slice(0, i).some(o => Math.hypot(o.x - s.x, o.y - s.y) < 10 && o.angle === s.angle))
-      },
-      // Puzzle 3 (1:35): Move 3 sticks to get 3 equal squares (3x3 hashtag grid)
-      {
-        prompt: "Move 3 sticks to get 3 equal squares",
-        reqMove: 3, reqRemove: 0,
-        hint: "Detach three protruding ends and rearrange them into three separate squares.",
-        sticks: [
-          hStick(302, 132), hStick(378, 132),
-          hStick(302, 208), hStick(378, 208),
-          vStick(302, 132), vStick(302, 208),
-          vStick(378, 132), vStick(378, 208)
-        ]
-      },
-      // Puzzle 4 (2:22): Remove 2 sticks to leave only 2 squares (2x2 window)
-      {
-        prompt: "Remove 2 sticks to leave only 2 squares",
-        reqMove: 0, reqRemove: 2,
-        hint: "Remove two opposite inner spokes so two nested/connected squares remain.",
-        sticks: [
-          ...makeSquare(302, 132),
-          ...makeSquare(378, 132),
-          ...makeSquare(302, 208),
-          ...makeSquare(378, 208)
-        ].filter((s, i, arr) => !arr.slice(0, i).some(o => Math.hypot(o.x - s.x, o.y - s.y) < 10 && o.angle === s.angle))
-      },
-      // Puzzle 5 (3:05): Move 2 sticks to create only 2 triangles (1 triangle)
-      {
-        prompt: "Move 2 sticks to create only 2 triangles",
-        reqMove: 2, reqRemove: 0,
-        hint: "Think in 3D geometry — overlap two sticks to form a tetrahedron/pyramid of triangles.",
-        sticks: makeTriangle(340, 185)
-      },
-      // Puzzle 6 (3:49): Move 2 sticks to leave only 4 equal squares
-      {
-        prompt: "Move 2 sticks to leave only 4 equal squares",
-        reqMove: 2, reqRemove: 0,
-        hint: "Shift two outer sticks from the L-shaped cluster to form four equal squares.",
-        sticks: [
-          ...makeSquare(240, 210),
-          ...makeSquare(316, 210),
-          ...makeSquare(392, 134),
-          ...makeSquare(468, 134)
-        ].filter((s, i, arr) => !arr.slice(0, i).some(o => Math.hypot(o.x - s.x, o.y - s.y) < 10 && o.angle === s.angle))
-      },
-      // Puzzle 7 (4:35): Move 3 sticks to get 5 triangles (3 triangles in a row)
-      {
-        prompt: "Move 3 sticks to get 5 triangles",
-        reqMove: 3, reqRemove: 0,
-        hint: "Nest smaller triangles inside the larger outer triangles.",
-        sticks: [
-          ...makeTriangle(240, 195),
-          ...makeTriangle(340, 195),
-          ...makeTriangle(440, 195)
-        ]
-      },
-      // Puzzle 8 (5:28): Move 2 sticks to get 5 equal squares (2 connected squares)
-      {
-        prompt: "Move 2 sticks to get 5 equal squares",
-        reqMove: 2, reqRemove: 0,
-        hint: "Create a smaller square inside one of the larger squares.",
-        sticks: [
-          ...makeSquare(270, 170),
-          ...makeSquare(410, 170),
-          hStick(340, 170)
-        ].filter((s, i, arr) => !arr.slice(0, i).some(o => Math.hypot(o.x - s.x, o.y - s.y) < 10 && o.angle === s.angle))
-      },
-      // Puzzle 9 (6:13): Remove 3 sticks to leave only 3 triangles (hourglass/bowtie)
-      {
-        prompt: "Remove 3 sticks to leave only 3 triangles",
-        reqMove: 0, reqRemove: 3,
-        hint: "Remove three sticks from the outer edges while keeping the central intersection intact.",
-        sticks: [
-          hStick(302, 110), hStick(378, 110),
-          hStick(302, 240), hStick(378, 240),
-          vStick(302, 175), vStick(378, 175),
-          { x: 340, y: 175, len: 145, angle: 48, removed: false },
-          { x: 340, y: 175, len: 145, angle: -48, removed: false }
-        ]
-      },
-      // Puzzle 10 (6:54): Remove 5 sticks to leave only 5 equal triangles (pyramid)
-      {
-        prompt: "Remove 5 sticks to leave only 5 equal triangles",
-        reqMove: 0, reqRemove: 5,
-        hint: "Clear five interior/base sticks so one large triangle and four smaller ones remain.",
-        sticks: [
-          ...makeTriangle(340, 105),
-          ...makeTriangle(298, 178),
-          ...makeTriangle(382, 178),
-          ...makeTriangle(256, 251),
-          ...makeTriangle(340, 251),
-          ...makeTriangle(424, 251)
-        ].filter((s, i, arr) => !arr.slice(0, i).some(o => Math.hypot(o.x - s.x, o.y - s.y) < 10 && Math.abs(o.angle - s.angle) < 10))
+      function loadBestScore() {
+        try {
+          return Number(localStorage.getItem(STORAGE_KEY)) || 0;
+        } catch (e) {
+          return 0;
+        }
       }
-    ];
 
-    const state = {
-      idx: 0,
-      score: 0,
-      solvedCount: 0,
-      firstTryClean: 0,
-      hintUsed: false,
-      answeredCurrent: false,
-      hadWrongAttempt: false,
-      mode: "move", // "move" | "remove"
-      selectedIdx: null,
-      draggingIdx: null,
-      dragOffset: { x: 0, y: 0 },
-      initialSticks: [],
-      sticks: [],
-      movedSet: new Set()
-    };
+      function saveBestScore(scoreVal) {
+        try {
+          localStorage.setItem(STORAGE_KEY, String(scoreVal));
+        } catch (e) {}
+      }
 
-    const dom = {
-      screenWelcome: document.getElementById("screen-welcome"),
-      screenGame: document.getElementById("screen-game"),
-      screenFinal: document.getElementById("screen-final"),
-      btnStart: document.getElementById("btn-start"),
-      btnReset: document.getElementById("btn-reset"),
-      btnHint: document.getElementById("btn-hint"),
-      btnCheck: document.getElementById("btn-check"),
-      btnNext: document.getElementById("btn-next"),
-      btnRotate: document.getElementById("btn-rotate"),
-      modeMove: document.getElementById("mode-move"),
-      modeRemove: document.getElementById("mode-remove"),
-      btnPlayAgain: document.getElementById("btn-play-again"),
-      btnBackNumeria: document.getElementById("btn-back-numeria"),
-      levelBadge: document.getElementById("level-badge"),
-      budgetPill: document.getElementById("budget-pill"),
-      scorePill: document.getElementById("score-pill"),
-      progressFill: document.getElementById("progress-fill"),
-      instruction: document.getElementById("puzzle-instruction"),
-      svg: document.getElementById("matchstick-svg"),
-      hintBox: document.getElementById("hint-box"),
-      feedbackBox: document.getElementById("feedback-box"),
-      finalScore: document.getElementById("final-score"),
-      finalSolved: document.getElementById("final-solved"),
-      finalAccuracy: document.getElementById("final-accuracy"),
-      trophyEmoji: document.getElementById("trophy-emoji"),
-      achievementBadge: document.getElementById("achievement-badge")
-    };
+      const state = {
+        level: 1,
+        score: 0,
+        streak: 0,
+        bestStreak: 0,
+        correctCount: 0,
+        longestSequence: 0,
+        currentSequence: [],
+        userInput: [],
+        phase: 'welcome',
+        isSubmitting: false,
+        isNewPersonalBest: false,
+        bestScore: loadBestScore()
+      };
 
-    function svgEl(tag, attrs = {}) {
-      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
-      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
-      return el;
-    }
+      const timers = {
+        countdownInterval: null,
+        memRafId: null,
+        autoAdvanceTimeout: null
+      };
 
-    function drawStick(parent, stick) {
-      const g = svgEl("g", { transform: `translate(${stick.x}, ${stick.y}) rotate(${stick.angle})` });
-      const half = stick.len / 2;
+      function clearAllTimers() {
+        if (timers.countdownInterval) {
+          clearInterval(timers.countdownInterval);
+          timers.countdownInterval = null;
+        }
+        if (timers.memRafId) {
+          cancelAnimationFrame(timers.memRafId);
+          timers.memRafId = null;
+        }
+        if (timers.autoAdvanceTimeout) {
+          clearTimeout(timers.autoAdvanceTimeout);
+          timers.autoAdvanceTimeout = null;
+        }
+      }
 
-      g.appendChild(svgEl("rect", {
-        x: -half - 3, y: -8, width: stick.len + 6, height: 16, rx: 8,
-        class: "stick-glow"
-      }));
-      g.appendChild(svgEl("rect", {
-        x: -half + 2, y: -3.5, width: stick.len - 4, height: 10, rx: 5,
-        fill: "rgba(36,36,58,0.14)"
-      }));
-      g.appendChild(svgEl("rect", {
-        x: -half + 2, y: -5.2, width: stick.len - 4, height: 10.4, rx: 4.5,
-        fill: "#E5BE8A", stroke: "#B3864E", "stroke-width": 1.3
-      }));
-      g.appendChild(svgEl("ellipse", {
-        cx: -half + 9, cy: 0, rx: 7.5, ry: 6,
-        fill: "#E64A5A", stroke: "#9E2A37", "stroke-width": 1.2
-      }));
-      g.appendChild(svgEl("ellipse", {
-        cx: -half + 7.5, cy: -2, rx: 2.5, ry: 1.4,
-        fill: "#FFA6B0", opacity: 0.85
-      }));
+      const screens = {
+        welcome: document.getElementById('screen-welcome'),
+        prep: document.getElementById('screen-prep'),
+        memorize: document.getElementById('screen-memorize'),
+        input: document.getElementById('screen-input'),
+        validate: document.getElementById('screen-validate'),
+        summary: document.getElementById('screen-summary')
+      };
 
-      parent.appendChild(g);
-    }
+      function updateStrip(leftText, rightText) {
+        document.getElementById('stripLeft').textContent = leftText;
+        document.getElementById('stripRight').textContent = rightText;
+      }
 
-    function updateHud() {
-      const puz = PUZZLES[state.idx];
-      const removedCount = state.sticks.filter(s => s.removed).length;
-      const movedCount = state.movedSet.size;
+      function showScreen(key) {
+        state.phase = key;
+        Object.values(screens).forEach(s => s.classList.remove('active'));
+        screens[key].classList.add('active');
+        if (key === 'welcome') {
+          updateStrip('Nº 01', 'NUMBER MEMORY');
+        } else {
+          const num = String(state.level).padStart(2, '0');
+          updateStrip(`Nº ${num}`, `SCORE: ${state.score}`);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
 
-      dom.levelBadge.textContent = `Puzzle ${state.idx + 1} of ${PUZZLES.length}`;
-      dom.scorePill.textContent = `Score: ${state.score}`;
-      dom.progressFill.style.width = `${((state.idx + 1) / PUZZLES.length) * 100}%`;
-      dom.instruction.textContent = puz.prompt;
+      function refreshBestDisplay() {
+        document.getElementById('welcomeBestScore').textContent = state.bestScore;
+      }
 
-      dom.budgetPill.textContent = `Moved: ${movedCount}/${puz.reqMove} · Removed: ${removedCount}/${puz.reqRemove}`;
-      dom.budgetPill.classList.remove("moves-ok", "moves-warn");
-      const ok = movedCount === puz.reqMove && removedCount === puz.reqRemove;
-      if (ok) dom.budgetPill.classList.add("moves-ok");
-      else if (movedCount > puz.reqMove || removedCount > puz.reqRemove) dom.budgetPill.classList.add("moves-warn");
-    }
+      function updatePersonalBestIfNeeded() {
+        if (state.score > state.bestScore) {
+          state.bestScore = state.score;
+          state.isNewPersonalBest = true;
+          saveBestScore(state.bestScore);
+          refreshBestDisplay();
+        }
+      }
 
-    function renderBoard() {
-      const svg = dom.svg;
-      svg.innerHTML = "";
+      function getSequenceLengthForLevel(level) {
+        return GAME_CONFIG.startLength + (level - 1);
+      }
 
-      state.sticks.forEach((stick, i) => {
-        const cls = [
-          "stick-group",
-          state.selectedIdx === i ? "is-selected" : "",
-          state.draggingIdx === i ? "is-dragging" : "",
-          stick.removed ? "is-removed" : ""
-        ].join(" ").trim();
+      function getDisplayDurationMs(level) {
+        const reduced = GAME_CONFIG.startDurationMs - (level - 1) * GAME_CONFIG.stepDecreaseMs;
+        return Math.max(GAME_CONFIG.minDurationMs, reduced);
+      }
 
-        const g = svgEl("g", { class: cls, transform: `translate(${stick.x}, ${stick.y}) rotate(${stick.angle})` });
-        const half = stick.len / 2;
+      function getLevelMultiplier(level) {
+        return Number((1 + (level - 1) * 0.2).toFixed(1));
+      }
 
-        // Hit target
-        g.appendChild(svgEl("rect", {
-          x: -half - 8, y: -15, width: stick.len + 16, height: 30, rx: 12,
-          fill: "transparent"
-        }));
-        drawStick(g, { x: 0, y: 0, len: stick.len, angle: 0 });
-
-        g.addEventListener("pointerdown", e => onStickPointerDown(e, i));
-        g.addEventListener("click", e => {
-          if (state.answeredCurrent) return;
-          e.stopPropagation();
-          if (state.mode === "remove") {
-            stick.removed = !stick.removed;
-            dom.feedbackBox.classList.add("hidden");
-            renderBoard();
-          } else {
-            state.selectedIdx = state.selectedIdx === i ? null : i;
-            renderBoard();
+      function generateRandomSequence(length) {
+        const seq = [];
+        for (let i = 0; i < length; i++) {
+          let candidate = Math.floor(Math.random() * 10);
+          if (i > 0 && candidate === seq[i - 1]) {
+            candidate = (candidate + 1 + Math.floor(Math.random() * 8)) % 10;
           }
+          if (i >= 2 && seq[i - 1] - seq[i - 2] === 1 && candidate - seq[i - 1] === 1) {
+            candidate = (candidate + 3) % 10;
+          }
+          seq.push(candidate);
+        }
+        return seq;
+      }
+
+      function startNewSession() {
+        clearAllTimers();
+        state.level = 1;
+        state.score = 0;
+        state.streak = 0;
+        state.bestStreak = 0;
+        state.correctCount = 0;
+        state.longestSequence = 0;
+        state.isSubmitting = false;
+        state.isNewPersonalBest = false;
+        runPreparationScreen();
+      }
+
+      function runPreparationScreen() {
+        clearAllTimers();
+        showScreen('prep');
+
+        document.getElementById('prepLevel').textContent = state.level;
+        document.getElementById('prepScore').textContent = state.score;
+        document.getElementById('prepBest').textContent = state.bestScore;
+
+        const countEl = document.getElementById('prepCountdownNum');
+        let count = 3;
+
+        function setCountVal(val) {
+          countEl.textContent = val;
+          countEl.style.animation = 'none';
+          void countEl.offsetWidth;
+          countEl.style.animation = 'countPop 0.72s cubic-bezier(0.22, 1, 0.36, 1)';
+        }
+
+        setCountVal(count);
+
+        timers.countdownInterval = setInterval(() => {
+          count--;
+          if (count > 0) {
+            setCountVal(count);
+          } else {
+            clearInterval(timers.countdownInterval);
+            timers.countdownInterval = null;
+            runMemorizationPhase();
+          }
+        }, 780);
+      }
+
+      function runMemorizationPhase() {
+        clearAllTimers();
+        showScreen('memorize');
+
+        const seqLen = getSequenceLengthForLevel(state.level);
+        const durationMs = getDisplayDurationMs(state.level);
+        state.currentSequence = generateRandomSequence(seqLen);
+        state.userInput = [];
+        state.isSubmitting = false;
+
+        document.getElementById('memLevel').textContent = state.level;
+        document.getElementById('memScore').textContent = state.score;
+        document.getElementById('memStreak').textContent = state.streak;
+        document.getElementById('memLengthLabel').textContent = `MEMORIZE ${seqLen} DIGITS`;
+        document.getElementById('memoryTip').textContent = MEMORY_TIPS[(state.level - 1) % MEMORY_TIPS.length];
+
+        const displayEl = document.getElementById('sequenceDisplay');
+        displayEl.innerHTML = '';
+
+        state.currentSequence.forEach(digit => {
+          const tile = document.createElement('div');
+          tile.className = 'digit-tile';
+          tile.textContent = digit;
+          displayEl.appendChild(tile);
         });
-        svg.appendChild(g);
+
+        const barEl = document.getElementById('memTimerBar');
+        const timerTextEl = document.getElementById('memTimerText');
+        const readoutEl = document.getElementById('timerReadout');
+        barEl.style.width = '100%';
+        barEl.style.background = 'linear-gradient(90deg, var(--blush), var(--cream))';
+
+        const startTime = performance.now();
+
+        function tick(now) {
+          if (state.phase !== 'memorize') return;
+          const elapsed = now - startTime;
+          const remaining = Math.max(0, durationMs - elapsed);
+          const pct = (remaining / durationMs) * 100;
+
+          barEl.style.width = pct + '%';
+          if (pct < 28) {
+            barEl.style.background = 'linear-gradient(90deg, var(--rose-btn), var(--cream))';
+          }
+
+          timerTextEl.textContent = `${(remaining / 1000).toFixed(1)}s`;
+          readoutEl.textContent = remaining > 0 ? 'Memorize the exact order...' : 'Time up!';
+
+          if (remaining <= 0) {
+            timers.memRafId = null;
+            runInputPhase();
+          } else {
+            timers.memRafId = requestAnimationFrame(tick);
+          }
+        }
+
+        timers.memRafId = requestAnimationFrame(tick);
+      }
+
+      function runInputPhase() {
+        clearAllTimers();
+        showScreen('input');
+
+        const targetLen = state.currentSequence.length;
+        state.userInput = [];
+        state.isSubmitting = false;
+
+        document.getElementById('inLevel').textContent = state.level;
+        document.getElementById('inScore').textContent = state.score;
+        document.getElementById('inStreak').textContent = state.streak;
+        document.getElementById('targetDigitsBadge').textContent = `Target: ${targetLen}`;
+
+        renderInputSlots(targetLen);
+      }
+
+      function renderInputSlots(targetLen) {
+        const slotsBox = document.getElementById('slotsBox');
+        slotsBox.innerHTML = '';
+
+        for (let i = 0; i < targetLen; i++) {
+          if (i < state.userInput.length) {
+            const filled = document.createElement('div');
+            filled.className = 'slot-dot';
+            filled.textContent = state.userInput[i];
+            slotsBox.appendChild(filled);
+          } else {
+            const empty = document.createElement('div');
+            empty.className = 'slot-empty';
+            slotsBox.appendChild(empty);
+          }
+        }
+
+        document.getElementById('digitCountLabel').textContent =
+          `Entered: ${state.userInput.length} of ${targetLen} digits`;
+        document.getElementById('btnSubmitSeq').disabled =
+          state.userInput.length !== targetLen || state.isSubmitting;
+      }
+
+      function handleDigitPress(digitStr) {
+        if (state.phase !== 'input' || state.isSubmitting) return;
+        const targetLen = state.currentSequence.length;
+        if (state.userInput.length >= targetLen) return;
+
+        state.userInput.push(Number(digitStr));
+        renderInputSlots(targetLen);
+
+        const btn = document.querySelector(`.key-btn[data-digit="${digitStr}"]`);
+        if (btn) {
+          btn.classList.add('pressed');
+          setTimeout(() => btn.classList.remove('pressed'), 120);
+        }
+      }
+
+      function handleBackspace() {
+        if (state.phase !== 'input' || state.isSubmitting) return;
+        if (state.userInput.length === 0) return;
+        state.userInput.pop();
+        renderInputSlots(state.currentSequence.length);
+      }
+
+      function handleClear() {
+        if (state.phase !== 'input' || state.isSubmitting) return;
+        if (state.userInput.length === 0) return;
+        state.userInput = [];
+        renderInputSlots(state.currentSequence.length);
+      }
+
+      function submitSequence() {
+        if (state.phase !== 'input' || state.isSubmitting) return;
+        if (state.userInput.length !== state.currentSequence.length) return;
+
+        state.isSubmitting = true;
+        document.getElementById('btnSubmitSeq').disabled = true;
+
+        const isExactMatch = state.currentSequence.every(
+          (val, idx) => val === state.userInput[idx]
+        );
+
+        showScreen('validate');
+        document.getElementById('valLevel').textContent = state.level;
+
+        const banner = document.getElementById('resultBanner');
+        const heading = document.getElementById('resultHeading');
+        const detail = document.getElementById('resultDetail');
+        const pointsBadge = document.getElementById('pointsBadge');
+        const compareBox = document.getElementById('compareBox');
+        const actionsEl = document.getElementById('validateActions');
+
+        actionsEl.innerHTML = '';
+        compareBox.style.display = 'none';
+        pointsBadge.style.display = 'none';
+
+        if (isExactMatch) {
+          state.streak += 1;
+          state.bestStreak = Math.max(state.bestStreak, state.streak);
+          state.correctCount += 1;
+          state.longestSequence = Math.max(state.longestSequence, state.currentSequence.length);
+
+          const mult = getLevelMultiplier(state.level);
+          const basePoints = state.currentSequence.length * 20;
+          const streakBonus = Math.max(0, (state.streak - 1) * 15);
+          const earned = Math.round((basePoints + streakBonus) * mult);
+          state.score += earned;
+          updatePersonalBestIfNeeded();
+
+          document.getElementById('valScore').textContent = state.score;
+          document.getElementById('valStreak').textContent = state.streak;
+          updateStrip(`Nº ${String(state.level).padStart(2, '0')}`, `SCORE: ${state.score}`);
+
+          banner.className = 'result-banner result-success';
+          heading.textContent = 'PERFECT MEMORY!';
+          detail.textContent = `Level ${state.level} cleared! Moving to Level ${state.level + 1}...`;
+          pointsBadge.style.display = 'inline-block';
+          pointsBadge.textContent = `+${earned} PTS (STREAK ${state.streak}X)`;
+
+          const nextBtn = document.createElement('button');
+          nextBtn.type = 'button';
+          nextBtn.className = 'btn btn-blush btn-block';
+          nextBtn.textContent = 'NEXT LEVEL NOW';
+          nextBtn.addEventListener('click', () => {
+            clearAllTimers();
+            state.level += 1;
+            runMemorizationPhase();
+          });
+          actionsEl.appendChild(nextBtn);
+
+          timers.autoAdvanceTimeout = setTimeout(() => {
+            if (state.phase === 'validate') {
+              state.level += 1;
+              runMemorizationPhase();
+            }
+          }, 1350);
+        } else {
+          state.streak = 0;
+          updatePersonalBestIfNeeded();
+
+          document.getElementById('valScore').textContent = state.score;
+          document.getElementById('valStreak').textContent = state.streak;
+
+          banner.className = 'result-banner result-fail';
+          heading.textContent = 'NOT QUITE!';
+          detail.textContent = 'Every digit and its exact position in the sequence matters.';
+
+          compareBox.style.display = 'block';
+          compareBox.innerHTML =
+            `<div>Correct Sequence:</div><code>${state.currentSequence.join(' ')}</code>` +
+            `<div style="margin-top: 8px;">Your Entry:</div><code>${state.userInput.join(' ')}</code>`;
+
+          const endBtn = document.createElement('button');
+          endBtn.type = 'button';
+          endBtn.className = 'btn btn-primary btn-block';
+          endBtn.textContent = 'END GAME';
+          endBtn.addEventListener('click', showSummaryScreen);
+          actionsEl.appendChild(endBtn);
+        }
+      }
+
+      function getTitleByScore(scoreVal) {
+        if (scoreVal >= 2500) return 'GRANDMASTER OF RECALL';
+        if (scoreVal >= 1400) return 'MEMORY VIRTUOSO';
+        if (scoreVal >= 700) return 'SHARP MIND';
+        if (scoreVal >= 250) return 'FOCUS SEEKER';
+        return 'NOVICE RECALLER';
+      }
+
+      function showSummaryScreen() {
+        clearAllTimers();
+        updatePersonalBestIfNeeded();
+        showScreen('summary');
+
+        document.getElementById('newBestBanner').style.display =
+          state.isNewPersonalBest && state.score > 0 ? 'block' : 'none';
+
+        document.getElementById('sumFinalScore').textContent = state.score;
+        document.getElementById('sumRankTitle').textContent = getTitleByScore(state.score);
+        document.getElementById('sumLevel').textContent = state.level;
+        document.getElementById('sumBest').textContent = state.bestScore;
+        document.getElementById('sumCorrect').textContent = state.correctCount;
+        document.getElementById('sumLongest').textContent =
+          `${state.longestSequence} ${state.longestSequence === 1 ? 'digit' : 'digits'}`;
+        document.getElementById('sumBestStreak').textContent = state.bestStreak;
+        document.getElementById('sumMultiplier').textContent = `${getLevelMultiplier(state.level).toFixed(1)}×`;
+        updateStrip('FINAL', getTitleByScore(state.score));
+      }
+
+      document.getElementById('btnStartChallenge').addEventListener('click', startNewSession);
+
+      document.querySelectorAll('[data-action="restart"]').forEach(btn => {
+        btn.addEventListener('click', startNewSession);
       });
 
-      updateHud();
-    }
+      document.querySelectorAll('.key-btn[data-digit]').forEach(btn => {
+        btn.addEventListener('click', () => handleDigitPress(btn.getAttribute('data-digit')));
+      });
 
-    function clientToSvg(clientX, clientY) {
-      const pt = dom.svg.createSVGPoint();
-      pt.x = clientX;
-      pt.y = clientY;
-      return pt.matrixTransform(dom.svg.getScreenCTM().inverse());
-    }
+      document.getElementById('btnBackspace').addEventListener('click', handleBackspace);
+      document.getElementById('btnClear').addEventListener('click', handleClear);
+      document.getElementById('btnSubmitSeq').addEventListener('click', submitSequence);
 
-    function onStickPointerDown(e, i) {
-      if (state.answeredCurrent || state.mode !== "move") return;
-      const stick = state.sticks[i];
-      if (stick.removed) return;
-      e.preventDefault();
-      state.selectedIdx = i;
-      state.draggingIdx = i;
-      const p = clientToSvg(e.clientX, e.clientY);
-      state.dragOffset = { x: p.x - stick.x, y: p.y - stick.y };
-      renderBoard();
+      document.getElementById('btnPlayAgain').addEventListener('click', startNewSession);
+      document.getElementById('btnBackHome').addEventListener('click', () => {
+        clearAllTimers();
+        refreshBestDisplay();
+        showScreen('welcome');
+      });
 
-      const onMove = ev => {
-        const pt = clientToSvg(ev.clientX, ev.clientY);
-        stick.x = Math.max(40, Math.min(640, pt.x - state.dragOffset.x));
-        stick.y = Math.max(35, Math.min(305, pt.y - state.dragOffset.y));
-        state.movedSet.add(i);
-        renderBoard();
-      };
+      window.addEventListener('keydown', (e) => {
+        if (state.phase !== 'input' || state.isSubmitting) return;
+        if (e.key >= '0' && e.key <= '9') {
+          e.preventDefault();
+          handleDigitPress(e.key);
+        } else if (e.key === 'Backspace') {
+          e.preventDefault();
+          handleBackspace();
+        } else if (e.key === 'Escape' || e.key === 'Delete') {
+          e.preventDefault();
+          handleClear();
+        } else if (e.key === 'Enter') {
+          if (state.userInput.length === state.currentSequence.length) {
+            e.preventDefault();
+            submitSequence();
+          }
+        }
+      });
 
-      const onUp = () => {
-        window.removeEventListener("pointermove", onMove);
-        window.removeEventListener("pointerup", onUp);
-        window.removeEventListener("pointercancel", onUp);
-        state.draggingIdx = null;
-        renderBoard();
-      };
-
-      window.addEventListener("pointermove", onMove);
-      window.addEventListener("pointerup", onUp);
-      window.addEventListener("pointercancel", onUp);
-    }
-
-    function rotateSelected() {
-      if (state.answeredCurrent || state.selectedIdx === null) return;
-      const stick = state.sticks[state.selectedIdx];
-      if (stick.removed) return;
-      stick.angle = (stick.angle + 90) % 360;
-      state.movedSet.add(state.selectedIdx);
-      dom.feedbackBox.classList.add("hidden");
-      renderBoard();
-    }
-
-    function loadPuzzle(index) {
-      state.idx = index;
-      state.hintUsed = false;
-      state.answeredCurrent = false;
-      state.hadWrongAttempt = false;
-      state.selectedIdx = null;
-      state.draggingIdx = null;
-      state.movedSet = new Set();
-      state.mode = "move";
-      dom.modeMove.classList.add("active");
-      dom.modeRemove.classList.remove("active");
-
-      const clone = PUZZLES[index].sticks.map(s => ({ ...s }));
-      state.initialSticks = clone.map(s => ({ ...s }));
-      state.sticks = clone;
-
-      dom.hintBox.classList.add("hidden");
-      dom.feedbackBox.classList.add("hidden");
-      dom.btnHint.disabled = false;
-      dom.btnCheck.classList.remove("hidden");
-      dom.btnNext.classList.add("hidden");
-
-      renderBoard();
-    }
-
-    function resetPuzzle() {
-      if (state.answeredCurrent) return;
-      state.sticks = state.initialSticks.map(s => ({ ...s }));
-      state.movedSet = new Set();
-      state.selectedIdx = null;
-      dom.feedbackBox.classList.add("hidden");
-      renderBoard();
-    }
-
-    function showHint() {
-      if (state.hintUsed || state.answeredCurrent) return;
-      state.hintUsed = true;
-      dom.btnHint.disabled = true;
-      dom.hintBox.textContent = `💡 Hint: ${PUZZLES[state.idx].hint}`;
-      dom.hintBox.classList.remove("hidden");
-    }
-
-    function checkAnswer() {
-      if (state.answeredCurrent) return;
-      const puz = PUZZLES[state.idx];
-      const removedCount = state.sticks.filter(s => s.removed).length;
-      const movedCount = state.movedSet.size;
-
-      if (movedCount !== puz.reqMove || removedCount !== puz.reqRemove) {
-        state.hadWrongAttempt = true;
-        dom.feedbackBox.className = "feedback-box bad";
-        dom.feedbackBox.textContent = `Not quite! Check the rule: ${puz.prompt}.`;
-        dom.feedbackBox.classList.remove("hidden");
-        dom.screenGame.classList.remove("shake");
-        void dom.screenGame.offsetWidth;
-        dom.screenGame.classList.add("shake");
-        return;
-      }
-
-      state.answeredCurrent = true;
-      state.solvedCount++;
-      if (!state.hadWrongAttempt) state.firstTryClean++;
-      const pts = state.hintUsed ? 70 : 100;
-      state.score += pts;
-
-      dom.feedbackBox.className = "feedback-box ok anim-pop";
-      dom.feedbackBox.textContent = `🎉 BRILLIANT! YOU CRACKED IT! (+${pts} pts)`;
-      dom.feedbackBox.classList.remove("hidden");
-      dom.btnCheck.classList.add("hidden");
-      dom.btnHint.disabled = true;
-      dom.btnNext.textContent = state.idx === PUZZLES.length - 1 ? "VIEW FINAL SCORE →" : "NEXT PUZZLE →";
-      dom.btnNext.classList.remove("hidden");
-      updateHud();
-    }
-
-    function showFinalScreen() {
-      dom.screenGame.classList.add("hidden");
-      dom.screenFinal.classList.remove("hidden");
-      const accuracy = Math.round((state.firstTryClean / PUZZLES.length) * 100);
-      dom.finalScore.textContent = String(state.score);
-      dom.finalSolved.textContent = `${state.solvedCount} / ${PUZZLES.length}`;
-      dom.finalAccuracy.textContent = `${accuracy}%`;
-
-      let title = "KEEP THINKING!", emoji = "💡";
-      if (state.score >= 900) { title = "MATCHSTICK MASTER"; emoji = "🏆"; }
-      else if (state.score >= 700) { title = "LOGIC LEGEND"; emoji = "🌟"; }
-      else if (state.score >= 400) { title = "PUZZLE PRO"; emoji = "🔥"; }
-      dom.achievementBadge.textContent = title;
-      dom.trophyEmoji.textContent = emoji;
-    }
-
-    function startChallenge() {
-      state.score = 0;
-      state.solvedCount = 0;
-      state.firstTryClean = 0;
-      dom.screenWelcome.classList.add("hidden");
-      dom.screenFinal.classList.add("hidden");
-      dom.screenGame.classList.remove("hidden");
-      loadPuzzle(0);
-    }
-
-    dom.btnStart.addEventListener("click", startChallenge);
-    dom.btnReset.addEventListener("click", resetPuzzle);
-    dom.btnHint.addEventListener("click", showHint);
-    dom.btnCheck.addEventListener("click", checkAnswer);
-    dom.btnRotate.addEventListener("click", rotateSelected);
-    dom.modeMove.addEventListener("click", () => {
-      state.mode = "move";
-      dom.modeMove.classList.add("active");
-      dom.modeRemove.classList.remove("active");
-    });
-    dom.modeRemove.addEventListener("click", () => {
-      state.mode = "remove";
-      dom.modeRemove.classList.add("active");
-      dom.modeMove.classList.remove("active");
-    });
-    dom.btnNext.addEventListener("click", () => {
-      if (state.idx < PUZZLES.length - 1) loadPuzzle(state.idx + 1);
-      else showFinalScreen();
-    });
-    dom.btnPlayAgain.addEventListener("click", startChallenge);
-    dom.btnBackNumeria.addEventListener("click", () => {
-      dom.screenFinal.classList.add("hidden");
-      dom.screenGame.classList.add("hidden");
-      dom.screenWelcome.classList.remove("hidden");
-    });
+      refreshBestDisplay();
+    })();
   </script>
 </body>
 </html>
+```[cite: 1, 2]
