@@ -245,7 +245,7 @@
   /* HUD */
   .hud {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 8px;
   }
 
@@ -522,9 +522,9 @@
 
   .stats-row {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 10px;
-    max-width: 420px;
+    max-width: 340px;
     margin: 14px auto 20px;
   }
 
@@ -569,14 +569,6 @@
     transform: translateX(-50%) translateY(0);
     opacity: 1;
   }
-
-  .footer {
-    text-align: center;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--text-muted);
-    margin-top: 6px;
-  }
 </style>
 </head>
 <body>
@@ -586,11 +578,10 @@
       <span class="brand-badge">S</span>
       <span>
         <span class="brand-name" style="display:block;">NUMERIA</span>
-        <span class="brand-sub">SnapSymmetry · Light Edition</span>
+        <span class="brand-sub">SnapSymmetry</span>
       </span>
     </button>
     <div class="top-actions">
-      <button type="button" class="pill-btn" id="btnBestBadge">BEST: 0</button>
       <button type="button" class="pill-btn" id="btnPauseTop" style="display:none;">PAUSE</button>
     </div>
   </header>
@@ -616,10 +607,6 @@
       <div class="hud-box">
         <div class="hud-label">Score</div>
         <div class="hud-val" id="hudScore">0</div>
-      </div>
-      <div class="hud-box">
-        <div class="hud-label">Streak</div>
-        <div class="hud-val" id="hudStreak">0</div>
       </div>
       <div class="hud-box">
         <div class="hud-label">Level</div>
@@ -653,8 +640,6 @@
 
       <div class="board-actions">
         <button type="button" class="pill-btn" id="btnSkipPattern">↻ NEW PATTERN</button>
-        <button type="button" class="pill-btn active" id="btnAxisGame">AXIS: ON</button>
-        <button type="button" class="pill-btn active" id="btnShiftGame">SHIFT: ON</button>
       </div>
     </div>
   </section>
@@ -669,7 +654,6 @@
       <div class="stats-row">
         <div class="stat-pill"><strong id="statScore">0</strong><span>Score</span></div>
         <div class="stat-pill"><strong id="statBest">0</strong><span>Best</span></div>
-        <div class="stat-pill"><strong id="statStreak">0</strong><span>Max Streak</span></div>
       </div>
 
       <div class="btn-row">
@@ -678,10 +662,6 @@
       </div>
     </div>
   </section>
-
-  <footer class="footer">
-    NUMERIA – Where Numbers Become Magic! &bull; Crisp Light Theme for Phone &amp; Laptop
-  </footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -701,7 +681,6 @@
     score: 0,
     best: Number(localStorage.getItem(BEST_KEY) || 0),
     streak: 0,
-    maxStreak: 0,
     level: 1,
     timeLeft: ROUND_TIME,
     timeTotal: ROUND_TIME,
@@ -718,12 +697,8 @@
       game: document.getElementById("screenGame"),
       over: document.getElementById("screenOver")
     },
-    btnBestBadge: document.getElementById("btnBestBadge"),
     btnPauseTop: document.getElementById("btnPauseTop"),
-    btnAxisGame: document.getElementById("btnAxisGame"),
-    btnShiftGame: document.getElementById("btnShiftGame"),
     hudScore: document.getElementById("hudScore"),
-    hudStreak: document.getElementById("hudStreak"),
     hudLevel: document.getElementById("hudLevel"),
     hudTime: document.getElementById("hudTime"),
     timerBarWrap: document.getElementById("timerBarWrap"),
@@ -738,7 +713,6 @@
     overTitle: document.getElementById("overTitle"),
     statScore: document.getElementById("statScore"),
     statBest: document.getElementById("statBest"),
-    statStreak: document.getElementById("statStreak"),
     toast: document.getElementById("toast")
   };
 
@@ -754,20 +728,6 @@
     els.toast.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => els.toast.classList.remove("show"), 1800);
-  }
-
-  function updateBestBadge() {
-    els.btnBestBadge.textContent = `BEST: ${state.best}`;
-  }
-
-  function syncToggleButtons() {
-    els.btnShiftGame.textContent = `SHIFT: ${state.liveShift ? "ON" : "OFF"}`;
-    els.btnShiftGame.classList.toggle("active", state.liveShift);
-
-    els.btnAxisGame.textContent = `AXIS: ${state.showAxis ? "ON" : "OFF"}`;
-    els.btnAxisGame.classList.toggle("active", state.showAxis);
-
-    els.shiftStatus.style.display = state.liveShift ? "inline-block" : "none";
   }
 
   function tileSVG(tile) {
@@ -1037,13 +997,11 @@
       }
       els.boardWrap.classList.add("combo-flash");
       state.streak += 1;
-      state.maxStreak = Math.max(state.maxStreak, state.streak);
       state.score += 10 + state.streak * 2;
       state.level = Math.floor(state.score / 50) + 1;
       if (state.score > state.best) {
         state.best = state.score;
         localStorage.setItem(BEST_KEY, String(state.best));
-        updateBestBadge();
       }
       els.feedbackStrip.classList.remove("error");
       els.feedbackStrip.textContent = `Snap! +${10 + state.streak * 2} pts`;
@@ -1104,18 +1062,15 @@
 
   function updateHud() {
     els.hudScore.textContent = String(state.score);
-    els.hudStreak.textContent = state.streak >= 2 ? `${state.streak}🔥` : String(state.streak);
     els.hudLevel.textContent = String(state.level);
   }
 
   function startGame() {
     state.score = 0;
     state.streak = 0;
-    state.maxStreak = 0;
     state.level = 1;
     state.paused = false;
     els.btnPauseTop.textContent = "PAUSE";
-    syncToggleButtons();
     showScreen("game");
     loadNewPuzzle();
   }
@@ -1125,25 +1080,8 @@
     els.overTitle.textContent = title;
     els.statScore.textContent = String(state.score);
     els.statBest.textContent = String(state.best);
-    els.statStreak.textContent = String(state.maxStreak);
     showScreen("over");
   }
-
-  function toggleAxis() {
-    state.showAxis = !state.showAxis;
-    syncToggleButtons();
-    if (els.screens.game.classList.contains("active") && state.currentPuzzle) {
-      renderGridAndOptions();
-    }
-  }
-
-  function toggleShift() {
-    state.liveShift = !state.liveShift;
-    syncToggleButtons();
-  }
-
-  els.btnAxisGame.addEventListener("click", toggleAxis);
-  els.btnShiftGame.addEventListener("click", toggleShift);
 
   document.getElementById("btnSkipPattern").addEventListener("click", () => {
     if (state.locked) return;
@@ -1173,9 +1111,6 @@
       if (btn && !btn.disabled) btn.click();
     }
   });
-
-  syncToggleButtons();
-  updateBestBadge();
 })();
 </script>
 </body>
