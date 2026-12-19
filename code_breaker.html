@@ -147,12 +147,6 @@
       box-shadow: 0 8px 18px rgba(101, 203, 160, 0.32);
     }
 
-    .btn-coral {
-      background: linear-gradient(135deg, #EC6878, var(--coral));
-      color: #FFFFFF;
-      box-shadow: 0 8px 18px rgba(255, 130, 144, 0.28);
-    }
-
     .btn-sm {
       min-height: 36px;
       padding: 6px 11px;
@@ -211,19 +205,7 @@
       font-size: 0.94rem;
       color: var(--muted);
       max-width: 500px;
-      margin: 0 auto 14px;
-    }
-
-    .best-record-pill {
-      display: inline-block;
-      background: var(--gold-soft);
-      border: 1.5px solid #F4D87B;
-      color: #7A5400;
-      font-size: 0.8rem;
-      font-weight: 800;
-      padding: 5px 14px;
-      border-radius: 99px;
-      margin-bottom: 14px;
+      margin: 0 auto 18px;
     }
 
     /* Chamber Top Bar & 5 Vault Locks */
@@ -241,15 +223,6 @@
       font-weight: 900;
       letter-spacing: 0.04em;
       color: var(--violet);
-    }
-
-    .top-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--muted);
     }
 
     .locks-track {
@@ -318,7 +291,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
     }
 
@@ -359,13 +332,6 @@
 
     .status-err .status-dot { background: var(--coral-dark); }
     .status-ok .status-dot { background: var(--mint-dark); }
-
-    .narrative-line {
-      font-size: 0.82rem;
-      font-style: italic;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
 
     .instruction-line {
       font-size: 0.9rem;
@@ -519,6 +485,10 @@
       text-align: center;
     }
 
+    .message-banner.hidden {
+      display: none;
+    }
+
     .message-banner.denied {
       background: var(--coral-soft);
       border-color: #F6BAC3;
@@ -651,10 +621,6 @@
         An ancient vault has been sealed behind a series of mathematical mysteries. Only the sharpest minds can crack the codes and discover what lies inside.
       </p>
 
-      <div class="best-record-pill">
-        Best Time: <span id="introBestTime">—</span> • Vaults Cleared: <span id="introBestRuns">0</span>
-      </div>
-
       <button type="button" class="btn btn-primary btn-block" id="btnEnterVault">
         ENTER THE VAULT
       </button>
@@ -664,11 +630,7 @@
     <section id="screen-chamber" class="screen" aria-label="Active Vault Chamber">
       <div class="top-bar">
         <div class="mini-brand">CODEBREAKER – VAULT</div>
-        <div class="top-meta">
-          <span>Attempts: <strong id="hudAttempts">0</strong></span>
-          <span>Hints: <strong id="hudHints">0</strong></span>
-          <button type="button" class="btn btn-secondary btn-sm" id="btnRestartVault">RESTART</button>
-        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnRestartVault">RESTART</button>
       </div>
 
       <div class="locks-track" id="locksTrack" aria-label="Five vault locks progress">
@@ -688,7 +650,6 @@
           </div>
         </div>
 
-        <p class="narrative-line" id="chamberNarrative"></p>
         <p class="instruction-line" id="chamberInstruction"></p>
 
         <div class="puzzle-display-box" id="puzzleDisplayBox"></div>
@@ -713,9 +674,7 @@
           <button type="button" class="key-btn key-util" data-action="delete">DELETE</button>
         </div>
 
-        <div class="message-banner" id="messageBanner" role="status" aria-live="polite">
-          Enter the code using the keypad or your number keys.
-        </div>
+        <div class="message-banner hidden" id="messageBanner" role="status" aria-live="polite"></div>
 
         <div class="action-row">
           <button type="button" class="btn btn-gold" id="btnHint">HINT</button>
@@ -778,9 +737,9 @@
        * 1. RANDOMIZATION, HISTORY & LOCALSTORAGE HELPERS
        * =================================================================== */
       const STORAGE_KEYS = {
-        bestTimeSec: 'cb_vault_best_time_v1',
-        completedRuns: 'cb_vault_runs_v1',
-        historyIds: 'cb_vault_history_v1'
+        bestTimeSec: 'cb_vault_best_time_v2',
+        completedRuns: 'cb_vault_runs_v2',
+        historyIds: 'cb_vault_history_v2'
       };
 
       function randInt(min, max) {
@@ -842,21 +801,22 @@
       }
 
       /* =====================================================================
-       * 2. FIVE DISTINCT MATHEMATICAL CHAMBER GENERATORS
+       * 2. FIVE CHALLENGING MATHEMATICAL CHAMBER GENERATORS
        * =================================================================== */
 
       function generateChamber1(seenSet) {
         for (let attempt = 0; attempt < 80; attempt++) {
           const mode = randInt(0, 3);
           let terms = [];
-          let missingIdx = 3;
+          let missingIdx = 4;
           let hint1 = '';
           let hint2 = '';
 
           if (mode === 0) {
-            const start = randInt(2, 12);
-            const d0 = randInt(2, 6);
-            const stepInc = randInt(1, 3);
+            // Second-order growing difference with steeper increment
+            const start = randInt(5, 19);
+            const d0 = randInt(3, 8);
+            const stepInc = randInt(2, 5);
             let cur = start;
             let diff = d0;
             terms = [cur];
@@ -865,43 +825,48 @@
               terms.push(cur);
               diff += stepInc;
             }
-            missingIdx = randInt(2, 4);
-            hint1 = 'Look at how the jump between consecutive numbers changes.';
-            hint2 = `The gap increases by +${stepInc} each step, starting with a jump of +${d0}.`;
+            missingIdx = randInt(3, 5);
+            hint1 = 'Find the difference between each pair, then look at how those differences grow.';
+            hint2 = `The jump starts at +${d0} and grows by +${stepInc} each step.`;
           } else if (mode === 1) {
-            const offset = randInt(0, 6);
+            // n^2 + n + offset (oblong/pronic shifted)
+            const offset = randInt(2, 9);
+            const startN = randInt(2, 5);
+            terms = [];
+            for (let k = 0; k < 6; k++) {
+              const n = startN + k;
+              terms.push(n * n + n + offset);
+            }
+            missingIdx = randInt(3, 5);
+            hint1 = 'Compare each number to n² + n (or check the even second differences).';
+            hint2 = `Each term is (n × (n + 1)) + ${offset}, starting at n = ${startN}.`;
+          } else if (mode === 2) {
+            // Multiply and add recurrence: a(n) = 2 * a(n-1) + c
+            const mult = 2;
+            const add = randInt(1, 5);
+            let cur = randInt(2, 6);
+            terms = [cur];
+            for (let i = 1; i < 6; i++) {
+              cur = cur * mult + add;
+              terms.push(cur);
+            }
+            missingIdx = randInt(3, 4);
+            hint1 = 'Each term is roughly double the previous one—check the leftover amount.';
+            hint2 = `Rule: multiply the previous number by 2, then add ${add}.`;
+          } else {
+            // Cubic sequence shifted: n^3 + shift
+            const shift = randInt(-3, 7);
             const startN = randInt(1, 3);
             terms = [];
             for (let k = 0; k < 6; k++) {
               const n = startN + k;
-              terms.push((n * (n + 1)) / 2 + offset);
+              terms.push(n * n * n + shift);
             }
-            missingIdx = randInt(2, 4);
-            hint1 = 'Compare the numbers to triangular numbers (1, 3, 6, 10, 15, 21...).';
-            hint2 = offset === 0
-              ? 'Each term matches n × (n + 1) ÷ 2.'
-              : `Each term is a triangular number plus ${offset}.`;
-          } else if (mode === 2) {
-            const shift = randInt(-2, 5);
-            const startN = randInt(1, 4);
-            terms = [];
-            for (let k = 0; k < 6; k++) {
-              const n = startN + k;
-              terms.push(n * n + shift);
-            }
-            missingIdx = randInt(2, 4);
-            hint1 = 'Think about square numbers (4, 9, 16, 25, 36...).';
+            missingIdx = randInt(3, 4);
+            hint1 = 'These numbers grow very fast—think about perfect cubes (1, 8, 27, 64, 125...).';
             hint2 = shift === 0
-              ? 'Each term is a consecutive square number.'
-              : `Take each square and ${shift > 0 ? 'add ' + shift : 'subtract ' + Math.abs(shift)}.`;
-          } else {
-            const start = randInt(2, 15);
-            const step = randInt(3, 11);
-            terms = [];
-            for (let k = 0; k < 6; k++) terms.push(start + k * step);
-            missingIdx = randInt(2, 4);
-            hint1 = 'Check if adding the same value repeatedly connects every term.';
-            hint2 = `Each step adds ${step} to the previous number.`;
+              ? 'Each term is a consecutive cube (n³).'
+              : `Take each cube and ${shift > 0 ? 'add ' + shift : 'subtract ' + Math.abs(shift)}.`;
           }
 
           const answer = terms[missingIdx];
@@ -912,7 +877,6 @@
           return {
             chamberIndex: 0,
             title: '1. THE NUMBER SEQUENCE',
-            narrative: 'Ancient numerals are etched along the first iron ring.',
             instruction: 'What number completes the sequence?',
             unlockMessage: 'FIRST LOCK BROKEN!',
             kind: 'sequence',
@@ -925,114 +889,76 @@
         return {
           chamberIndex: 0,
           title: '1. THE NUMBER SEQUENCE',
-          narrative: 'Ancient numerals are etched along the first iron ring.',
           instruction: 'What number completes the sequence?',
           unlockMessage: 'FIRST LOCK BROKEN!',
           kind: 'sequence',
-          terms: [2, 6, 12, 20, 30, 42],
+          terms: [3, 8, 18, 38, 78, 158],
           missingIdx: 4,
-          answer: 30,
-          hints: ['Look at the differences between adjacent numbers.', 'Differences go +4, +6, +8, +10, +12.']
+          answer: 78,
+          hints: ['Compare each number to double the previous number.', 'Rule: multiply by 2, then add 2.']
         };
       }
 
       function generateChamber2(seenSet) {
         for (let attempt = 0; attempt < 80; attempt++) {
-          const x = randInt(2, 16);
           const pattern = randInt(0, 3);
           let eqText = '';
+          let ans = 0;
           let hint1 = '';
           let hint2 = '';
 
           if (pattern === 0) {
-            const a = randInt(4, 24);
-            const b = randInt(2, 7);
-            const total = a + x * b;
-            eqText = `${a} + ? × ${b} = ${total}`;
-            hint1 = 'Multiplication happens before addition.';
-            hint2 = `First subtract ${a} from ${total}, then divide by ${b}.`;
-          } else if (pattern === 1) {
-            const a = randInt(4, 9);
-            const b = randInt(4, 9);
-            const maxX = Math.min(18, a * b - 2);
-            if (maxX < 2) continue;
-            const valX = randInt(2, maxX);
-            const total = a * b - valX;
-            eqText = `${a} × ${b} − ? = ${total}`;
-            hint1 = 'Compute the product first, then see how much is subtracted.';
-            hint2 = `${a} × ${b} equals ${a * b}; find how much brings it down to ${total}.`;
-            const sig = `c2:${eqText}:${valX}`;
-            if (seenSet.has(sig)) continue;
-            return {
-              chamberIndex: 1,
-              title: '2. THE MISSING EQUATION',
-              narrative: 'A brass balance dial clicks as you step into the second chamber.',
-              instruction: 'Find the missing number (?) using standard order of operations.',
-              unlockMessage: 'SECOND LOCK BROKEN!',
-              kind: 'equation',
-              equationText: eqText,
-              answer: valX,
-              hints: [hint1, hint2]
-            };
-          } else if (pattern === 2) {
-            const divisor = randInt(2, 6);
-            const q = randInt(3, 12);
-            const ans = q * divisor;
-            if (ans > 99) continue;
-            const addend = randInt(3, 20);
-            const total = q + addend;
-            eqText = `? ÷ ${divisor} + ${addend} = ${total}`;
-            hint1 = 'Division is performed before addition.';
-            hint2 = `The quotient (? ÷ ${divisor}) must equal ${total} − ${addend} = ${q}.`;
-            const sig = `c2:${eqText}:${ans}`;
-            if (seenSet.has(sig)) continue;
-            return {
-              chamberIndex: 1,
-              title: '2. THE MISSING EQUATION',
-              narrative: 'A brass balance dial clicks as you step into the second chamber.',
-              instruction: 'Find the missing number (?) using standard order of operations.',
-              unlockMessage: 'SECOND LOCK BROKEN!',
-              kind: 'equation',
-              equationText: eqText,
-              answer: ans,
-              hints: [hint1, hint2]
-            };
-          } else {
-            const base = randInt(10, 30);
-            const sub = randInt(3, 12);
-            const ans = randInt(3, 25);
-            const total = base + ans - sub;
+            // a + ? * b - c = total
+            const a = randInt(12, 34);
+            const b = randInt(3, 9);
+            const c = randInt(5, 19);
+            ans = randInt(4, 17);
+            const total = a + ans * b - c;
             if (total < 1) continue;
-            eqText = `${base} + ? − ${sub} = ${total}`;
-            hint1 = 'Addition and subtraction evaluate left to right.';
-            hint2 = `Undo − ${sub} by adding ${sub} to ${total}, then subtract ${base}.`;
-            const sig = `c2:${eqText}:${ans}`;
-            if (seenSet.has(sig)) continue;
-            return {
-              chamberIndex: 1,
-              title: '2. THE MISSING EQUATION',
-              narrative: 'A brass balance dial clicks as you step into the second chamber.',
-              instruction: 'Find the missing number (?) using standard order of operations.',
-              unlockMessage: 'SECOND LOCK BROKEN!',
-              kind: 'equation',
-              equationText: eqText,
-              answer: ans,
-              hints: [hint1, hint2]
-            };
+            eqText = `${a} + ? × ${b} − ${c} = ${total}`;
+            hint1 = 'Undo the addition and subtraction first to isolate (? × ' + b + ').';
+            hint2 = `(? × ${b}) equals ${total} + ${c} − ${a} = ${ans * b}.`;
+          } else if (pattern === 1) {
+            // (a + ?) * b = total
+            const a = randInt(5, 16);
+            const b = randInt(3, 8);
+            ans = randInt(4, 19);
+            const total = (a + ans) * b;
+            eqText = `(${a} + ?) × ${b} = ${total}`;
+            hint1 = 'Divide both sides by the multiplier outside the parentheses first.';
+            hint2 = `${total} ÷ ${b} = ${a + ans}; now subtract ${a}.`;
+          } else if (pattern === 2) {
+            // ?^2 - a = total  (or ?^2 + a = total)
+            ans = randInt(5, 14);
+            const a = randInt(7, 29);
+            const isSub = randInt(0, 1) === 0;
+            const total = isSub ? ans * ans - a : ans * ans + a;
+            if (total < 1) continue;
+            eqText = isSub ? `?² − ${a} = ${total}` : `?² + ${a} = ${total}`;
+            hint1 = isSub
+              ? `Add ${a} to ${total} to find the value of ?².`
+              : `Subtract ${a} from ${total} to find the value of ?².`;
+            hint2 = `?² = ${ans * ans}, so take its positive square root.`;
+          } else {
+            // a * b - ? / divisor = total
+            const a = randInt(6, 12);
+            const b = randInt(4, 9);
+            const divisor = randInt(2, 6);
+            const q = randInt(3, 14);
+            ans = q * divisor;
+            const total = a * b - q;
+            if (total < 1 || ans > 99) continue;
+            eqText = `${a} × ${b} − ? ÷ ${divisor} = ${total}`;
+            hint1 = 'Multiply and divide before subtracting.';
+            hint2 = `${a} × ${b} = ${a * b}, so (? ÷ ${divisor}) must equal ${q}.`;
           }
 
-          const a = Number(eqText.split(' ')[0]);
-          const b = Number(eqText.split(' ')[4]);
-          const total = Number(eqText.split(' ')[6]);
-          const ans = (total - a) / b;
-          if (!Number.isInteger(ans) || ans < 1 || ans > 99) continue;
           const sig = `c2:${eqText}:${ans}`;
           if (seenSet.has(sig)) continue;
 
           return {
             chamberIndex: 1,
             title: '2. THE MISSING EQUATION',
-            narrative: 'A brass balance dial clicks as you step into the second chamber.',
             instruction: 'Find the missing number (?) using standard order of operations.',
             unlockMessage: 'SECOND LOCK BROKEN!',
             kind: 'equation',
@@ -1045,13 +971,12 @@
         return {
           chamberIndex: 1,
           title: '2. THE MISSING EQUATION',
-          narrative: 'A brass balance dial clicks as you step into the second chamber.',
           instruction: 'Find the missing number (?) using standard order of operations.',
           unlockMessage: 'SECOND LOCK BROKEN!',
           kind: 'equation',
-          equationText: '18 + ? × 3 = 33',
-          answer: 5,
-          hints: ['Multiply before you add.', '33 minus 18 is 15; which number times 3 gives 15?']
+          equationText: '19 + ? × 4 − 7 = 40',
+          answer: 7,
+          hints: ['Combine 19 and −7 first.', '12 + (? × 4) = 40, so ? × 4 = 28.']
         };
       }
 
@@ -1065,30 +990,38 @@
           let hint2 = '';
 
           if (style === 0) {
-            const m1 = randInt(2, 4);
-            const m2 = m1 + randInt(1, 2);
-            const bases = [randInt(2, 7), randInt(2, 8), randInt(2, 9)];
-            rows = bases.map(k => [k, k * m1, k * m2]);
-            missingPos = [2, randInt(1, 2)];
-            answer = rows[missingPos[0]][missingPos[1]];
-            hint1 = 'Look across each row to see how the 2nd and 3rd numbers scale from the 1st.';
-            hint2 = `In each row, column 2 is ×${m1} and column 3 is ×${m2} of column 1.`;
-          } else if (style === 1) {
+            // (a * b) + c across each row
+            const bonus = randInt(2, 8);
             rows = [];
             for (let r = 0; r < 3; r++) {
-              const a = randInt(2, 12);
-              const b = randInt(2, 12);
-              rows.push([a, b, a + b]);
+              const a = randInt(3, 9);
+              const b = randInt(3, 8);
+              rows.push([a, b, a * b + bonus]);
             }
             missingPos = [2, 2];
             answer = rows[2][2];
-            hint1 = 'Check how the first two numbers in a row connect to the third.';
-            hint2 = 'Add the first two numbers in each row to get the third.';
+            hint1 = 'Multiply the first two numbers in each row, then compare to the third.';
+            hint2 = `Each row follows: (Column 1 × Column 2) + ${bonus} = Column 3.`;
+          } else if (style === 1) {
+            // (a + b) * mult = c across each row
+            const mult = randInt(2, 4);
+            rows = [];
+            for (let r = 0; r < 3; r++) {
+              const a = randInt(3, 11);
+              const b = randInt(2, 9);
+              rows.push([a, b, (a + b) * mult]);
+            }
+            missingPos = [2, 2];
+            answer = rows[2][2];
+            hint1 = 'Try adding the first two numbers in each row, then see how it scales to the third.';
+            hint2 = `Each row follows: (Column 1 + Column 2) × ${mult} = Column 3.`;
           } else {
+            // Column rule: top * middle - offset = bottom
+            const offset = randInt(1, 7);
             const cols = [0, 1, 2].map(() => {
-              const start = randInt(2, 10);
-              const diff = randInt(2, 6);
-              return [start, start + diff, start + 2 * diff];
+              const top = randInt(3, 9);
+              const mid = randInt(3, 8);
+              return [top, mid, top * mid - offset];
             });
             rows = [
               [cols[0][0], cols[1][0], cols[2][0]],
@@ -1097,8 +1030,8 @@
             ];
             missingPos = [2, randInt(0, 2)];
             answer = rows[missingPos[0]][missingPos[1]];
-            hint1 = 'Read vertically down the columns rather than just across.';
-            hint2 = 'Each column steps by a constant difference from top to bottom.';
+            hint1 = 'Read vertically down each column: multiply the top two numbers.';
+            hint2 = `Each column follows: (Row 1 × Row 2) − ${offset} = Row 3.`;
           }
 
           if (answer <= 0 || answer > 999) continue;
@@ -1108,7 +1041,6 @@
           return {
             chamberIndex: 2,
             title: '3. THE PATTERN LOCK',
-            narrative: 'Nine luminous tiles form a matrix across the third door.',
             instruction: 'Identify the missing number (?) that completes the grid pattern.',
             unlockMessage: 'THIRD LOCK BROKEN!',
             kind: 'grid',
@@ -1122,68 +1054,71 @@
         return {
           chamberIndex: 2,
           title: '3. THE PATTERN LOCK',
-          narrative: 'Nine luminous tiles form a matrix across the third door.',
           instruction: 'Identify the missing number (?) that completes the grid pattern.',
           unlockMessage: 'THIRD LOCK BROKEN!',
           kind: 'grid',
           rows: [
-            [4, 8, 12],
-            [3, 6, 9],
-            [5, 10, 15]
+            [4, 5, 23],
+            [3, 7, 24],
+            [6, 4, 27]
           ],
           missingPos: [2, 2],
-          answer: 15,
-          hints: ['Each row is a multiple table of its first number.', 'Multiply 5 by 3 to finish the bottom row.']
+          answer: 27,
+          hints: ['Multiply the first two numbers in each row.', 'Each row adds 3 to the product of the first two numbers.']
         };
       }
 
       function generateChamber4(seenSet) {
         const templates = [];
 
-        for (let u = 1; u <= 3; u++) {
-          for (let k = 2; k <= 3; k++) {
-            const t = u * k;
-            if (t >= 1 && t <= 9) {
-              const ans = t * 10 + u;
-              const sum = t + u;
-              templates.push({
-                sig: `c4:dig:${ans}`,
-                riddle: `I am a two-digit number. My digits add up to ${sum}, and my tens digit is ${k} times my units digit. What number am I?`,
-                answer: ans,
-                hints: [
-                  `Let the units digit be a small number so ${k} times it stays a single digit.`,
-                  `The two digits sum to ${sum} with tens = ${k} × units (${t} and ${u}).`
-                ]
-              });
-            }
+        // Reversed digits riddle: 10t + u - (10u + t) = 9*(t - u)
+        for (let t = 4; t <= 9; t++) {
+          for (let u = 1; u < t; u++) {
+            const diff = t - u;
+            if (diff < 2 || diff > 6) continue;
+            const ans = t * 10 + u;
+            const sum = t + u;
+            templates.push({
+              sig: `c4:rev:${ans}`,
+              riddle: `A two-digit number has digits that add up to ${sum}. When its digits are reversed, the new number is ${9 * diff} smaller. What is the original number?`,
+              answer: ans,
+              hints: [
+                `The difference between a 2-digit number and its reverse is 9 × (tens − units).`,
+                `tens + units = ${sum} and tens − units = ${diff}, so the digits are ${t} and ${u}.`
+              ]
+            });
           }
         }
 
-        for (let small = 4; small <= 18; small++) {
-          const diff = randInt(3, 10);
+        // System of two numbers: sum and 2*large - small = k
+        for (let small = 5; small <= 15; small++) {
+          const diff = randInt(4, 12);
           const large = small + diff;
           const sum = small + large;
+          const total2 = 2 * large - small;
           templates.push({
-            sig: `c4:sumdiff:${large}:${diff}`,
-            riddle: `Two numbers add up to ${sum}, and their difference is ${diff}. Enter the larger of the two numbers.`,
+            sig: `c4:sys:${large}:${small}`,
+            riddle: `Two numbers add up to ${sum}. Twice the larger number minus the smaller number equals ${total2}. Enter the larger number.`,
             answer: large,
             hints: [
-              'If you add the sum and the difference together, you get twice the larger number.',
-              `(${sum} + ${diff}) ÷ 2 gives the larger number.`
+              'Add the two equations together—the smaller number cancels out!',
+              `3 × (larger) = ${sum} + ${total2} = ${sum + total2}.`
             ]
           });
         }
 
-        for (let age = 6; age <= 14; age++) {
-          const mult = 2;
-          const years = age * (mult - 1);
+        // Future age multiple riddle: in Y years, age will be 3x current age (wait 2Y/2)
+        for (let age = 7; age <= 16; age++) {
+          const offset = randInt(2, 5);
+          const futureYears = age * 2 + offset * 3;
+          const ans = age;
           templates.push({
-            sig: `c4:age:${age}:${years}`,
-            riddle: `In ${years} years, a young codebreaker will be twice as old as they are today. How old are they now?`,
-            answer: age,
+            sig: `c4:age3:${ans}:${offset}`,
+            riddle: `In ${futureYears} years, an architect will be 3 times as old as they were ${offset} years ago. How old are they today?`,
+            answer: ans,
             hints: [
-              'Being twice as old in Y years means gaining Y more years equal to your current age.',
-              `The current age equals the number of years (${years}) divided by (2 − 1).`
+              `Set up: A + ${futureYears} = 3 × (A − ${offset}).`,
+              `Expanding gives 2A = ${futureYears + 3 * offset}, so divide by 2.`
             ]
           });
         }
@@ -1194,7 +1129,6 @@
         return {
           chamberIndex: 3,
           title: '4. THE LOGIC CHAMBER',
-          narrative: 'A quiet stone chamber echoes with a single riddle of deduction.',
           instruction: 'Solve the logical puzzle and enter the resulting number.',
           unlockMessage: 'FOURTH LOCK BROKEN!',
           kind: 'logic',
@@ -1206,32 +1140,39 @@
 
       function generateChamber5(seenSet) {
         for (let attempt = 0; attempt < 80; attempt++) {
-          const s0 = randInt(3, 11);
-          const step = randInt(2, 6);
-          const seq = [s0, s0 + step, s0 + 2 * step, s0 + 3 * step];
-          const nextVal = s0 + 4 * step;
-          const mult = randInt(2, 4);
-          const bonus = randInt(1, 9);
-          const code = nextVal * mult + bonus;
+          const s0 = randInt(4, 13);
+          const d0 = randInt(2, 5);
+          const stepInc = randInt(1, 3);
+          let cur = s0;
+          let diff = d0;
+          const seq = [cur];
+          for (let i = 1; i < 4; i++) {
+            cur += diff;
+            seq.push(cur);
+            diff += stepInc;
+          }
+          const nextVal = cur + diff;
+          const mult = randInt(2, 5);
+          const sub = randInt(3, 15);
+          const code = nextVal * mult - sub;
 
-          if (code < 10 || code > 9999) continue;
-          const sig = `c5:${seq.join(',')}:${mult}:${bonus}`;
+          if (code < 15 || code > 9999) continue;
+          const sig = `c5:${seq.join(',')}:${mult}:${sub}`;
           if (seenSet.has(sig)) continue;
 
           return {
             chamberIndex: 4,
             title: '5. THE FINAL CODE',
-            narrative: 'THE FINAL VAULT IS WAITING. Heavy golden bolts hum before you.',
-            instruction: `Find the next number in ${seq.join(', ')}, multiply it by ${mult}, then add ${bonus} to crack the final code.`,
+            instruction: `Find the next number in ${seq.join(', ')}, multiply it by ${mult}, then subtract ${sub} to crack the final code.`,
             unlockMessage: 'FINAL LOCK BROKEN!',
             kind: 'final',
             sequence: seq,
             mult,
-            bonus,
+            sub,
             answer: code,
             hints: [
-              `First find the 5th term of ${seq.join(', ')} (it increases by +${step} each time).`,
-              `The next sequence term is ${nextVal}; calculate (${nextVal} × ${mult}) + ${bonus}.`
+              `Look at the gaps between ${seq.join(', ')}—each gap increases by +${stepInc}.`,
+              `The next term is ${nextVal}; calculate (${nextVal} × ${mult}) − ${sub}.`
             ]
           };
         }
@@ -1239,15 +1180,14 @@
         return {
           chamberIndex: 4,
           title: '5. THE FINAL CODE',
-          narrative: 'THE FINAL VAULT IS WAITING. Heavy golden bolts hum before you.',
-          instruction: 'Find the next number in 4, 8, 12, 16, multiply it by 3, then add 5 to crack the final code.',
+          instruction: 'Find the next number in 5, 8, 13, 20, multiply it by 4, then subtract 9 to crack the final code.',
           unlockMessage: 'FINAL LOCK BROKEN!',
           kind: 'final',
-          sequence: [4, 8, 12, 16],
-          mult: 3,
-          bonus: 5,
-          answer: 65,
-          hints: ['The sequence adds 4 each time, making the next number 20.', '20 × 3 + 5 = 65.']
+          sequence: [5, 8, 13, 20],
+          mult: 4,
+          sub: 9,
+          answer: 107,
+          hints: ['The gaps go +3, +5, +7, so the next gap is +9 (next term is 29).', '29 × 4 − 9 = 107.']
         };
       }
 
@@ -1304,14 +1244,13 @@
         state.isTransitioning = false;
       }
 
-      function refreshIntroStats() {
-        const best = getBestTimeSec();
-        document.getElementById('introBestTime').textContent = best !== null ? `${best.toFixed(1)}s` : '—';
-        document.getElementById('introBestRuns').textContent = String(getCompletedRuns());
-      }
-
       function setBanner(text, type = 'normal') {
         const el = document.getElementById('messageBanner');
+        if (!text) {
+          el.textContent = '';
+          el.className = 'message-banner hidden';
+          return;
+        }
         el.textContent = text;
         el.className = 'message-banner';
         if (type === 'denied') el.classList.add('denied');
@@ -1343,10 +1282,7 @@
         const ch = state.chambers[state.currentIdx];
         if (!ch) return;
 
-        document.getElementById('hudAttempts').textContent = String(state.attempts);
-        document.getElementById('hudHints').textContent = String(state.hintsUsed);
         document.getElementById('chamberTitle').textContent = ch.title;
-        document.getElementById('chamberNarrative').textContent = ch.narrative;
         document.getElementById('chamberInstruction').textContent = ch.instruction;
 
         const card = document.getElementById('vaultChamberCard');
@@ -1404,7 +1340,7 @@
 
         renderCodeDigits();
         renderLocksIndicator();
-        setBanner('Enter your code using the keypad below.');
+        setBanner('');
       }
 
       function renderCodeDigits() {
@@ -1449,7 +1385,6 @@
         }
 
         state.attempts++;
-        document.getElementById('hudAttempts').textContent = String(state.attempts);
 
         const entered = Number(state.codeBuffer);
         if (entered === ch.answer) {
@@ -1494,7 +1429,6 @@
         if (state.hintLevel < ch.hints.length) {
           state.hintLevel++;
           state.hintsUsed++;
-          document.getElementById('hudHints').textContent = String(state.hintsUsed);
         }
 
         const idx = Math.min(state.hintLevel - 1, ch.hints.length - 1);
@@ -1519,7 +1453,6 @@
         document.getElementById('finalHintsVal').textContent = String(state.hintsUsed);
         document.getElementById('finalAchievementVal').textContent = achievement;
 
-        refreshIntroStats();
         showScreen('complete');
       }
 
@@ -1547,7 +1480,6 @@
 
       document.getElementById('btnBackHome').addEventListener('click', () => {
         clearTransitionTimer();
-        refreshIntroStats();
         showScreen('intro');
       });
 
@@ -1576,8 +1508,6 @@
           submitCode();
         }
       });
-
-      refreshIntroStats();
     })();
   </script>
 </body>
