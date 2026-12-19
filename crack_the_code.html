@@ -252,28 +252,16 @@
       font-weight: 600;
       color: var(--text);
       max-width: 480px;
-      margin: 0 auto 14px;
+      margin: 0 auto 18px;
     }
 
-    .best-pill {
-      display: inline-block;
-      background: var(--yellow-soft);
-      border: 1.5px solid #F6DC87;
-      color: #7D5600;
-      font-size: 0.82rem;
-      font-weight: 800;
-      padding: 5px 14px;
-      border-radius: 99px;
-      margin-bottom: 14px;
-    }
-
-    /* Main Game Header & HUD */
+    /* Main Game Header */
     .game-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
 
@@ -290,36 +278,6 @@
     .header-actions {
       display: flex;
       gap: 6px;
-    }
-
-    .hud-strip {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .hud-cell {
-      background: #F6F8FF;
-      border: 1.5px solid #E1E7F8;
-      border-radius: 13px;
-      padding: 7px 5px;
-      text-align: center;
-    }
-
-    .hud-label {
-      font-size: 0.64rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }
-
-    .hud-val {
-      font-size: 1rem;
-      font-weight: 900;
-      color: var(--text);
-      margin-top: 1px;
     }
 
     .round-progress-bar {
@@ -524,6 +482,10 @@
       text-align: center;
     }
 
+    .feedback-msg.hidden {
+      display: none;
+    }
+
     .feedback-msg.error {
       background: var(--coral-soft);
       border-color: #F7BDC5;
@@ -632,9 +594,6 @@
         padding: 18px 12px;
         border-radius: 20px;
       }
-      .hud-strip {
-        grid-template-columns: repeat(3, 1fr);
-      }
       .builder-actions {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -676,10 +635,6 @@
         Four numbers. One target. Use your mathematical creativity to find the answer!
       </p>
 
-      <div class="best-pill">
-        Best Score: <span id="welcomeBestScore">0</span>
-      </div>
-
       <button type="button" class="btn btn-primary btn-block" id="btnPlayNow">
         PLAY NOW
       </button>
@@ -692,29 +647,6 @@
         <div class="header-actions">
           <button type="button" class="btn btn-secondary btn-sm" id="btnRestartSession">RESTART</button>
           <button type="button" class="btn btn-coral btn-sm" id="btnFinishGame">FINISH</button>
-        </div>
-      </div>
-
-      <div class="hud-strip">
-        <div class="hud-cell">
-          <div class="hud-label">Score</div>
-          <div class="hud-val" id="hudScore">0</div>
-        </div>
-        <div class="hud-cell">
-          <div class="hud-label">Solved</div>
-          <div class="hud-val" id="hudSolved">0</div>
-        </div>
-        <div class="hud-cell">
-          <div class="hud-label">Streak</div>
-          <div class="hud-val" id="hudStreak">0</div>
-        </div>
-        <div class="hud-cell">
-          <div class="hud-label">Hints</div>
-          <div class="hud-val" id="hudHints">0</div>
-        </div>
-        <div class="hud-cell">
-          <div class="hud-label">Best</div>
-          <div class="hud-val" id="hudBest">0</div>
         </div>
       </div>
 
@@ -749,9 +681,7 @@
         <div class="success-sub" id="successDetail"></div>
       </div>
 
-      <div class="feedback-msg" id="feedbackMsg" role="status" aria-live="polite">
-        Follow standard order of operations (× and ÷ before + and −).
-      </div>
+      <div class="feedback-msg hidden" id="feedbackMsg" role="status" aria-live="polite"></div>
 
       <div class="builder-actions">
         <button type="button" class="btn btn-secondary" id="btnUndo">UNDO</button>
@@ -818,10 +748,6 @@
           <div class="stat-val" id="resScore">0</div>
         </div>
         <div class="stat-box">
-          <div class="stat-label">Highest Streak</div>
-          <div class="stat-val" id="resStreak">0</div>
-        </div>
-        <div class="stat-box">
           <div class="stat-label">Average Solving Time</div>
           <div class="stat-val" id="resAvgTime">0.0s</div>
         </div>
@@ -829,7 +755,7 @@
           <div class="stat-label">Accuracy</div>
           <div class="stat-val" id="resAccuracy">0%</div>
         </div>
-        <div class="stat-box">
+        <div class="stat-box" style="grid-column: 1 / -1;">
           <div class="stat-label">Best Score</div>
           <div class="stat-val" id="resBest">0</div>
         </div>
@@ -896,12 +822,6 @@
         return frac.n === BigInt(targetInt);
       }
 
-      /**
-       * Evaluates an expression sequence of tokens:
-       * [ { type: 'num', value: n, tileIdx: i }, { type: 'op', op: '+'|'-'|'*'|'/' }, ... ]
-       * Enforces strict alternating structure: 4 numbers and 3 operators, no parentheses.
-       * Respects operator precedence: * and / before + and -.
-       */
       function evaluateTokens(tokens) {
         if (!Array.isArray(tokens) || tokens.length !== 7) {
           return { ok: false, reason: 'Use all 4 numbers and 3 operators.' };
@@ -959,7 +879,7 @@
       }
 
       /* =====================================================================
-       * 2. SOLVER & GRADUAL EASY -> MEDIUM PUZZLE GENERATOR
+       * 2. SOLVER & +20% DIFFICULTY PUZZLE GENERATOR
        * =================================================================== */
       const OPS_LIST = ['+', '-', '*', '/'];
 
@@ -997,9 +917,6 @@
         return out;
       }
 
-      /**
-       * Finds one valid bracketless 4-number, 3-operator expression matching target.
-       */
       function solveBracketless(numbers, target, allowedOps = OPS_LIST) {
         const numPerms = permuteArray(numbers);
         for (const p of numPerms) {
@@ -1039,18 +956,18 @@
       }
 
       /**
-       * Smooth progression across rounds:
-       * round 1-2: easy (1..9, mostly +,-,* , small targets)
-       * round 3-4: transition (2..12, all 4 ops, moderate targets)
-       * round 5+:  medium (2..15, all 4 ops including clean division, richer targets)
+       * Progression scaled up by ~20% across every round:
+       * round 1: 2..11, all 4 ops unlocked, targets 8..34
+       * round 3+: 2..15+, wider targets up to 90
+       * round 6+: 3..18, targets 24..90
        */
       function getProgressionProfile(roundNum) {
         const t = Math.min(1, Math.max(0, (roundNum - 1) / 5));
-        const minNum = t < 0.35 ? 1 : 2;
-        const maxNum = Math.round(9 + t * 6); // 9 -> 15
-        const targetMin = Math.round(6 + t * 14); // 6 -> 20
-        const targetMax = Math.round(28 + t * 47); // 28 -> 75
-        const allowedOps = t < 0.25 ? ['+', '-', '*'] : ['+', '-', '*', '/'];
+        const minNum = t < 0.35 ? 2 : 3;
+        const maxNum = Math.round(11 + t * 7); // 11 -> 18 (+20% over 9 -> 15)
+        const targetMin = Math.round(8 + t * 16); // 8 -> 24
+        const targetMax = Math.round(34 + t * 56); // 34 -> 90 (+20% over 28 -> 75)
+        const allowedOps = ['+', '-', '*', '/']; // all 4 operators from round 1
         return { minNum, maxNum, targetMin, targetMax, allowedOps, t };
       }
 
@@ -1063,7 +980,6 @@
           ? `Try using ${uniqueOps[0]} across the numbers to build toward ${puzzle.target}.`
           : `Combine ${uniqueOps.slice(0, 2).join(' and ')} carefully—remember × and ÷ happen before + and −.`;
 
-        // Find a multiplication or division pair in the verified solution if present
         let h2 = `Start with ${sol[0].value} ${formatOpSymbol(sol[1].op)} ${sol[2].value} or group two numbers to get close to ${puzzle.target}.`;
         for (let i = 1; i < sol.length - 1; i += 2) {
           if (sol[i].op === '*' || sol[i].op === '/') {
@@ -1087,11 +1003,13 @@
             randInt(prof.minNum, prof.maxNum)
           ];
 
-          // Pick a target derived from a valid expression so puzzles stay genuinely solvable
           const basePerm = shuffleInPlace(nums.slice());
           const op1 = prof.allowedOps[randInt(0, prof.allowedOps.length - 1)];
           const op2 = prof.allowedOps[randInt(0, prof.allowedOps.length - 1)];
           const op3 = prof.allowedOps[randInt(0, prof.allowedOps.length - 1)];
+
+          // Require at least one * or / to maintain higher difficulty
+          if (![op1, op2, op3].some(o => o === '*' || o === '/')) continue;
 
           const sampleExpr = [
             { type: 'num', value: basePerm[0], tileIdx: 0 },
@@ -1128,20 +1046,20 @@
         }
 
         // Guaranteed fallback puzzle
-        const fallbackNums = shuffleInPlace([3, 5, 8, 10]);
-        const fallbackTarget = 24;
+        const fallbackNums = shuffleInPlace([3, 6, 8, 12]);
+        const fallbackTarget = 30;
         const fallbackSol = solveBracketless(fallbackNums, fallbackTarget, OPS_LIST) || [
-          { type: 'num', value: 8 },
+          { type: 'num', value: 6 },
           { type: 'op', op: '*' },
           { type: 'num', value: 3 },
           { type: 'op', op: '+' },
-          { type: 'num', value: 10 },
+          { type: 'num', value: 12 },
           { type: 'op', op: '-' },
-          { type: 'num', value: 10 }
+          { type: 'num', value: 8 }
         ];
         const fb = {
           id: `fb_${Date.now()}`,
-          sig: `3,5,8,10->24_${Math.random()}`,
+          sig: `3,6,8,12->30_${Math.random()}`,
           numbers: fallbackNums,
           target: fallbackTarget,
           solution: fallbackSol
@@ -1203,7 +1121,7 @@
         questionIndex: 0, // 0..4
         usedTileIndices: [],
         selectedTileIdx: null,
-        exprTokens: [], // alternating { type: 'num', value, tileIdx } and { type: 'op', op }
+        exprTokens: [],
         hintStage: 0, // 0..3
         score: 0,
         roundScore: 0,
@@ -1247,6 +1165,11 @@
 
       function setFeedback(msg, mode = 'normal') {
         const el = document.getElementById('feedbackMsg');
+        if (!msg) {
+          el.textContent = '';
+          el.className = 'feedback-msg hidden';
+          return;
+        }
         el.textContent = msg;
         el.className = 'feedback-msg';
         if (mode === 'error') el.classList.add('error');
@@ -1257,13 +1180,6 @@
        * 5. RENDERING PUZZLE & EXPRESSION BUILDER
        * =================================================================== */
       function updateHudAndCircles() {
-        document.getElementById('hudScore').textContent = state.score;
-        document.getElementById('hudSolved').textContent = state.totalSolved;
-        document.getElementById('hudStreak').textContent = state.streak;
-        document.getElementById('hudHints').textContent = state.hintsUsed;
-        document.getElementById('hudBest').textContent = state.bestScore;
-        document.getElementById('welcomeBestScore').textContent = state.bestScore;
-
         for (let i = 0; i < 5; i++) {
           const dot = document.getElementById(`progDot${i}`);
           dot.classList.remove('done', 'active');
@@ -1409,7 +1325,6 @@
         const puz = state.roundPuzzles[state.questionIndex];
         if (!puz) return;
 
-        // Verify all 4 distinct tile indices used
         const uniqueTiles = new Set(state.usedTileIndices);
         if (state.exprTokens.length !== 7 || uniqueTiles.size !== 4) {
           setFeedback('Use all 4 given numbers once with 3 operators before submitting.', 'error');
@@ -1503,7 +1418,7 @@
         state.questionStartMs = performance.now();
 
         renderPuzzleBoard();
-        setFeedback('Follow standard order of operations (× and ÷ before + and −).');
+        setFeedback('');
       }
 
       function startRound(roundNum) {
@@ -1576,11 +1491,9 @@
 
         document.getElementById('resSolved').textContent = state.totalSolved;
         document.getElementById('resScore').textContent = state.score;
-        document.getElementById('resStreak').textContent = state.bestStreak;
         document.getElementById('resAvgTime').textContent = `${avgSec}s`;
         document.getElementById('resAccuracy').textContent = `${getAccuracy()}%`;
         document.getElementById('resBest').textContent = state.bestScore;
-        document.getElementById('welcomeBestScore').textContent = state.bestScore;
 
         showScreen('results');
       }
@@ -1600,7 +1513,6 @@
 
       document.getElementById('btnBackHome').addEventListener('click', () => {
         clearAdvanceTimer();
-        document.getElementById('welcomeBestScore').textContent = state.bestScore;
         showScreen('welcome');
       });
 
@@ -1612,8 +1524,6 @@
       document.getElementById('btnClear').addEventListener('click', handleClear);
       document.getElementById('btnHint').addEventListener('click', handleHint);
       document.getElementById('btnSubmit').addEventListener('click', handleSubmit);
-
-      document.getElementById('welcomeBestScore').textContent = state.bestScore;
     })();
   </script>
 </body>
