@@ -171,12 +171,6 @@
       color: var(--purple);
     }
 
-    .streak-chip {
-      background: #FFF6D6;
-      border-color: #FFE082;
-      color: #875F00;
-    }
-
     .btn-mini {
       border: 1.5px solid #D6DCF7;
       background: #FFFFFF;
@@ -291,25 +285,7 @@
       font-size: 0.95rem;
       color: var(--muted);
       max-width: 480px;
-      margin: 0 auto 20px;
-    }
-
-    .best-strip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #F5F7FF;
-      border: 1.5px solid #DCE2F5;
-      border-radius: 99px;
-      padding: 7px 16px;
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 18px;
-    }
-
-    .best-strip span {
-      color: var(--purple);
+      margin: 0 auto 22px;
     }
 
     /* Buttons */
@@ -355,33 +331,23 @@
     }
 
     /* Screen 2: Preparation Countdown */
-    .prep-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 16px 0 20px;
-    }
-
-    .prep-stat-box {
+    .prep-level-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background: #F6F8FF;
       border: 1.5px solid #E1E7F8;
-      border-radius: 16px;
-      padding: 12px 8px;
-    }
-
-    .prep-stat-label {
-      font-size: 0.7rem;
+      border-radius: 99px;
+      padding: 6px 16px;
+      margin: 14px 0 16px;
+      font-size: 0.85rem;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
       color: var(--muted);
     }
 
-    .prep-stat-val {
-      font-size: 1.25rem;
-      font-weight: 900;
+    .prep-level-pill strong {
       color: var(--purple);
-      margin-top: 2px;
+      font-size: 1rem;
     }
 
     .countdown-circle {
@@ -507,14 +473,11 @@
     }
 
     /* Screen 4: Player Input & Keypad */
-    .input-status-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.84rem;
-      font-weight: 800;
+    .input-subtitle {
+      font-size: 0.88rem;
+      font-weight: 700;
       color: var(--muted);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .slots-box {
@@ -810,10 +773,6 @@
         Start with a gentle sequence and watch it grow longer and faster with every level you clear. Enter the digits back in exact order.
       </p>
 
-      <div class="best-strip">
-        Personal Best: <span id="welcomeBestScore">0</span>
-      </div>
-
       <button type="button" class="btn btn-primary btn-block" id="btnStartChallenge">
         START CHALLENGE
       </button>
@@ -826,19 +785,8 @@
         Get ready to test your memory!
       </h2>
 
-      <div class="prep-stats">
-        <div class="prep-stat-box">
-          <div class="prep-stat-label">Level</div>
-          <div class="prep-stat-val" id="prepLevel">1</div>
-        </div>
-        <div class="prep-stat-box">
-          <div class="prep-stat-label">Current Score</div>
-          <div class="prep-stat-val" id="prepScore">0</div>
-        </div>
-        <div class="prep-stat-box">
-          <div class="prep-stat-label">Personal Best</div>
-          <div class="prep-stat-val" id="prepBest">0</div>
-        </div>
+      <div class="prep-level-pill">
+        Level <strong id="prepLevel">1</strong>
       </div>
 
       <div class="countdown-circle">
@@ -855,7 +803,6 @@
         <div class="hud-group">
           <span class="hud-chip">LVL <strong id="memLevel">1</strong></span>
           <span class="hud-chip">SCORE <strong id="memScore">0</strong></span>
-          <span class="hud-chip streak-chip">STREAK <strong id="memStreak">0</strong></span>
         </div>
         <button type="button" class="btn-mini" data-action="restart">RESTART</button>
       </div>
@@ -884,7 +831,6 @@
         <div class="hud-group">
           <span class="hud-chip">LVL <strong id="inLevel">1</strong></span>
           <span class="hud-chip">SCORE <strong id="inScore">0</strong></span>
-          <span class="hud-chip streak-chip">STREAK <strong id="inStreak">0</strong></span>
         </div>
         <button type="button" class="btn-mini" data-action="restart">RESTART</button>
       </div>
@@ -892,11 +838,7 @@
       <h2 style="font-size: clamp(1.35rem, 5vw, 1.75rem); font-weight: 900; margin-bottom: 4px;">
         Now reproduce the sequence!
       </h2>
-
-      <div class="input-status-row">
-        <span id="digitCountLabel">Entered: 0 of 4 digits</span>
-        <span id="targetDigitsBadge">Target: 4</span>
-      </div>
+      <p class="input-subtitle">Fill every slot in the exact order you saw.</p>
 
       <div class="slots-box" id="slotsBox" aria-label="Entered digits"></div>
 
@@ -926,7 +868,6 @@
         <div class="hud-group">
           <span class="hud-chip">LVL <strong id="valLevel">1</strong></span>
           <span class="hud-chip">SCORE <strong id="valScore">0</strong></span>
-          <span class="hud-chip streak-chip">STREAK <strong id="valStreak">0</strong></span>
         </div>
         <button type="button" class="btn-mini" data-action="restart">RESTART</button>
       </div>
@@ -1091,16 +1032,11 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      function refreshBestDisplay() {
-        document.getElementById('welcomeBestScore').textContent = state.bestScore;
-      }
-
       function updatePersonalBestIfNeeded() {
         if (state.score > state.bestScore) {
           state.bestScore = state.score;
           state.isNewPersonalBest = true;
           saveBestScore(state.bestScore);
-          refreshBestDisplay();
         }
       }
 
@@ -1116,7 +1052,6 @@
         return Math.max(GAME_CONFIG.minDurationMs, reduced);
       }
 
-      // Multiplier grows gradually as the player advances into higher levels
       function getLevelMultiplier(level) {
         return Number((1 + (level - 1) * 0.2).toFixed(1));
       }
@@ -1161,8 +1096,6 @@
         showScreen('prep');
 
         document.getElementById('prepLevel').textContent = state.level;
-        document.getElementById('prepScore').textContent = state.score;
-        document.getElementById('prepBest').textContent = state.bestScore;
 
         const countEl = document.getElementById('prepCountdownNum');
         let count = 3;
@@ -1200,7 +1133,6 @@
 
         document.getElementById('memLevel').textContent = state.level;
         document.getElementById('memScore').textContent = state.score;
-        document.getElementById('memStreak').textContent = state.streak;
         document.getElementById('memLengthLabel').textContent = `Memorize ${seqLen} Digits`;
         document.getElementById('memoryTip').textContent = MEMORY_TIPS[(state.level - 1) % MEMORY_TIPS.length];
 
@@ -1260,8 +1192,6 @@
 
         document.getElementById('inLevel').textContent = state.level;
         document.getElementById('inScore').textContent = state.score;
-        document.getElementById('inStreak').textContent = state.streak;
-        document.getElementById('targetDigitsBadge').textContent = `Target: ${targetLen}`;
 
         renderInputSlots(targetLen);
       }
@@ -1283,8 +1213,6 @@
           }
         }
 
-        document.getElementById('digitCountLabel').textContent =
-          `Entered: ${state.userInput.length} of ${targetLen} digits`;
         document.getElementById('btnSubmitSeq').disabled =
           state.userInput.length !== targetLen || state.isSubmitting;
       }
@@ -1357,13 +1285,12 @@
           updatePersonalBestIfNeeded();
 
           document.getElementById('valScore').textContent = state.score;
-          document.getElementById('valStreak').textContent = state.streak;
 
           banner.className = 'result-banner result-success';
           heading.textContent = 'PERFECT MEMORY!';
           detail.textContent = `Level ${state.level} cleared! Moving to Level ${state.level + 1}...`;
           pointsBadge.style.display = 'inline-block';
-          pointsBadge.textContent = `+${earned} PTS (Streak ${state.streak}x)`;
+          pointsBadge.textContent = `+${earned} PTS`;
 
           const nextBtn = document.createElement('button');
           nextBtn.type = 'button';
@@ -1387,7 +1314,6 @@
           updatePersonalBestIfNeeded();
 
           document.getElementById('valScore').textContent = state.score;
-          document.getElementById('valStreak').textContent = state.streak;
 
           banner.className = 'result-banner result-fail';
           heading.textContent = 'NOT QUITE!';
@@ -1457,7 +1383,6 @@
       document.getElementById('btnPlayAgain').addEventListener('click', startNewSession);
       document.getElementById('btnBackHome').addEventListener('click', () => {
         clearAllTimers();
-        refreshBestDisplay();
         showScreen('welcome');
       });
 
@@ -1479,8 +1404,6 @@
           }
         }
       });
-
-      refreshBestDisplay();
     })();
   </script>
 </body>
