@@ -7,27 +7,22 @@
   <title>TANGRAM – Navy Cartridge Edition</title>
   <style>
     :root {
-      /* Page Backdrop */
       --page-bg: #F2ECEC;
 
-      /* Dark Matte Charcoal Cartridge Shell */
       --shell-top: #414141;
       --shell-mid: #323232;
       --shell-bot: #262626;
       --shell-edge: #1B1B1B;
 
-      /* Deep Navy Screen */
       --screen-deep: #0B1936;
       --screen-mid: #102652;
       --screen-soft: #1B3B7A;
 
-      /* Warm Cream Text & Ice-Blue Strip */
       --cream: #F4F7FC;
       --cream-soft: #CBD9F5;
       --strip: #BFDBFE;
       --strip-text: #0B1936;
 
-      /* Accents */
       --blue: #60A5FA;
       --gold: #FBBF24;
       --mint: #34D399;
@@ -74,7 +69,6 @@
       z-index: 1;
     }
 
-    /* Matte Charcoal Game Cartridge Chassis */
     .cartridge {
       position: relative;
       background: linear-gradient(180deg, var(--shell-top) 0%, var(--shell-mid) 45%, var(--shell-bot) 100%);
@@ -88,7 +82,6 @@
         inset 0 -3px 8px rgba(0, 0, 0, 0.45);
     }
 
-    /* Side Grip Notches */
     .side-grips {
       position: absolute;
       top: 96px;
@@ -114,7 +107,6 @@
         0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
-    /* Top Header: Side Vents + Embossed Pill Nameplate */
     .cart-header {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -157,7 +149,6 @@
       user-select: none;
     }
 
-    /* Inner Screen Frame */
     .label-frame {
       border: 3px solid #161616;
       border-radius: 12px;
@@ -168,7 +159,6 @@
         0 2px 0 rgba(255, 255, 255, 0.08);
     }
 
-    /* Navy Display Area */
     .screen-stage {
       position: relative;
       min-height: 360px;
@@ -187,7 +177,6 @@
       z-index: 1;
     }
 
-    /* Bottom Strip */
     .bottom-strip {
       background: linear-gradient(180deg, #DBEAFE 0%, var(--strip) 100%);
       border-top: 2px solid #0B1936;
@@ -203,7 +192,6 @@
       text-transform: uppercase;
     }
 
-    /* Bottom Hardware Footer */
     .cart-footer {
       display: flex;
       align-items: center;
@@ -262,7 +250,6 @@
         1px 0 0 rgba(255, 255, 255, 0.1);
     }
 
-    /* Screens */
     .screen {
       display: none;
       width: 100%;
@@ -281,7 +268,7 @@
     .text-center { text-align: center; }
 
     .eyebrow {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.74rem;
       font-weight: 800;
       letter-spacing: 0.14em;
@@ -307,7 +294,6 @@
       margin: 0 auto 16px;
     }
 
-    /* 4-item Instruction Grid with Visible Numbers */
     .guide-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -336,9 +322,9 @@
       height: 30px;
       min-width: 30px;
       border-radius: 50%;
-      background: #BFDBFE;
-      color: #0B1936 !important;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--strip) !important;
+      color: var(--strip-text) !important;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-weight: 900;
       font-size: 0.95rem;
       line-height: 1;
@@ -346,7 +332,13 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      position: relative;
       z-index: 2;
+    }
+
+    .guide-num::before,
+    .guide-num::after {
+      content: none !important;
     }
 
     .guide-item strong {
@@ -363,7 +355,6 @@
       line-height: 1.4;
     }
 
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -372,7 +363,7 @@
       border-radius: 10px;
       padding: 12px 22px;
       min-height: 46px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.88rem;
       font-weight: 900;
       letter-spacing: 0.08em;
@@ -412,13 +403,12 @@
       justify-content: center;
     }
 
-    /* HUD */
     .hud-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-bottom: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     .hud-chip {
@@ -439,7 +429,6 @@
       margin-top: 2px;
     }
 
-    /* Game Layout */
     .game-layout {
       display: grid;
       grid-template-columns: 1fr;
@@ -533,7 +522,7 @@
       border: 1.5px solid rgba(191, 219, 254, 0.38);
       background: rgba(16, 38, 82, 0.85);
       color: var(--cream);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.78rem;
       font-weight: 800;
       cursor: pointer;
@@ -583,7 +572,7 @@
       border: 1.5px solid var(--strip);
       padding: 10px 18px;
       border-radius: 99px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.78rem;
       font-weight: 800;
       opacity: 0;
