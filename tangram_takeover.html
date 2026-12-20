@@ -256,15 +256,15 @@
 
     .pill-btn {
       min-height: 36px;
-      padding: 6px 12px;
+      padding: 6px 14px;
       border-radius: 8px;
       border: 1.5px solid rgba(191, 219, 254, 0.42);
-      background: rgba(7, 16, 36, 0.6);
+      background: rgba(7, 16, 36, 0.65);
       color: var(--strip);
       font-family: var(--mono);
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       cursor: pointer;
       white-space: nowrap;
       transition: border-color 0.15s, background 0.15s, color 0.15s;
@@ -395,26 +395,24 @@
     }
 
     .guide-num {
-      width: 28px;
-      height: 28px;
-      min-width: 28px;
+      width: 30px;
+      height: 30px;
+      min-width: 30px;
       border-radius: 50%;
       background: var(--strip);
       color: var(--screen-deep);
       font-family: var(--mono);
       font-weight: 900;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       line-height: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      position: relative;
-      z-index: 2;
     }
 
-    .guide-item strong { display: block; font-size: 0.86rem; margin-bottom: 2px; color: var(--cream); }
-    .guide-item span { font-size: 0.78rem; color: var(--cream-soft); line-height: 1.4; }
+    .guide-item strong { display: block; font-size: 0.88rem; margin-bottom: 2px; color: var(--cream); }
+    .guide-item span { font-size: 0.8rem; color: var(--cream-soft); line-height: 1.4; }
     .guide-item span strong { display: inline; font-size: inherit; margin-bottom: 0; color: var(--gold); }
 
     .hud {
@@ -671,7 +669,7 @@
         <div class="cart-stage">
           <div class="top-bar">
             <button type="button" class="pill-btn" id="btnHome">HOME</button>
-            <button type="button" class="pill-btn" id="btnLevelsTop" style="display:none;">LEVELS</button>
+            <button type="button" class="pill-btn" id="btnLevelsTop">CHOOSE LEVEL</button>
           </div>
 
           <!-- WELCOME SCREEN -->
@@ -725,7 +723,7 @@
           <section class="screen" id="screenLevels">
             <div class="center" style="margin: auto 0;">
               <div class="eyebrow">6 Silhouettes</div>
-              <h2 class="hero-title" style="font-size:1.75rem;">Select a Challenge</h2>
+              <h2 class="hero-title" style="font-size:1.75rem;">Choose Level</h2>
               <p class="lead" id="levelsSummary">Your best star ratings are saved automatically.</p>
               <div class="levels-grid" id="levelsGrid"></div>
               <div class="btn-row">
@@ -785,7 +783,7 @@
                 <div class="tip-box">
                   <strong>Touch tip:</strong> Dragging lifts the piece above your thumb. Tap a selected piece to rotate it 45°.
                 </div>
-                <button type="button" class="btn btn-secondary" id="btnLevelsGame" style="width:100%;">LEVEL SELECT</button>
+                <button type="button" class="btn btn-secondary" id="btnLevelsGame" style="width:100%;">CHOOSE LEVEL</button>
               </aside>
             </div>
           </section>
@@ -800,7 +798,7 @@
               <div class="btn-row">
                 <button type="button" class="btn btn-mint" id="btnNext">NEXT PUZZLE</button>
                 <button type="button" class="btn btn-secondary" id="btnReplay">REPLAY</button>
-                <button type="button" class="btn btn-secondary" id="btnWinLevels">LEVELS</button>
+                <button type="button" class="btn btn-secondary" id="btnWinLevels">CHOOSE LEVEL</button>
               </div>
             </div>
           </section>
@@ -944,7 +942,6 @@
         game: document.getElementById("screenGame"),
         win: document.getElementById("screenWin")
       },
-      btnLevelsTop: document.getElementById("btnLevelsTop"),
       boardSvg: document.getElementById("boardSvg"),
       layerGhost: document.getElementById("layerGhost"),
       layerPieces: document.getElementById("layerPieces"),
@@ -963,7 +960,6 @@
     function showScreen(name) {
       Object.values(els.screens).forEach(s => s.classList.remove("active"));
       els.screens[name].classList.add("active");
-      els.btnLevelsTop.style.display = name === "game" ? "inline-flex" : "none";
     }
 
     let toastTimer = null;
