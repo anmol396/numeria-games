@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MEMORIX – Soft Pink Cartridge Edition</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F2ECEC" />
+  <title>StickIt — One Line Draw</title>
   <style>
     :root {
-      /* Page Backdrop */
+      /* Page Backdrop (matches cartridge series) */
       --page-bg: #F2ECEC;
 
       /* Dark Matte Charcoal Cartridge Shell */
@@ -15,40 +17,37 @@
       --shell-bot: #262626;
       --shell-edge: #1B1B1B;
 
-      /* Soft Muted Pink Screen (no purple, no neon) */
-      --screen-deep: #2B1A1E;
-      --screen-mid: #4A2C34;
-      --screen-soft: #6E434E;
+      /* Unique StickIt Palette: Deep Forest / Olive-Slate Screen */
+      --screen-deep: #132220;
+      --screen-mid: #1F3A36;
+      --screen-soft: #2E5650;
 
-      /* Warm Cream Text & Dusty Blush Strip */
-      --cream: #FAF3EC;
-      --cream-soft: #EEDFD6;
-      --blush: #E8C0C8;
-      --blush-dark: #C996A0;
-      --strip-text: #2B1A1E;
+      /* Warm Cream Text & Sage Bottom Strip */
+      --cream: #F7F4EC;
+      --cream-soft: #E5DFD0;
+      --strip-bg: #CFE0D5;
+      --strip-text: #132220;
 
-      /* Tactile Accents */
-      --rose-btn: #D4909C;
-      --rose-btn-dark: #9E5C68;
-      --danger: #F08A95;
+      /* Accents */
+      --accent: #E89A3C;
+      --accent-2: #58C4A8;
+      --danger: #E06D53;
 
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
-      min-height: 100%;
-      overflow-x: hidden;
-    }
-
-    body {
-      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
       background-color: var(--page-bg);
       background-image:
         radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 0),
@@ -56,23 +55,19 @@
       background-size: 18px 18px;
       background-position: 0 0, 9px 9px;
       color: var(--cream);
-      min-height: 100dvh;
+      font-family: var(--font);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: max(18px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
-      line-height: 1.45;
+      padding: max(14px, env(safe-area-inset-top)) 12px max(22px, env(safe-area-inset-bottom));
     }
 
     .app-shell {
       width: 100%;
-      max-width: 600px;
-      position: relative;
-      z-index: 1;
+      max-width: 780px;
     }
 
-    /* Matte Charcoal Game Cartridge Chassis */
+    /* Matte Charcoal Cartridge Chassis */
     .cartridge {
       position: relative;
       background: linear-gradient(180deg, var(--shell-top) 0%, var(--shell-mid) 45%, var(--shell-bot) 100%);
@@ -86,7 +81,6 @@
         inset 0 -3px 8px rgba(0, 0, 0, 0.45);
     }
 
-    /* Side Grip Notches */
     .side-grips {
       position: absolute;
       top: 96px;
@@ -97,6 +91,7 @@
       justify-content: space-between;
       pointer-events: none;
     }
+
     .side-grips.left { left: 10px; }
     .side-grips.right { right: 10px; }
 
@@ -111,7 +106,6 @@
         0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
-    /* Top Header: Side Vents + Embossed Pill Nameplate */
     .cart-header {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -154,7 +148,6 @@
       user-select: none;
     }
 
-    /* Inner Screen Frame */
     .label-frame {
       border: 3px solid #161616;
       border-radius: 12px;
@@ -165,42 +158,29 @@
         0 2px 0 rgba(255, 255, 255, 0.08);
     }
 
-    /* Calm Muted Pink Display Area */
-    .pink-stage {
-      position: relative;
-      min-height: 350px;
-      padding: 24px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+    .screen-stage {
+      padding: 20px 18px;
       background:
-        radial-gradient(ellipse at 70% 28%, var(--screen-soft) 0%, var(--screen-mid) 46%, var(--screen-deep) 88%),
+        radial-gradient(ellipse at 72% 24%, var(--screen-soft) 0%, var(--screen-mid) 50%, var(--screen-deep) 92%),
         var(--screen-deep);
-      overflow: hidden;
     }
 
-    .pink-stage > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Dusty Blush Bottom Strip */
-    .blush-strip {
-      background: linear-gradient(180deg, #EFCDD4 0%, var(--blush) 100%);
-      border-top: 2px solid #241318;
+    .bottom-strip {
+      background: linear-gradient(180deg, #DCEAE1 0%, var(--strip-bg) 100%);
+      border-top: 2px solid #142220;
       color: var(--strip-text);
       padding: 10px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      gap: 10px;
+      font-family: var(--mono);
       font-size: 0.84rem;
-      font-weight: 800;
+      font-weight: 900;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
-    /* Bottom Hardware Footer */
     .cart-footer {
       display: flex;
       align-items: center;
@@ -219,6 +199,7 @@
         0 1px 0 rgba(255, 255, 255, 0.14);
       position: relative;
     }
+
     .screw::before,
     .screw::after {
       content: "";
@@ -228,11 +209,13 @@
       top: 50%;
       left: 50%;
     }
+
     .screw::before {
       width: 9px;
       height: 2px;
       transform: translate(-50%, -50%) rotate(-32deg);
     }
+
     .screw::after {
       width: 2px;
       height: 9px;
@@ -256,1344 +239,799 @@
         1px 0 0 rgba(255, 255, 255, 0.1);
     }
 
-    /* Screens */
     .screen {
       display: none;
-      width: 100%;
+      animation: fadeIn 0.24s var(--ease);
     }
 
-    .screen.active {
-      display: block;
-      animation: screenIn 0.28s var(--ease) forwards;
-    }
+    .screen.active { display: block; }
 
-    @keyframes screenIn {
+    @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .text-center { text-align: center; }
+    .center { text-align: center; }
 
-    /* Typography */
     .eyebrow {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: var(--mono);
       font-size: 0.74rem;
       font-weight: 800;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
+      color: var(--accent-2);
       text-transform: uppercase;
-      color: var(--blush);
       margin-bottom: 6px;
     }
 
-    .game-title {
-      font-size: clamp(2.5rem, 8.5vw, 3.6rem);
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(2.4rem, 8vw, 3.3rem);
       font-weight: 900;
-      line-height: 0.96;
-      letter-spacing: 0.02em;
-      color: var(--cream);
-      text-transform: uppercase;
-      margin-bottom: 10px;
+      letter-spacing: 0.03em;
+      line-height: 0.98;
     }
 
-    .game-subtitle {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--cream-soft);
-      margin-bottom: 4px;
-    }
-
-    .game-hook {
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--blush);
-      margin-bottom: 18px;
-    }
-
-    .welcome-digits {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin: 0 auto 18px;
-      padding: 12px 22px;
-      border-radius: 12px;
-      background: rgba(29, 16, 20, 0.55);
-      border: 1.5px solid rgba(232, 192, 200, 0.35);
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 2.2rem;
-      font-weight: 900;
-      letter-spacing: 0.18em;
-      color: var(--cream);
-    }
-
-    .welcome-desc {
-      font-size: 0.88rem;
-      color: #EFE0E3;
-      max-width: 420px;
+    .lead {
       margin: 0 auto 16px;
+      max-width: 480px;
+      color: var(--cream-soft);
+      font-size: 0.94rem;
     }
 
-    .best-strip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(29, 16, 20, 0.6);
-      border: 1px solid rgba(232, 192, 200, 0.42);
-      border-radius: 99px;
-      padding: 6px 16px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--cream);
-      margin-bottom: 18px;
+    .rules-box {
+      background: rgba(10, 20, 18, 0.52);
+      border: 1.5px solid rgba(207, 224, 213, 0.25);
+      border-radius: 12px;
+      padding: 12px 14px;
+      max-width: 480px;
+      margin: 0 auto 18px;
+      text-align: left;
+      font-size: 0.88rem;
+      display: grid;
+      gap: 6px;
     }
 
-    /* HUD */
-    .hud-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: rgba(29, 16, 20, 0.52);
-      border: 1px solid rgba(232, 192, 200, 0.25);
+    .btn-primary {
+      width: 100%;
+      max-width: 480px;
+      min-height: 52px;
+      border: 2px solid #132220;
       border-radius: 10px;
-      padding: 8px 12px;
-      margin-bottom: 16px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      flex-wrap: wrap;
+      background: linear-gradient(180deg, #FBF8F1 0%, #E7E1D3 100%);
+      color: #132220;
+      font-family: var(--mono);
+      font-size: 0.98rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #0D1816;
     }
 
-    .hud-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+    .btn-primary:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #0D1816;
     }
 
-    .hud-chip {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: #E2C4CB;
+    .hud {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 8px;
+      align-items: stretch;
+      margin-bottom: 10px;
+      font-family: var(--mono);
     }
 
-    .hud-chip strong {
-      color: var(--cream);
-      font-size: 0.86rem;
+    .hud-box {
+      background: rgba(10, 20, 18, 0.55);
+      border: 1px solid rgba(207, 224, 213, 0.25);
+      border-radius: 8px;
+      padding: 7px 8px;
+      text-align: center;
     }
 
-    .streak-chip strong {
-      color: #FFD9B8;
-    }
-
-    .btn-mini {
-      background: rgba(232, 192, 200, 0.14);
-      border: 1px solid rgba(232, 192, 200, 0.4);
-      color: var(--cream);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.7rem;
+    .hud-k {
+      font-size: 0.65rem;
+      color: var(--accent-2);
+      text-transform: uppercase;
       font-weight: 800;
+    }
+
+    .hud-v {
+      font-size: 0.98rem;
+      font-weight: 900;
+    }
+
+    .btn-restart {
+      background: rgba(88, 196, 168, 0.14);
+      border: 1.5px solid rgba(207, 224, 213, 0.42);
+      color: var(--cream);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 900;
       letter-spacing: 0.08em;
-      padding: 4px 10px;
-      border-radius: 6px;
+      padding: 0 12px;
+      border-radius: 8px;
       cursor: pointer;
       transition: background-color 0.15s ease;
     }
 
-    .btn-mini:hover {
-      background: rgba(232, 192, 200, 0.28);
-    }
+    .btn-restart:hover { background: rgba(88, 196, 168, 0.28); }
+    .btn-restart:active { transform: translateY(1px); }
 
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border-radius: 10px;
-      padding: 13px 20px;
-      min-height: 48px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.92rem;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.15s ease;
-      touch-action: manipulation;
-      user-select: none;
-    }
-
-    .btn:active:not(:disabled) {
-      transform: translateY(3px);
-    }
-
-    .btn:disabled {
-      opacity: 0.42;
-      cursor: not-allowed;
-    }
-
-    .btn-block { width: 100%; }
-
-    .btn-primary {
-      background: linear-gradient(180deg, #FCF6F0 0%, #ECDAD2 100%);
-      color: #2B1A1E;
-      border: 2px solid #2B1A1E;
-      box-shadow: 0 4px 0 #1C0F12;
-    }
-    .btn-primary:active:not(:disabled) {
-      box-shadow: 0 1px 0 #1C0F12;
-    }
-
-    .btn-secondary {
-      background: rgba(29, 16, 20, 0.62);
-      color: var(--cream);
-      border: 2px solid rgba(232, 192, 200, 0.45);
-      box-shadow: 0 4px 0 #1C0F12;
-    }
-    .btn-secondary:active:not(:disabled) {
-      box-shadow: 0 1px 0 #1C0F12;
-    }
-
-    .btn-blush {
-      background: linear-gradient(180deg, #F0CFD6 0%, var(--blush) 100%);
-      color: #2B1A1E;
-      border: 2px solid #351D23;
-      box-shadow: 0 4px 0 #241318;
-    }
-    .btn-blush:active:not(:disabled) {
-      box-shadow: 0 1px 0 #241318;
-    }
-
-    /* Prep Screen */
-    .prep-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 16px 0 18px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    .prep-stat-box {
-      background: rgba(29, 16, 20, 0.52);
-      border: 1px solid rgba(232, 192, 200, 0.28);
-      border-radius: 10px;
-      padding: 10px 6px;
-    }
-
-    .prep-stat-label {
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--blush);
-    }
-
-    .prep-stat-val {
-      font-size: 1.3rem;
-      font-weight: 900;
-      color: var(--cream);
-      margin-top: 2px;
-    }
-
-    .countdown-circle {
-      width: 118px;
-      height: 118px;
-      margin: 8px auto 12px;
-      border-radius: 50%;
-      border: 4px solid var(--cream);
-      background: rgba(29, 16, 20, 0.52);
-      display: grid;
-      place-items: center;
-    }
-
-    .countdown-num {
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 3.6rem;
-      font-weight: 900;
-      color: var(--cream);
-      line-height: 1;
-      animation: countPop 0.72s var(--ease);
-    }
-
-    @keyframes countPop {
-      0% { transform: scale(0.4); opacity: 0; }
-      65% { transform: scale(1.12); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    /* Progress Bar */
-    .level-progress-wrap {
-      margin-bottom: 16px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    .level-progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--blush);
-      margin-bottom: 6px;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 10px;
-      background: rgba(29, 16, 20, 0.62);
-      border: 1px solid rgba(232, 192, 200, 0.28);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, var(--blush), var(--cream));
-      border-radius: 99px;
-      transition: width 0.08s linear;
-    }
-
-    /* Memorization Sequence */
-    .sequence-stage {
-      min-height: 148px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: rgba(29, 16, 20, 0.48);
-      border: 1.5px solid rgba(232, 192, 200, 0.3);
-      border-radius: 12px;
-      padding: 20px 14px;
-      margin-bottom: 14px;
-    }
-
-    .sequence-display {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .digit-tile {
-      min-width: 50px;
-      height: 62px;
-      padding: 0 10px;
-      border-radius: 10px;
-      background: #4E2F37;
-      border: 2px solid var(--blush);
-      box-shadow: -3px 4px 0 #1F1115;
-      display: grid;
-      place-items: center;
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: clamp(1.8rem, 6vw, 2.4rem);
-      font-weight: 900;
-      color: var(--cream);
-    }
-
-    .timer-readout {
-      margin-top: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--blush);
-    }
-
-    .tip-banner {
-      border-left: 3px solid var(--blush);
-      background: rgba(29, 16, 20, 0.42);
+    .status-bar {
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 800;
       padding: 8px 12px;
-      font-size: 0.78rem;
-      color: #EFE0E3;
-      text-align: left;
-      border-radius: 0 8px 8px 0;
-    }
-
-    /* Input & Keypad */
-    .input-status-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--blush);
-      margin-bottom: 10px;
-    }
-
-    .slots-box {
-      min-height: 68px;
-      background: rgba(29, 16, 20, 0.58);
-      border: 1.5px solid rgba(232, 192, 200, 0.32);
-      border-radius: 10px;
-      padding: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      margin-bottom: 14px;
-    }
-
-    .slot-dot {
-      width: 34px;
-      height: 42px;
-      border-radius: 7px;
-      background: #4E2F37;
-      border: 2px solid var(--cream);
+      border-radius: 8px;
+      background: rgba(10, 20, 18, 0.58);
+      border: 1px solid rgba(207, 224, 213, 0.28);
       color: var(--cream);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 1.2rem;
-      font-weight: 900;
-      display: grid;
-      place-items: center;
-      animation: slotPop 0.14s var(--ease);
-    }
-
-    .slot-empty {
-      width: 34px;
-      height: 42px;
-      border-radius: 7px;
-      border: 1.5px dashed rgba(232, 192, 200, 0.38);
-      display: grid;
-      place-items: center;
-    }
-
-    .slot-empty::after {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: rgba(232, 192, 200, 0.35);
-    }
-
-    @keyframes slotPop {
-      from { transform: scale(0.8); opacity: 0.4; }
-      to { transform: scale(1); opacity: 1; }
-    }
-
-    .keypad {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
       margin-bottom: 12px;
     }
 
-    .key-btn {
-      min-height: 46px;
-      border-radius: 8px;
-      border: 2px solid #241318;
-      background: linear-gradient(180deg, #633D47 0%, #4A2B33 100%);
-      color: var(--cream);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 1.22rem;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 3px 0 #1F1115;
-      transition: transform 0.06s ease, box-shadow 0.06s ease;
-      touch-action: manipulation;
-      user-select: none;
-    }
+    .status-bar.win { border-color: var(--accent-2); color: var(--accent-2); }
+    .status-bar.err { border-color: var(--danger); color: #FF9E8A; }
+    .status-bar.hint { border-color: var(--accent); color: #FFD18C; }
 
-    .key-btn:active,
-    .key-btn.pressed {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #1F1115;
-    }
-
-    .key-action {
-      font-size: 0.84rem;
-      background: linear-gradient(180deg, #754C57 0%, #58353F 100%);
-    }
-
-    .key-clear {
-      background: linear-gradient(180deg, var(--rose-btn) 0%, #B8727E 100%);
-      color: #FFFFFF;
-      border-color: #6B343E;
-      box-shadow: 0 3px 0 var(--rose-btn-dark);
-    }
-
-    /* Validation */
-    .result-banner {
+    .board-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 440px;
+      margin: 0 auto 12px;
       border-radius: 12px;
-      padding: 20px 16px;
-      margin-bottom: 16px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: #0F1B19;
+      border: 2px solid rgba(207, 224, 213, 0.35);
+      overflow: hidden;
+      touch-action: none;
     }
 
-    .result-success {
-      background: rgba(232, 192, 200, 0.14);
-      border: 2px solid var(--blush);
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
-    .result-fail {
-      background: rgba(240, 138, 149, 0.14);
-      border: 2px solid var(--danger);
-    }
-
-    .result-heading {
-      font-size: clamp(1.5rem, 5.5vw, 2rem);
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      color: var(--cream);
-      margin-bottom: 6px;
-    }
-
-    .result-fail .result-heading {
-      color: #FFB5BD;
-    }
-
-    .points-earned {
-      display: inline-block;
-      background: var(--cream);
-      color: #2B1A1E;
-      font-weight: 900;
-      font-size: 0.84rem;
-      padding: 5px 12px;
-      border-radius: 99px;
-      margin-top: 8px;
-    }
-
-    .compare-seq {
-      margin-top: 12px;
-      font-size: 0.84rem;
-      color: #EFE0E3;
-    }
-
-    .compare-seq code {
-      display: inline-block;
-      background: rgba(29, 16, 20, 0.8);
-      border: 1px solid rgba(232, 192, 200, 0.45);
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 1rem;
-      font-weight: 900;
-      color: var(--cream);
-      letter-spacing: 0.14em;
-      margin-top: 4px;
-    }
-
-    /* Summary */
-    .new-best-banner {
-      background: var(--cream);
-      color: #2B1A1E;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 900;
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      padding: 8px 12px;
-      border-radius: 8px;
-      margin-bottom: 14px;
-    }
-
-    .summary-hero-score {
-      background: rgba(29, 16, 20, 0.55);
-      border: 2px solid var(--blush);
-      border-radius: 12px;
-      padding: 18px 14px;
-      margin-bottom: 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    .summary-hero-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--blush);
-    }
-
-    .summary-hero-num {
-      font-size: clamp(2.4rem, 8vw, 3.2rem);
-      font-weight: 900;
-      line-height: 1.1;
-      color: var(--cream);
-      margin: 4px 0;
-    }
-
-    .summary-title-badge {
-      display: inline-block;
-      border: 1px solid var(--cream);
-      color: var(--cream);
-      font-size: 0.76rem;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 4px 12px;
-      border-radius: 99px;
-      margin-top: 4px;
-    }
-
-    .stats-grid {
+    .actions {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      margin-bottom: 16px;
-      text-align: left;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      max-width: 440px;
+      margin: 0 auto;
+      font-family: var(--mono);
     }
 
-    .stat-card {
-      background: rgba(29, 16, 20, 0.48);
-      border: 1px solid rgba(232, 192, 200, 0.28);
+    .act-btn {
+      min-height: 44px;
       border-radius: 8px;
-      padding: 10px 12px;
-    }
-
-    .stat-card-title {
-      font-size: 0.66rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--blush);
-    }
-
-    .stat-card-value {
-      font-size: 1.15rem;
-      font-weight: 900;
+      border: 1.5px solid rgba(207, 224, 213, 0.35);
+      background: rgba(10, 20, 18, 0.62);
       color: var(--cream);
-      margin-top: 2px;
+      font-weight: 900;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: opacity 0.15s ease, background-color 0.15s ease;
     }
 
-    .action-stack {
+    .act-btn.hint {
+      background: linear-gradient(180deg, #F5B85B 0%, var(--accent) 100%);
+      border-color: #132220;
+      color: #132220;
+    }
+
+    .act-btn.hint:disabled {
+      background: #3B3A33;
+      border-color: rgba(207, 224, 213, 0.25);
+      color: #C7BEB0;
+      opacity: 1;
+      cursor: not-allowed;
+    }
+
+    .act-btn.primary {
+      background: linear-gradient(180deg, #74D8BE 0%, var(--accent-2) 100%);
+      border-color: #132220;
+      color: #132220;
+    }
+
+    .act-btn.primary:disabled {
+      background: #2C4A45;
+      border-color: rgba(207, 224, 213, 0.35);
+      color: #CBE3DC;
+      opacity: 1;
+      cursor: not-allowed;
+    }
+
+    .scorecard {
       display: grid;
+      gap: 7px;
+      max-width: 480px;
+      margin: 14px auto;
+      text-align: left;
+      font-family: var(--mono);
+    }
+
+    .score-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
       gap: 10px;
+      align-items: center;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: rgba(10, 20, 18, 0.56);
+      border: 1px solid rgba(207, 224, 213, 0.25);
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .score-stars { color: var(--accent); letter-spacing: 2px; }
+    .score-pts { color: var(--accent-2); font-variant-numeric: tabular-nums; }
+
+    .score-total {
+      display: flex;
+      justify-content: space-between;
+      max-width: 480px;
+      margin: 0 auto 14px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      background: rgba(88, 196, 168, 0.16);
+      border: 1.5px solid var(--accent-2);
+      font-family: var(--mono);
+      font-weight: 900;
+    }
+
+    .clear-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 15, 14, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 999;
+    }
+
+    .clear-modal.open { display: flex; }
+
+    .clear-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--screen-mid);
+      border: 3px solid var(--strip-bg);
+      border-radius: 16px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .stars-row {
+      font-size: 2.5rem;
+      letter-spacing: 5px;
+      color: var(--accent);
+      margin: 6px 0;
+    }
+
+    .countdown-bar {
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+      margin: 12px 0 10px;
+    }
+
+    .countdown-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width linear;
+    }
+
+    .modal-skip {
+      border: none;
+      background: transparent;
+      color: var(--strip-bg);
+      font-family: var(--mono);
+      font-weight: 900;
+      text-decoration: underline;
+      cursor: pointer;
     }
 
     @media (max-width: 480px) {
-      .cartridge {
-        padding: 14px 18px 14px;
-        border-radius: 18px;
-      }
-      .side-grips {
-        display: none;
-      }
-      .nameplate {
-        padding: 5px 16px;
-        font-size: 0.9rem;
-      }
-      .pink-stage {
-        min-height: 310px;
-        padding: 18px 14px;
-      }
-      .blush-strip {
-        padding: 8px 12px;
-        font-size: 0.74rem;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
+      .cartridge { padding: 14px 16px 14px; border-radius: 18px; }
+      .side-grips { display: none; }
+      .nameplate { padding: 5px 16px; font-size: 0.88rem; }
+      .hud { grid-template-columns: 1fr 1fr 1fr; }
+      .btn-restart { grid-column: 1 / -1; min-height: 34px; }
+      .bottom-strip { padding: 8px 12px; font-size: 0.74rem; }
     }
   </style>
+  <link rel="stylesheet" href="shared/cartridge/game-shell.css" />
+  <script defer src="shared/cartridge/audio.js"></script>
+  <script defer src="shared/cartridge/game-shell.js" data-num="08" data-cat="Spatial Reasoning"></script>
 </head>
+
 <body>
   <main class="app-shell">
     <div class="cartridge">
-      <!-- Side Grip Notches -->
       <div class="side-grips left" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <div class="side-grips right" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
-      <!-- Embossed Header Nameplate -->
       <header class="cart-header">
         <div class="vent-lines" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="nameplate">MEMORIX</div>
+        <div class="nameplate">STICKIT</div>
         <div class="vent-lines" aria-hidden="true"><span></span><span></span><span></span></div>
       </header>
 
-      <!-- Recessed Screen Label Frame -->
       <div class="label-frame">
-        <div class="pink-stage">
-          <!-- SCREEN 1: WELCOME -->
-          <section id="screen-welcome" class="screen active text-center" aria-label="Welcome Screen">
-            <div class="eyebrow">Memory Recall Unit</div>
-            <h1 class="game-title">MEMORIX</h1>
-            <p class="game-subtitle">Train Your Brain. Challenge Your Memory.</p>
-            <p class="game-hook">How powerful is your memory?</p>
-
-            <div class="welcome-digits" aria-hidden="true">7 2 9 4</div>
-
-            <p class="welcome-desc">
-              Start with a 4-digit sequence and watch it grow longer and faster with every level you clear. Enter the digits back in exact order.
-            </p>
-
-            <div class="best-strip">
-              PERSONAL BEST: <span id="welcomeBestScore">0</span>
+        <div class="screen-stage">
+          <section class="screen active center" id="screenIntro">
+            <div class="eyebrow">One Line Draw Unit</div>
+            <h1>STICKIT</h1>
+            <p class="lead">Trace every line in one continuous stroke without lifting or repeating any edge.</p>
+            <div class="rules-box">
+              <div><strong>1. Single Stroke:</strong> Drag across dots without lifting.</div>
+              <div><strong>2. No Double Lines:</strong> Reuse dots if needed, never lines.</div>
+              <div><strong>3. Levels 1–5:</strong> Earn stars and points, then view your full scorecard.</div>
             </div>
-
-            <button type="button" class="btn btn-primary btn-block" id="btnStartChallenge">
-              START CHALLENGE
-            </button>
+            <button type="button" class="btn-primary" id="btnPlay">START CHALLENGE</button>
           </section>
 
-          <!-- SCREEN 2: PREPARATION -->
-          <section id="screen-prep" class="screen text-center" aria-label="Game Preparation">
-            <div class="eyebrow">Get Ready</div>
-            <h2 style="font-size: clamp(1.35rem, 5vw, 1.8rem); font-weight: 900; color: var(--cream);">
-              Get ready to test your memory!
-            </h2>
-
-            <div class="prep-stats">
-              <div class="prep-stat-box">
-                <div class="prep-stat-label">Level</div>
-                <div class="prep-stat-val" id="prepLevel">1</div>
+          <section class="screen" id="screenGame">
+            <div class="hud">
+              <div class="hud-box">
+                <div class="hud-k">Level</div>
+                <div class="hud-v" id="hudLevel">1 / 5</div>
               </div>
-              <div class="prep-stat-box">
-                <div class="prep-stat-label">Score</div>
-                <div class="prep-stat-val" id="prepScore">0</div>
+              <div class="hud-box">
+                <div class="hud-k">Score</div>
+                <div class="hud-v" id="hudScore">0</div>
               </div>
-              <div class="prep-stat-box">
-                <div class="prep-stat-label">Best</div>
-                <div class="prep-stat-val" id="prepBest">0</div>
+              <div class="hud-box">
+                <div class="hud-k">Lines</div>
+                <div class="hud-v" id="hudLines">0 / 0</div>
               </div>
+              <button type="button" class="btn-restart" id="btnRestart">RESTART</button>
             </div>
-
-            <div class="countdown-circle">
-              <span id="prepCountdownNum" class="countdown-num">3</span>
+            <div class="status-bar" id="statusBar">Drag from any dot to start</div>
+            <div class="board-wrap"><canvas id="board" width="520" height="520"></canvas></div>
+            <div class="actions">
+              <button type="button" class="act-btn" id="btnUndo">Undo</button>
+              <button type="button" class="act-btn hint" id="btnHint">Hint (3)</button>
+              <button type="button" class="act-btn" id="btnClear">Clear</button>
+              <button type="button" class="act-btn primary" id="btnNext" disabled>Next</button>
             </div>
-            <p style="font-family: ui-monospace, monospace; font-size: 0.78rem; color: var(--blush);">
-              Starting sequence automatically...
-            </p>
           </section>
 
-          <!-- SCREEN 3: NUMBER MEMORIZATION -->
-          <section id="screen-memorize" class="screen text-center" aria-label="Memorize Sequence">
-            <div class="hud-bar">
-              <div class="hud-group">
-                <span class="hud-chip">LVL <strong id="memLevel">1</strong></span>
-                <span class="hud-chip">SCORE <strong id="memScore">0</strong></span>
-                <span class="hud-chip streak-chip">STRK <strong id="memStreak">0</strong></span>
-              </div>
-              <button type="button" class="btn-mini" data-action="restart">RESTART</button>
-            </div>
-
-            <div class="level-progress-wrap">
-              <div class="level-progress-meta">
-                <span id="memLengthLabel">MEMORIZE 4 DIGITS</span>
-                <span id="memTimerText">3.6s</span>
-              </div>
-              <div class="progress-track">
-                <div class="progress-fill" id="memTimerBar"></div>
-              </div>
-            </div>
-
-            <div class="sequence-stage">
-              <div id="sequenceDisplay" class="sequence-display" aria-live="off"></div>
-              <div id="timerReadout" class="timer-readout">Watch closely...</div>
-            </div>
-
-            <div class="tip-banner" id="memoryTip"></div>
-          </section>
-
-          <!-- SCREEN 4: PLAYER INPUT -->
-          <section id="screen-input" class="screen text-center" aria-label="Reproduce Sequence">
-            <div class="hud-bar">
-              <div class="hud-group">
-                <span class="hud-chip">LVL <strong id="inLevel">1</strong></span>
-                <span class="hud-chip">SCORE <strong id="inScore">0</strong></span>
-                <span class="hud-chip streak-chip">STRK <strong id="inStreak">0</strong></span>
-              </div>
-              <button type="button" class="btn-mini" data-action="restart">RESTART</button>
-            </div>
-
-            <h2 style="font-size: clamp(1.2rem, 4.5vw, 1.55rem); font-weight: 900; color: var(--cream); margin-bottom: 6px; letter-spacing: 0.03em;">
-              Now reproduce the sequence!
-            </h2>
-
-            <div class="input-status-row">
-              <span id="digitCountLabel">Entered: 0 of 4 digits</span>
-              <span id="targetDigitsBadge">Target: 4</span>
-            </div>
-
-            <div class="slots-box" id="slotsBox" aria-label="Entered digits"></div>
-
-            <div class="keypad" role="group" aria-label="Numeric Keypad">
-              <button type="button" class="key-btn" data-digit="1">1</button>
-              <button type="button" class="key-btn" data-digit="2">2</button>
-              <button type="button" class="key-btn" data-digit="3">3</button>
-              <button type="button" class="key-btn" data-digit="4">4</button>
-              <button type="button" class="key-btn" data-digit="5">5</button>
-              <button type="button" class="key-btn" data-digit="6">6</button>
-              <button type="button" class="key-btn" data-digit="7">7</button>
-              <button type="button" class="key-btn" data-digit="8">8</button>
-              <button type="button" class="key-btn" data-digit="9">9</button>
-              <button type="button" class="key-btn key-action key-clear" id="btnClear">CLR</button>
-              <button type="button" class="key-btn" data-digit="0">0</button>
-              <button type="button" class="key-btn key-action" id="btnBackspace" aria-label="Backspace">⌫</button>
-            </div>
-
-            <button type="button" class="btn btn-primary btn-block" id="btnSubmitSeq" disabled>
-              SUBMIT SEQUENCE
-            </button>
-          </section>
-
-          <!-- SCREEN 5: VALIDATION -->
-          <section id="screen-validate" class="screen text-center" aria-label="Answer Validation">
-            <div class="hud-bar">
-              <div class="hud-group">
-                <span class="hud-chip">LVL <strong id="valLevel">1</strong></span>
-                <span class="hud-chip">SCORE <strong id="valScore">0</strong></span>
-                <span class="hud-chip streak-chip">STRK <strong id="valStreak">0</strong></span>
-              </div>
-              <button type="button" class="btn-mini" data-action="restart">RESTART</button>
-            </div>
-
-            <div id="resultBanner" class="result-banner">
-              <div id="resultHeading" class="result-heading">PERFECT MEMORY!</div>
-              <p id="resultDetail" style="font-size: 0.86rem; color: #EFE0E3;"></p>
-              <div id="pointsBadge" class="points-earned" style="display: none;"></div>
-              <div id="compareBox" class="compare-seq" style="display: none;"></div>
-            </div>
-
-            <div id="validateActions" class="action-stack"></div>
-          </section>
-
-          <!-- SCREEN 6: SUMMARY -->
-          <section id="screen-summary" class="screen text-center" aria-label="Game Results">
+          <section class="screen center" id="screenSummary">
             <div class="eyebrow">Session Complete</div>
-            <div id="newBestBanner" class="new-best-banner" style="display: none;">
-              NEW PERSONAL BEST RECORD!
+            <h1 style="font-size:2rem;">SCORECARD</h1>
+            <p class="lead">All 5 levels cleared — stars &amp; scores summary.</p>
+            <div class="scorecard" id="summaryRows"></div>
+            <div class="score-total">
+              <span>STARS: <span id="summaryStars" class="score-stars">0 / 15</span></span>
+              <span>TOTAL: <span id="summaryTotalScore" class="score-pts">0</span></span>
             </div>
-
-            <div class="summary-hero-score">
-              <div class="summary-hero-label">Final Score</div>
-              <div class="summary-hero-num" id="sumFinalScore">0</div>
-              <div class="summary-title-badge" id="sumRankTitle">NOVICE RECALLER</div>
-            </div>
-
-            <div class="stats-grid">
-              <div class="stat-card">
-                <div class="stat-card-title">Highest Level</div>
-                <div class="stat-card-value" id="sumLevel">1</div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-card-title">Personal Best</div>
-                <div class="stat-card-value" id="sumBest">0</div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-card-title">Correct Sequences</div>
-                <div class="stat-card-value" id="sumCorrect">0</div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-card-title">Longest Sequence</div>
-                <div class="stat-card-value" id="sumLongest">0 digits</div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-card-title">Best Streak</div>
-                <div class="stat-card-value" id="sumBestStreak">0</div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-card-title">Score Multiplier</div>
-                <div class="stat-card-value" id="sumMultiplier">1.0×</div>
-              </div>
-            </div>
-
-            <div class="action-stack">
-              <button type="button" class="btn btn-primary btn-block" id="btnPlayAgain">
-                PLAY AGAIN
-              </button>
-              <button type="button" class="btn btn-secondary btn-block" id="btnBackHome">
-                BACK TO HOME
-              </button>
-            </div>
+            <button type="button" class="btn-primary" id="btnPlayAgain">PLAY AGAIN</button>
           </section>
         </div>
 
-        <!-- Dusty Blush Bottom Cartridge Strip -->
-        <div class="blush-strip">
-          <span id="stripLeft">Nº 01</span>
-          <span id="stripRight">NUMBER MEMORY</span>
+        <div class="bottom-strip">
+          <span id="stripLeft">Nº 08</span>
+          <span id="stripRight">ONE LINE DRAW</span>
         </div>
       </div>
 
-      <!-- Bottom Screws & Speaker Slits -->
-      <footer class="cart-footer" aria-hidden="true">
-        <span class="screw"></span>
+      <div class="cart-footer" aria-hidden="true">
+        <div class="screw"></div>
         <div class="speaker-slits">
           <span></span><span></span><span></span><span></span><span></span><span></span>
           <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
-        <span class="screw"></span>
-      </footer>
+        <div class="screw"></div>
+      </div>
     </div>
   </main>
 
+  <div class="clear-modal" id="clearModal" role="dialog" aria-modal="true">
+    <div class="clear-card">
+      <div class="eyebrow" id="clearBadge">Level 1 Cleared</div>
+      <div class="stars-row" id="starsRow">★★★</div>
+      <h2 id="clearTitle" style="margin:0 0 4px;">Awesome!</h2>
+      <p id="clearSub" style="margin:0;color:var(--cream-soft);font-size:0.88rem;">Moving to Level 2...</p>
+      <div class="countdown-bar">
+        <div class="countdown-fill" id="countdownFill"></div>
+      </div>
+      <button type="button" class="modal-skip" id="btnSkipNow">Continue Now</button>
+    </div>
+  </div>
+
   <script>
     (function () {
-      'use strict';
+      "use strict";
 
-      const GAME_CONFIG = {
-        startLength: 4,
-        startDurationMs: 3600,
-        stepDecreaseMs: 220,
-        minDurationMs: 1200
-      };
+      const MAX_HINTS = 3;
 
-      const MEMORY_TIPS = [
-        'Tip: Group digits into small pairs or triplets as you read them.',
-        'Tip: Say the digits silently in a steady rhythm while they are visible.',
-        'Tip: Picture the digits on a phone keypad to anchor your recall.',
-        'Tip: Lock in the opening and closing digits first as speeds ramp up.'
+      const LEVELS = [
+        {
+          name: "Level 1", diff: "Easy", baseScore: 100,
+          nodes: [[0.22, 0.78], [0.50, 0.22], [0.78, 0.78], [0.50, 0.56]],
+          edges: [[0, 1], [1, 2], [2, 0], [0, 3], [2, 3]]
+        },
+        {
+          name: "Level 2", diff: "Easy+", baseScore: 150,
+          nodes: [[0.22, 0.78], [0.22, 0.34], [0.50, 0.16], [0.78, 0.34], [0.78, 0.78]],
+          edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [1, 3], [1, 4]]
+        },
+        {
+          name: "Level 3", diff: "Medium", baseScore: 200,
+          nodes: [[0.22, 0.78], [0.22, 0.34], [0.50, 0.16], [0.78, 0.34], [0.78, 0.78], [0.50, 0.56]],
+          edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [0, 5], [1, 5], [3, 5], [4, 5], [1, 3]]
+        },
+        {
+          name: "Level 4", diff: "Med-Hard", baseScore: 250,
+          nodes: [[0.50, 0.14], [0.84, 0.38], [0.72, 0.82], [0.28, 0.82], [0.16, 0.38], [0.50, 0.52]],
+          edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [0, 2], [2, 4], [4, 1], [1, 3], [3, 0]]
+        },
+        {
+          name: "Level 5", diff: "Hard", baseScore: 350,
+          nodes: [
+            [0.50, 0.12], [0.84, 0.34], [0.74, 0.84], [0.26, 0.84], [0.16, 0.34],
+            [0.50, 0.42], [0.66, 0.66], [0.34, 0.66]
+          ],
+          edges: [
+            [0, 1], [1, 2], [2, 3], [3, 4], [4, 0],
+            [0, 5], [1, 5], [2, 6], [3, 7], [4, 7],
+            [5, 6], [6, 7], [7, 5], [4, 6], [1, 3]
+          ]
+        }
       ];
 
-      const STORAGE_KEY = 'memorix_best_score_gradual_v1';
-
-      function loadBestScore() {
-        try {
-          return Number(localStorage.getItem(STORAGE_KEY)) || 0;
-        } catch (e) {
-          return 0;
-        }
-      }
-
-      function saveBestScore(scoreVal) {
-        try {
-          localStorage.setItem(STORAGE_KEY, String(scoreVal));
-        } catch (e) {}
-      }
-
       const state = {
-        level: 1,
-        score: 0,
-        streak: 0,
-        bestStreak: 0,
-        correctCount: 0,
-        longestSequence: 0,
-        currentSequence: [],
-        userInput: [],
-        phase: 'welcome',
-        isSubmitting: false,
-        isNewPersonalBest: false,
-        bestScore: loadBestScore()
+        levelIdx: 0, path: [], usedEdges: new Set(), dragging: false, pointerPos: null,
+        results: Array.from({ length: LEVELS.length }, () => null),
+        hintsUsed: 0, hintEdge: null, autoTimer: null, pulsePhase: 0
       };
 
-      const timers = {
-        countdownInterval: null,
-        memRafId: null,
-        autoAdvanceTimeout: null
-      };
+      const canvas = document.getElementById("board");
+      const ctx = canvas.getContext("2d");
+      const screenIntro = document.getElementById("screenIntro");
+      const screenGame = document.getElementById("screenGame");
+      const screenSummary = document.getElementById("screenSummary");
+      const btnPlay = document.getElementById("btnPlay");
+      const btnPlayAgain = document.getElementById("btnPlayAgain");
+      const btnRestart = document.getElementById("btnRestart");
+      const btnUndo = document.getElementById("btnUndo");
+      const btnHint = document.getElementById("btnHint");
+      const btnClear = document.getElementById("btnClear");
+      const btnNext = document.getElementById("btnNext");
+      const statusBar = document.getElementById("statusBar");
+      const hudLevel = document.getElementById("hudLevel");
+      const hudScore = document.getElementById("hudScore");
+      const hudLines = document.getElementById("hudLines");
+      const stripLeft = document.getElementById("stripLeft");
 
-      function clearAllTimers() {
-        if (timers.countdownInterval) {
-          clearInterval(timers.countdownInterval);
-          timers.countdownInterval = null;
-        }
-        if (timers.memRafId) {
-          cancelAnimationFrame(timers.memRafId);
-          timers.memRafId = null;
-        }
-        if (timers.autoAdvanceTimeout) {
-          clearTimeout(timers.autoAdvanceTimeout);
-          timers.autoAdvanceTimeout = null;
-        }
+      const clearModal = document.getElementById("clearModal");
+      const clearBadge = document.getElementById("clearBadge");
+      const starsRow = document.getElementById("starsRow");
+      const clearTitle = document.getElementById("clearTitle");
+      const clearSub = document.getElementById("clearSub");
+      const countdownFill = document.getElementById("countdownFill");
+      const btnSkipNow = document.getElementById("btnSkipNow");
+
+      const summaryRows = document.getElementById("summaryRows");
+      const summaryStars = document.getElementById("summaryStars");
+      const summaryTotalScore = document.getElementById("summaryTotalScore");
+
+      const edgeKey = (a, b) => (a < b ? a + "-" + b : b + "-" + a);
+      const hasEdge = (lvl, a, b) => lvl.edges.some(([u, v]) => edgeKey(u, v) === edgeKey(a, b));
+      const getNodeCoords = (lvl, i) => ({ x: lvl.nodes[i][0] * canvas.width, y: lvl.nodes[i][1] * canvas.height });
+      const getTotalScore = () => state.results.reduce((s, r) => s + (r ? r.score : 0), 0);
+
+      function updateHintButton() {
+        const left = Math.max(0, MAX_HINTS - state.hintsUsed);
+        btnHint.textContent = `Hint (${left})`;
+        const isComplete = state.usedEdges.size === LEVELS[state.levelIdx].edges.length;
+        btnHint.disabled = left === 0 || isComplete;
       }
 
-      const screens = {
-        welcome: document.getElementById('screen-welcome'),
-        prep: document.getElementById('screen-prep'),
-        memorize: document.getElementById('screen-memorize'),
-        input: document.getElementById('screen-input'),
-        validate: document.getElementById('screen-validate'),
-        summary: document.getElementById('screen-summary')
-      };
-
-      function updateStrip(leftText, rightText) {
-        document.getElementById('stripLeft').textContent = leftText;
-        document.getElementById('stripRight').textContent = rightText;
-      }
-
-      function showScreen(key) {
-        state.phase = key;
-        Object.values(screens).forEach(s => s.classList.remove('active'));
-        screens[key].classList.add('active');
-        if (key === 'welcome') {
-          updateStrip('Nº 01', 'NUMBER MEMORY');
+      function updateActiveDotStatus() {
+        if (state.usedEdges.size === LEVELS[state.levelIdx].edges.length) return;
+        if (state.path.length === 0) {
+          statusBar.className = "status-bar";
+          statusBar.textContent = "Drag from any dot to start";
         } else {
-          const num = String(state.level).padStart(2, '0');
-          updateStrip(`Nº ${num}`, `SCORE: ${state.score}`);
-        }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      function refreshBestDisplay() {
-        document.getElementById('welcomeBestScore').textContent = state.bestScore;
-      }
-
-      function updatePersonalBestIfNeeded() {
-        if (state.score > state.bestScore) {
-          state.bestScore = state.score;
-          state.isNewPersonalBest = true;
-          saveBestScore(state.bestScore);
-          refreshBestDisplay();
+          const curDot = state.path[state.path.length - 1] + 1;
+          statusBar.className = "status-bar";
+          statusBar.textContent = `Selected: Dot ${curDot} • Drag to a connected dot`;
         }
       }
 
-      function getSequenceLengthForLevel(level) {
-        return GAME_CONFIG.startLength + (level - 1);
+      function clearAutoAdvance() {
+        if (state.autoTimer) { clearTimeout(state.autoTimer); state.autoTimer = null; }
+        clearModal.classList.remove("open");
       }
 
-      function getDisplayDurationMs(level) {
-        const reduced = GAME_CONFIG.startDurationMs - (level - 1) * GAME_CONFIG.stepDecreaseMs;
-        return Math.max(GAME_CONFIG.minDurationMs, reduced);
+      function showScreen(target) {
+        [screenIntro, screenGame, screenSummary].forEach((s) => s.classList.remove("active"));
+        target.classList.add("active");
       }
 
-      function getLevelMultiplier(level) {
-        return Number((1 + (level - 1) * 0.2).toFixed(1));
+      function renderSummary() {
+        summaryRows.innerHTML = "";
+        let totalStars = 0, totalScore = 0;
+        LEVELS.forEach((lvl, idx) => {
+          const r = state.results[idx] || { stars: 0, score: 0 };
+          totalStars += r.stars;
+          totalScore += r.score;
+          const row = document.createElement("div");
+          row.className = "score-row";
+          row.innerHTML = `<span>${lvl.name} <small style="opacity:.7">(${lvl.diff})</small></span><span class="score-stars">${"★".repeat(r.stars)}${"☆".repeat(3 - r.stars)}</span><span class="score-pts">${r.score} pts</span>`;
+          summaryRows.appendChild(row);
+        });
+        summaryStars.textContent = `${totalStars} / 15 ★`;
+        summaryTotalScore.textContent = `${totalScore} pts`;
       }
 
-      function generateRandomSequence(length) {
-        const seq = [];
-        for (let i = 0; i < length; i++) {
-          let candidate = Math.floor(Math.random() * 10);
-          if (i > 0 && candidate === seq[i - 1]) {
-            candidate = (candidate + 1 + Math.floor(Math.random() * 8)) % 10;
+      function loadLevel(idx) {
+        clearAutoAdvance();
+        state.levelIdx = idx;
+        state.path = [];
+        state.usedEdges.clear();
+        state.dragging = false;
+        state.pointerPos = null;
+        state.hintsUsed = 0;
+        state.hintEdge = null;
+        btnNext.disabled = true;
+        stripLeft.textContent = `Nº 0${idx + 1}`;
+        updateHintButton();
+        updateActiveDotStatus();
+        updateHud();
+        draw();
+      }
+
+      function updateHud() {
+        const lvl = LEVELS[state.levelIdx];
+        hudLevel.textContent = `${state.levelIdx + 1} / 5`;
+        hudScore.textContent = `${getTotalScore()}`;
+        hudLines.textContent = `${state.usedEdges.size} / ${lvl.edges.length}`;
+      }
+
+      function findNextHintEdge() {
+        const lvl = LEVELS[state.levelIdx];
+        const totalEdges = lvl.edges.length;
+        if (state.usedEdges.size >= totalEdges) return null;
+        const n = lvl.nodes.length;
+        const adj = Array.from({ length: n }, () => []);
+        lvl.edges.forEach(([u, v]) => { adj[u].push(v); adj[v].push(u); });
+
+        function dfs(cur, usedSet, firstEdge) {
+          if (usedSet.size === totalEdges) return firstEdge;
+          for (const nxt of adj[cur]) {
+            const k = edgeKey(cur, nxt);
+            if (usedSet.has(k)) continue;
+            usedSet.add(k);
+            const res = dfs(nxt, usedSet, firstEdge || [cur, nxt]);
+            usedSet.delete(k);
+            if (res) return res;
           }
-          if (i >= 2 && seq[i - 1] - seq[i - 2] === 1 && candidate - seq[i - 1] === 1) {
-            candidate = (candidate + 3) % 10;
-          }
-          seq.push(candidate);
-        }
-        return seq;
-      }
-
-      function startNewSession() {
-        clearAllTimers();
-        state.level = 1;
-        state.score = 0;
-        state.streak = 0;
-        state.bestStreak = 0;
-        state.correctCount = 0;
-        state.longestSequence = 0;
-        state.isSubmitting = false;
-        state.isNewPersonalBest = false;
-        runPreparationScreen();
-      }
-
-      function runPreparationScreen() {
-        clearAllTimers();
-        showScreen('prep');
-
-        document.getElementById('prepLevel').textContent = state.level;
-        document.getElementById('prepScore').textContent = state.score;
-        document.getElementById('prepBest').textContent = state.bestScore;
-
-        const countEl = document.getElementById('prepCountdownNum');
-        let count = 3;
-
-        function setCountVal(val) {
-          countEl.textContent = val;
-          countEl.style.animation = 'none';
-          void countEl.offsetWidth;
-          countEl.style.animation = 'countPop 0.72s cubic-bezier(0.22, 1, 0.36, 1)';
+          return null;
         }
 
-        setCountVal(count);
-
-        timers.countdownInterval = setInterval(() => {
-          count--;
-          if (count > 0) {
-            setCountVal(count);
-          } else {
-            clearInterval(timers.countdownInterval);
-            timers.countdownInterval = null;
-            runMemorizationPhase();
+        if (state.path.length === 0) {
+          const deg = new Array(n).fill(0);
+          lvl.edges.forEach(([u, v]) => { deg[u]++; deg[v]++; });
+          const odd = [];
+          for (let i = 0; i < n; i++) if (deg[i] % 2 === 1) odd.push(i);
+          const starts = odd.length === 2 ? odd : [...Array(n).keys()];
+          for (const s of starts) {
+            const res = dfs(s, new Set(state.usedEdges), null);
+            if (res) return res;
           }
-        }, 780);
+          return null;
+        }
+        return dfs(state.path[state.path.length - 1], new Set(state.usedEdges), null);
       }
 
-      function runMemorizationPhase() {
-        clearAllTimers();
-        showScreen('memorize');
+      function advanceAfterPopup() {
+        const isLast = state.levelIdx >= LEVELS.length - 1;
+        clearAutoAdvance();
+        if (isLast) { renderSummary(); showScreen(screenSummary); }
+        else { loadLevel(state.levelIdx + 1); }
+      }
 
-        const seqLen = getSequenceLengthForLevel(state.level);
-        const durationMs = getDisplayDurationMs(state.level);
-        state.currentSequence = generateRandomSequence(seqLen);
-        state.userInput = [];
-        state.isSubmitting = false;
+      function showClearPopupAndAdvance() {
+        const isLast = state.levelIdx >= LEVELS.length - 1;
+        const stars = state.hintsUsed === 0 ? 3 : (state.hintsUsed <= 2 ? 2 : 1);
+        const score = Math.max(25, LEVELS[state.levelIdx].baseScore - state.hintsUsed * 25);
+        state.results[state.levelIdx] = { stars, score };
+        updateHud();
 
-        document.getElementById('memLevel').textContent = state.level;
-        document.getElementById('memScore').textContent = state.score;
-        document.getElementById('memStreak').textContent = state.streak;
-        document.getElementById('memLengthLabel').textContent = `MEMORIZE ${seqLen} DIGITS`;
-        document.getElementById('memoryTip').textContent = MEMORY_TIPS[(state.level - 1) % MEMORY_TIPS.length];
+        starsRow.textContent = "★".repeat(stars) + "☆".repeat(3 - stars);
+        clearBadge.textContent = `Level ${state.levelIdx + 1} Cleared • +${score} pts`;
+        clearTitle.textContent = isLast ? "Level 5 Cleared!" : "Awesome!";
+        clearSub.textContent = isLast ? "Opening scorecard..." : `Moving to Level ${state.levelIdx + 2}...`;
+        btnSkipNow.textContent = isLast ? "View Scorecard" : "Continue Now";
 
-        const displayEl = document.getElementById('sequenceDisplay');
-        displayEl.innerHTML = '';
+        countdownFill.style.transition = "none";
+        countdownFill.style.width = "100%";
+        clearModal.classList.add("open");
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          countdownFill.style.transition = "width 1600ms linear";
+          countdownFill.style.width = "0%";
+        }));
+        state.autoTimer = setTimeout(advanceAfterPopup, 1600);
+      }
 
-        state.currentSequence.forEach(digit => {
-          const tile = document.createElement('div');
-          tile.className = 'digit-tile';
-          tile.textContent = digit;
-          displayEl.appendChild(tile);
+      function checkWin() {
+        const lvl = LEVELS[state.levelIdx];
+        if (state.usedEdges.size === lvl.edges.length) {
+          state.hintEdge = null;
+          updateHintButton();
+          btnNext.disabled = state.levelIdx >= LEVELS.length - 1;
+          statusBar.className = "status-bar win";
+          statusBar.textContent = "Level cleared!";
+          showClearPopupAndAdvance();
+          return true;
+        }
+        return false;
+      }
+
+      function tryStepTo(targetIdx) {
+        const lvl = LEVELS[state.levelIdx];
+        if (state.path.length === 0) {
+          state.path.push(targetIdx);
+          updateActiveDotStatus();
+          draw();
+          return;
+        }
+        const cur = state.path[state.path.length - 1];
+        if (cur === targetIdx || !hasEdge(lvl, cur, targetIdx)) return;
+        const key = edgeKey(cur, targetIdx);
+        if (state.usedEdges.has(key)) return;
+        state.usedEdges.add(key);
+        state.path.push(targetIdx);
+        if (state.hintEdge && edgeKey(state.hintEdge[0], state.hintEdge[1]) === key) state.hintEdge = null;
+        updateHud();
+        updateActiveDotStatus();
+        draw();
+        checkWin();
+      }
+
+      function pointerToCanvas(e) {
+        const r = canvas.getBoundingClientRect();
+        return { x: ((e.clientX - r.left) / r.width) * canvas.width, y: ((e.clientY - r.top) / r.height) * canvas.height };
+      }
+
+      function hitNode(pt) {
+        const lvl = LEVELS[state.levelIdx];
+        for (let i = 0; i < lvl.nodes.length; i++) {
+          const c = getNodeCoords(lvl, i);
+          if (Math.hypot(pt.x - c.x, pt.y - c.y) <= 32) return i;
+        }
+        return -1;
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (state.usedEdges.size === LEVELS[state.levelIdx].edges.length) return;
+        const pt = pointerToCanvas(e);
+        const hit = hitNode(pt);
+        if (hit === -1) return;
+        canvas.setPointerCapture(e.pointerId);
+        state.dragging = true;
+        state.pointerPos = pt;
+        if (state.path.length === 0 || state.path[state.path.length - 1] !== hit) tryStepTo(hit);
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!state.dragging) return;
+        const pt = pointerToCanvas(e);
+        state.pointerPos = pt;
+        const hit = hitNode(pt);
+        if (hit !== -1) tryStepTo(hit);
+        draw();
+      });
+
+      const endDrag = () => { state.dragging = false; state.pointerPos = null; draw(); };
+      canvas.addEventListener("pointerup", endDrag);
+      canvas.addEventListener("pointercancel", endDrag);
+
+      function draw() {
+        const lvl = LEVELS[state.levelIdx];
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        lvl.edges.forEach(([a, b]) => {
+          const ca = getNodeCoords(lvl, a), cb = getNodeCoords(lvl, b);
+          const used = state.usedEdges.has(edgeKey(a, b));
+          ctx.beginPath(); ctx.moveTo(ca.x, ca.y); ctx.lineTo(cb.x, cb.y);
+          ctx.lineWidth = used ? 10 : 6; ctx.lineCap = "round";
+          ctx.strokeStyle = used ? "#58C4A8" : "#28423E";
+          ctx.stroke();
         });
 
-        const barEl = document.getElementById('memTimerBar');
-        const timerTextEl = document.getElementById('memTimerText');
-        const readoutEl = document.getElementById('timerReadout');
-        barEl.style.width = '100%';
-        barEl.style.background = 'linear-gradient(90deg, var(--blush), var(--cream))';
+        if (state.hintEdge) {
+          const [ha, hb] = state.hintEdge;
+          const ca = getNodeCoords(lvl, ha), cb = getNodeCoords(lvl, hb);
+          ctx.save();
+          ctx.beginPath(); ctx.moveTo(ca.x, ca.y); ctx.lineTo(cb.x, cb.y);
+          ctx.lineWidth = 11; ctx.lineCap = "round";
+          ctx.setLineDash([14, 10]); ctx.lineDashOffset = -state.pulsePhase;
+          ctx.strokeStyle = "#E89A3C"; ctx.shadowColor = "#E89A3C"; ctx.shadowBlur = 14;
+          ctx.stroke();
+          ctx.restore();
+        }
 
-        const startTime = performance.now();
+        if (state.dragging && state.path.length > 0 && state.pointerPos) {
+          const last = getNodeCoords(lvl, state.path[state.path.length - 1]);
+          ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(state.pointerPos.x, state.pointerPos.y);
+          ctx.lineWidth = 5; ctx.setLineDash([8, 8]); ctx.strokeStyle = "#F7F4EC"; ctx.stroke();
+          ctx.setLineDash([]);
+        }
 
-        function tick(now) {
-          if (state.phase !== 'memorize') return;
-          const elapsed = now - startTime;
-          const remaining = Math.max(0, durationMs - elapsed);
-          const pct = (remaining / durationMs) * 100;
+        lvl.nodes.forEach((_, i) => {
+          const c = getNodeCoords(lvl, i);
+          const isCur = state.path.length && state.path[state.path.length - 1] === i;
+          const isStart = state.path.length && state.path[0] === i;
+          const isHint = state.hintEdge && (state.hintEdge[0] === i || state.hintEdge[1] === i);
 
-          barEl.style.width = pct + '%';
-          if (pct < 28) {
-            barEl.style.background = 'linear-gradient(90deg, var(--rose-btn), var(--cream))';
+          if (isCur) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(c.x, c.y, 26, 0, Math.PI * 2);
+            ctx.strokeStyle = "rgba(232, 154, 60, 0.5)";
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            ctx.restore();
           }
 
-          timerTextEl.textContent = `${(remaining / 1000).toFixed(1)}s`;
-          readoutEl.textContent = remaining > 0 ? 'Memorize the exact order...' : 'Time up!';
-
-          if (remaining <= 0) {
-            timers.memRafId = null;
-            runInputPhase();
-          } else {
-            timers.memRafId = requestAnimationFrame(tick);
-          }
-        }
-
-        timers.memRafId = requestAnimationFrame(tick);
+          ctx.beginPath(); ctx.arc(c.x, c.y, isCur || isHint ? 19 : 15, 0, Math.PI * 2);
+          ctx.fillStyle = isCur ? "#E89A3C" : (isStart ? "#58C4A8" : "#162A27");
+          ctx.fill();
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = isHint ? "#E89A3C" : (isCur ? "#F7F4EC" : "#CFE0D5");
+          ctx.stroke();
+        });
       }
 
-      function runInputPhase() {
-        clearAllTimers();
-        showScreen('input');
+      setInterval(() => { if (state.hintEdge) { state.pulsePhase = (state.pulsePhase + 2) % 48; draw(); } }, 60);
 
-        const targetLen = state.currentSequence.length;
-        state.userInput = [];
-        state.isSubmitting = false;
+      const startRun = () => { state.results = Array.from({ length: LEVELS.length }, () => null); showScreen(screenGame); loadLevel(0); };
+      btnPlay.addEventListener("click", startRun);
+      btnPlayAgain.addEventListener("click", startRun);
+      btnRestart.addEventListener("click", () => loadLevel(state.levelIdx));
 
-        document.getElementById('inLevel').textContent = state.level;
-        document.getElementById('inScore').textContent = state.score;
-        document.getElementById('inStreak').textContent = state.streak;
-        document.getElementById('targetDigitsBadge').textContent = `Target: ${targetLen}`;
-
-        renderInputSlots(targetLen);
-      }
-
-      function renderInputSlots(targetLen) {
-        const slotsBox = document.getElementById('slotsBox');
-        slotsBox.innerHTML = '';
-
-        for (let i = 0; i < targetLen; i++) {
-          if (i < state.userInput.length) {
-            const filled = document.createElement('div');
-            filled.className = 'slot-dot';
-            filled.textContent = state.userInput[i];
-            slotsBox.appendChild(filled);
-          } else {
-            const empty = document.createElement('div');
-            empty.className = 'slot-empty';
-            slotsBox.appendChild(empty);
-          }
-        }
-
-        document.getElementById('digitCountLabel').textContent =
-          `Entered: ${state.userInput.length} of ${targetLen} digits`;
-        document.getElementById('btnSubmitSeq').disabled =
-          state.userInput.length !== targetLen || state.isSubmitting;
-      }
-
-      function handleDigitPress(digitStr) {
-        if (state.phase !== 'input' || state.isSubmitting) return;
-        const targetLen = state.currentSequence.length;
-        if (state.userInput.length >= targetLen) return;
-
-        state.userInput.push(Number(digitStr));
-        renderInputSlots(targetLen);
-
-        const btn = document.querySelector(`.key-btn[data-digit="${digitStr}"]`);
-        if (btn) {
-          btn.classList.add('pressed');
-          setTimeout(() => btn.classList.remove('pressed'), 120);
-        }
-      }
-
-      function handleBackspace() {
-        if (state.phase !== 'input' || state.isSubmitting) return;
-        if (state.userInput.length === 0) return;
-        state.userInput.pop();
-        renderInputSlots(state.currentSequence.length);
-      }
-
-      function handleClear() {
-        if (state.phase !== 'input' || state.isSubmitting) return;
-        if (state.userInput.length === 0) return;
-        state.userInput = [];
-        renderInputSlots(state.currentSequence.length);
-      }
-
-      function submitSequence() {
-        if (state.phase !== 'input' || state.isSubmitting) return;
-        if (state.userInput.length !== state.currentSequence.length) return;
-
-        state.isSubmitting = true;
-        document.getElementById('btnSubmitSeq').disabled = true;
-
-        const isExactMatch = state.currentSequence.every(
-          (val, idx) => val === state.userInput[idx]
-        );
-
-        showScreen('validate');
-        document.getElementById('valLevel').textContent = state.level;
-
-        const banner = document.getElementById('resultBanner');
-        const heading = document.getElementById('resultHeading');
-        const detail = document.getElementById('resultDetail');
-        const pointsBadge = document.getElementById('pointsBadge');
-        const compareBox = document.getElementById('compareBox');
-        const actionsEl = document.getElementById('validateActions');
-
-        actionsEl.innerHTML = '';
-        compareBox.style.display = 'none';
-        pointsBadge.style.display = 'none';
-
-        if (isExactMatch) {
-          state.streak += 1;
-          state.bestStreak = Math.max(state.bestStreak, state.streak);
-          state.correctCount += 1;
-          state.longestSequence = Math.max(state.longestSequence, state.currentSequence.length);
-
-          const mult = getLevelMultiplier(state.level);
-          const basePoints = state.currentSequence.length * 20;
-          const streakBonus = Math.max(0, (state.streak - 1) * 15);
-          const earned = Math.round((basePoints + streakBonus) * mult);
-          state.score += earned;
-          updatePersonalBestIfNeeded();
-
-          document.getElementById('valScore').textContent = state.score;
-          document.getElementById('valStreak').textContent = state.streak;
-          updateStrip(`Nº ${String(state.level).padStart(2, '0')}`, `SCORE: ${state.score}`);
-
-          banner.className = 'result-banner result-success';
-          heading.textContent = 'PERFECT MEMORY!';
-          detail.textContent = `Level ${state.level} cleared! Moving to Level ${state.level + 1}...`;
-          pointsBadge.style.display = 'inline-block';
-          pointsBadge.textContent = `+${earned} PTS (STREAK ${state.streak}X)`;
-
-          const nextBtn = document.createElement('button');
-          nextBtn.type = 'button';
-          nextBtn.className = 'btn btn-blush btn-block';
-          nextBtn.textContent = 'NEXT LEVEL NOW';
-          nextBtn.addEventListener('click', () => {
-            clearAllTimers();
-            state.level += 1;
-            runMemorizationPhase();
-          });
-          actionsEl.appendChild(nextBtn);
-
-          timers.autoAdvanceTimeout = setTimeout(() => {
-            if (state.phase === 'validate') {
-              state.level += 1;
-              runMemorizationPhase();
-            }
-          }, 1350);
-        } else {
-          state.streak = 0;
-          updatePersonalBestIfNeeded();
-
-          document.getElementById('valScore').textContent = state.score;
-          document.getElementById('valStreak').textContent = state.streak;
-
-          banner.className = 'result-banner result-fail';
-          heading.textContent = 'NOT QUITE!';
-          detail.textContent = 'Every digit and its exact position in the sequence matters.';
-
-          compareBox.style.display = 'block';
-          compareBox.innerHTML =
-            `<div>Correct Sequence:</div><code>${state.currentSequence.join(' ')}</code>` +
-            `<div style="margin-top: 8px;">Your Entry:</div><code>${state.userInput.join(' ')}</code>`;
-
-          const endBtn = document.createElement('button');
-          endBtn.type = 'button';
-          endBtn.className = 'btn btn-primary btn-block';
-          endBtn.textContent = 'END GAME';
-          endBtn.addEventListener('click', showSummaryScreen);
-          actionsEl.appendChild(endBtn);
-        }
-      }
-
-      function getTitleByScore(scoreVal) {
-        if (scoreVal >= 2500) return 'GRANDMASTER OF RECALL';
-        if (scoreVal >= 1400) return 'MEMORY VIRTUOSO';
-        if (scoreVal >= 700) return 'SHARP MIND';
-        if (scoreVal >= 250) return 'FOCUS SEEKER';
-        return 'NOVICE RECALLER';
-      }
-
-      function showSummaryScreen() {
-        clearAllTimers();
-        updatePersonalBestIfNeeded();
-        showScreen('summary');
-
-        document.getElementById('newBestBanner').style.display =
-          state.isNewPersonalBest && state.score > 0 ? 'block' : 'none';
-
-        document.getElementById('sumFinalScore').textContent = state.score;
-        document.getElementById('sumRankTitle').textContent = getTitleByScore(state.score);
-        document.getElementById('sumLevel').textContent = state.level;
-        document.getElementById('sumBest').textContent = state.bestScore;
-        document.getElementById('sumCorrect').textContent = state.correctCount;
-        document.getElementById('sumLongest').textContent =
-          `${state.longestSequence} ${state.longestSequence === 1 ? 'digit' : 'digits'}`;
-        document.getElementById('sumBestStreak').textContent = state.bestStreak;
-        document.getElementById('sumMultiplier').textContent = `${getLevelMultiplier(state.level).toFixed(1)}×`;
-        updateStrip('FINAL', getTitleByScore(state.score));
-      }
-
-      document.getElementById('btnStartChallenge').addEventListener('click', startNewSession);
-
-      document.querySelectorAll('[data-action="restart"]').forEach(btn => {
-        btn.addEventListener('click', startNewSession);
+      btnUndo.addEventListener("click", () => {
+        clearAutoAdvance();
+        if (state.path.length <= 1) { loadLevel(state.levelIdx); return; }
+        const last = state.path.pop(), prev = state.path[state.path.length - 1];
+        state.usedEdges.delete(edgeKey(prev, last));
+        state.hintEdge = null;
+        btnNext.disabled = true;
+        updateHintButton();
+        updateActiveDotStatus();
+        updateHud();
+        draw();
       });
 
-      document.querySelectorAll('.key-btn[data-digit]').forEach(btn => {
-        btn.addEventListener('click', () => handleDigitPress(btn.getAttribute('data-digit')));
+      btnHint.addEventListener("click", () => {
+        if (state.hintsUsed >= MAX_HINTS) return;
+        const edge = findNextHintEdge();
+        if (!edge) { statusBar.className = "status-bar err"; statusBar.textContent = "Dead end! Tap Undo or Restart."; return; }
+        state.hintEdge = edge;
+        state.hintsUsed += 1;
+        updateHintButton();
+        statusBar.className = "status-bar hint";
+        statusBar.textContent = `Hint: Follow the amber path (${MAX_HINTS - state.hintsUsed} left)`;
+        draw();
       });
 
-      document.getElementById('btnBackspace').addEventListener('click', handleBackspace);
-      document.getElementById('btnClear').addEventListener('click', handleClear);
-      document.getElementById('btnSubmitSeq').addEventListener('click', submitSequence);
+      btnClear.addEventListener("click", () => loadLevel(state.levelIdx));
+      btnSkipNow.addEventListener("click", advanceAfterPopup);
+      btnNext.addEventListener("click", () => { if (state.levelIdx < LEVELS.length - 1) loadLevel(state.levelIdx + 1); });
 
-      document.getElementById('btnPlayAgain').addEventListener('click', startNewSession);
-      document.getElementById('btnBackHome').addEventListener('click', () => {
-        clearAllTimers();
-        refreshBestDisplay();
-        showScreen('welcome');
-      });
-
-      window.addEventListener('keydown', (e) => {
-        if (state.phase !== 'input' || state.isSubmitting) return;
-        if (e.key >= '0' && e.key <= '9') {
-          e.preventDefault();
-          handleDigitPress(e.key);
-        } else if (e.key === 'Backspace') {
-          e.preventDefault();
-          handleBackspace();
-        } else if (e.key === 'Escape' || e.key === 'Delete') {
-          e.preventDefault();
-          handleClear();
-        } else if (e.key === 'Enter') {
-          if (state.userInput.length === state.currentSequence.length) {
-            e.preventDefault();
-            submitSequence();
-          }
-        }
-      });
-
-      refreshBestDisplay();
+      draw();
     })();
   </script>
 </body>
+
 </html>
-```[cite: 1, 2]
