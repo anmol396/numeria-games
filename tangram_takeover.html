@@ -4,7 +4,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>TANGRAM – Navy Cartridge Edition</title>
+  <title>TANGRAM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --page-bg: #F2ECEC;
@@ -44,7 +47,7 @@
     }
 
     body {
-      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: 'Rajdhani', sans-serif;
       background-color: var(--page-bg);
       background-image:
         radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 0),
@@ -185,11 +188,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.84rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
+      margin-top: auto;
+      flex-shrink: 0;
     }
 
     .cart-footer {
@@ -268,7 +273,7 @@
     .text-center { text-align: center; }
 
     .eyebrow {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.74rem;
       font-weight: 800;
       letter-spacing: 0.14em;
@@ -324,7 +329,7 @@
       border-radius: 50%;
       background: var(--strip) !important;
       color: var(--strip-text) !important;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-weight: 900;
       font-size: 0.95rem;
       line-height: 1;
@@ -355,6 +360,31 @@
       line-height: 1.4;
     }
 
+    /* FIX: Keep guide numbers centered inside their circles */
+    .guide-item > .guide-num {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem !important;
+      font-weight: 900;
+      line-height: 1 !important;
+
+      color: var(--strip-text) !important;
+      background: var(--strip);
+
+      width: 40px;
+      min-width: 40px;
+      height: 40px;
+      border-radius: 50%;
+
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -363,7 +393,7 @@
       border-radius: 10px;
       padding: 12px 22px;
       min-height: 46px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.88rem;
       font-weight: 900;
       letter-spacing: 0.08em;
@@ -408,7 +438,7 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-bottom: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     .hud-chip {
@@ -522,7 +552,7 @@
       border: 1.5px solid rgba(191, 219, 254, 0.38);
       background: rgba(16, 38, 82, 0.85);
       color: var(--cream);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.78rem;
       font-weight: 800;
       cursor: pointer;
@@ -572,7 +602,7 @@
       border: 1.5px solid var(--strip);
       padding: 10px 18px;
       border-radius: 99px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.78rem;
       font-weight: 800;
       opacity: 0;
@@ -668,7 +698,7 @@
               <div class="board-card">
                 <div class="board-header">
                   <div class="board-title" id="levelTitle">Level 1: The Square</div>
-                  <span style="font-family:ui-monospace,monospace; font-size:0.74rem; font-weight:800; color:var(--strip);" id="selectedLabel">Tap a piece to select</span>
+                  <span style="font-family:'Rajdhani', sans-serif,monospace; font-size:0.74rem; font-weight:800; color:var(--strip);" id="selectedLabel">Tap a piece to select</span>
                 </div>
                 <div class="board-wrap" id="boardWrap">
                   <svg id="boardSvg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet">
@@ -685,17 +715,14 @@
               </div>
 
               <aside class="side-card">
-                <div style="font-family:ui-monospace,monospace; font-size:0.76rem; font-weight:900; letter-spacing:0.08em; text-transform:uppercase; color:var(--strip);">
+                <div style="font-family:'Rajdhani', sans-serif,monospace; font-size:0.76rem; font-weight:900; letter-spacing:0.08em; text-transform:uppercase; color:var(--strip);">
                   Piece Controls
                 </div>
                 <div class="control-grid">
-                  <button type="button" class="ctrl-btn primary" id="btnRotate">↻ ROTATE 45°</button>
-                  <button type="button" class="ctrl-btn" id="btnFlip">⇄ FLIP</button>
-                  <button type="button" class="ctrl-btn" id="btnHint">💡 HINT</button>
-                  <button type="button" class="ctrl-btn" id="btnReset">↺ RESET</button>
-                </div>
-                <div class="tip-box">
-                  <strong>Touch tip:</strong> Dragging lifts the piece above your thumb. Tap a selected piece to rotate it 45°.
+                  <button type="button" class="ctrl-btn primary" id="btnRotate">ROTATE 45°</button>
+                  <button type="button" class="ctrl-btn" id="btnFlip">FLIP</button>
+                  <button type="button" class="ctrl-btn" id="btnHint">HINT</button>
+                  <button type="button" class="ctrl-btn" id="btnReset">RESET</button>
                 </div>
               </aside>
             </div>
@@ -703,16 +730,26 @@
 
           <!-- SCREEN 3: WIN -->
           <section id="screen-win" class="screen text-center" aria-label="Puzzle Complete">
-            <div class="eyebrow" style="color:var(--mint);">Silhouette Complete</div>
-            <h2 class="game-title" style="font-size:2rem;">PERFECT FIT!</h2>
-            <div class="stars-big" id="winStars">★★★</div>
-            <p class="game-subtitle" id="winMsg">You placed all 7 tangram pieces cleanly.</p>
-            <div class="btn-row">
-              <button type="button" class="btn btn-mint" id="btnNext">NEXT PUZZLE</button>
-              <button type="button" class="btn btn-secondary" id="btnReplay">REPLAY</button>
-            </div>
-          </section>
-        </div>
+  <h2 class="game-title" id="winTitle" style="font-size:2rem;">
+    PERFECT FIT!
+  </h2>
+
+  <div class="stars-big" id="winStars">★★★</div>
+
+  <p class="game-subtitle" id="winMsg">
+    You placed all 7 tangram pieces cleanly.
+  </p>
+
+  <div class="btn-row">
+    <button type="button" class="btn btn-mint" id="btnNext">
+      NEXT PUZZLE
+    </button>
+
+    <button type="button" class="btn btn-secondary" id="btnReplay">
+      REPLAY
+    </button>
+  </div>
+</section>
 
         <div class="bottom-strip">
           <span id="stripLeft">Nº 09</span>
@@ -863,6 +900,7 @@
         levelTitle: document.getElementById('levelTitle'),
         selectedLabel: document.getElementById('selectedLabel'),
         winStars: document.getElementById('winStars'),
+        winTitle: document.getElementById('winTitle'),
         winMsg: document.getElementById('winMsg'),
         stripLeft: document.getElementById('stripLeft'),
         stripRight: document.getElementById('stripRight'),
@@ -1102,19 +1140,40 @@
         checkWin();
       }
 
-      function checkWin() {
-        const allDone = PIECE_DEFS.every(d => state.pieces[d.id].snapped);
-        if (!allDone) return;
-        const stars = state.hintsUsed === 0 ? 3 : state.hintsUsed <= 2 ? 2 : 1;
-        if (stars > saveData.stars[state.levelIndex]) {
-          saveData.stars[state.levelIndex] = stars;
-          save();
-        }
-        els.winStars.textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
-        els.winMsg.textContent = `Level ${state.levelIndex + 1} solved using ${state.hintsUsed} hint${state.hintsUsed === 1 ? '' : 's'}!`;
-        setTimeout(() => showScreen('win'), 320);
+
+    function checkWin() {
+      const allDone = PIECE_DEFS.every(d => state.pieces[d.id].snapped);
+      if (!allDone) return;
+      const stars = state.hintsUsed === 0 ? 3 :
+                    state.hintsUsed <= 2 ? 2 : 1;
+      if (stars > saveData.stars[state.levelIndex]) {
+        saveData.stars[state.levelIndex] = stars;
+        save();
+      }
+      els.winStars.textContent =
+        '★'.repeat(stars) + '☆'.repeat(3 - stars);
+
+      const isFinalLevel = state.levelIndex === LEVELS.length - 1;
+
+      if (isFinalLevel) {
+        els.winTitle.textContent = 'ALL PUZZLES COMPLETED!';
+        els.winMsg.textContent =
+          'Congratulations! You successfully completed all 6 Tangram puzzles!';
+
+        document.getElementById('btnNext').style.display = 'none';
+        document.getElementById('btnReplay').textContent = 'PLAY AGAIN';
+
+      } else {
+        els.winTitle.textContent = 'PERFECT FIT!';
+        els.winMsg.textContent =
+          `Level ${state.levelIndex + 1} solved using ${state.hintsUsed} hint${state.hintsUsed === 1 ? '' : 's'}!`;
+
+        document.getElementById('btnNext').style.display = 'inline-flex';
+        document.getElementById('btnReplay').textContent = 'REPLAY';
       }
 
+      setTimeout(() => showScreen('win'), 320);
+    }
       function pickRandomPuzzleIndex(excludeIdx = -1) {
         if (LEVELS.length <= 1) return 0;
         let next = Math.floor(Math.random() * LEVELS.length);
@@ -1124,13 +1183,13 @@
         return next;
       }
 
-      document.getElementById('btnStart').addEventListener('click', () => loadLevel(pickRandomPuzzleIndex(-1)));
+      document.getElementById('btnStart').addEventListener('click', () => {loadLevel(0);});
       document.getElementById('btnRotate').addEventListener('click', rotateSelected);
       document.getElementById('btnFlip').addEventListener('click', flipSelected);
       document.getElementById('btnHint').addEventListener('click', giveHint);
       document.getElementById('btnReset').addEventListener('click', () => loadLevel(state.levelIndex));
-      document.getElementById('btnNext').addEventListener('click', () => loadLevel(pickRandomPuzzleIndex(state.levelIndex)));
-      document.getElementById('btnReplay').addEventListener('click', () => loadLevel(state.levelIndex));
+      document.getElementById('btnNext').addEventListener('click', () => {if (state.levelIndex < LEVELS.length - 1) {loadLevel(state.levelIndex + 1);}});
+      document.getElementById('btnReplay').addEventListener('click', () => {if (state.levelIndex === LEVELS.length - 1) {loadLevel(0);} else {loadLevel(state.levelIndex);}});
     })();
   </script>
 </body>
