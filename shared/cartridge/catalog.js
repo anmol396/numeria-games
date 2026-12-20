@@ -1,5 +1,5 @@
 window.NUMERIA_CATALOG = [
-  { num: '01', cat: 'LOGIC', title: 'Code Breaker', desc: 'Deduce the hidden sequence using logic clues and elimination.', file: 'code_breaker.html', accent: '#7c3aed', art: '61' },
+  { num: '01', cat: 'LOGIC', title: 'Code Breaker', desc: 'Deduce the hidden sequence using logic clues and elimination.', file: 'code_breaker.html', accent: '#F2ECEC', art: '61' },
   { num: '02', cat: 'DEDUCTION', title: 'Crack the Code', desc: 'Test your number-guessing instincts and unlock the vault.', file: 'crack_the_code.html', accent: '#e11d48', art: '🗝' },
   { num: '03', cat: 'ARITHMETIC', title: 'Mathemagician', desc: 'Fast-paced mental math tricks and number magic challenges.', file: 'mathemagician.html', accent: '#d97706', art: '9' },
   { num: '04', cat: 'MEMORY', title: 'Memorix', desc: 'Sharpen your recall with pattern and number memory rounds.', file: 'memorix.html', accent: '#059669', art: 'π' },
