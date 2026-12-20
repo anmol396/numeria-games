@@ -1,33 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Crack the CODE – Four Numbers. One Target. Can You Crack It?</title>
+  <title>Crack the CODE – Terracotta Cartridge Edition</title>
   <style>
     :root {
-      --bg: #F8FAFF;
-      --surface: #FFFFFF;
-      --surface-soft: #F2F5FF;
-      --purple: #7654D6;
-      --purple-dark: #5635B4;
-      --purple-soft: #EFEAFE;
-      --sky: #48A9E8;
-      --sky-soft: #E5F4FF;
-      --yellow: #FFD45C;
-      --yellow-soft: #FFF6D6;
-      --mint: #65CBA0;
-      --mint-dark: #3CA377;
-      --mint-soft: #E6F9F0;
-      --coral: #FF8290;
-      --coral-dark: #D85665;
-      --coral-soft: #FFEBEF;
-      --text: #24243A;
-      --muted: #5A5A76;
-      --border: #E0E6F7;
-      --shadow: 0 20px 44px -14px rgba(86, 53, 180, 0.14), 0 4px 12px rgba(36, 36, 58, 0.04);
-      --shadow-sm: 0 6px 14px rgba(36, 36, 58, 0.06);
-      --radius: 24px;
+      /* Page Backdrop (matches Memorix) */
+      --page-bg: #F2ECEC;
+
+      /* Dark Matte Charcoal Cartridge Shell (matches Memorix) */
+      --shell-top: #414141;
+      --shell-mid: #323232;
+      --shell-bot: #262626;
+      --shell-edge: #1B1B1B;
+
+      /* Unique Crack the CODE Palette: Warm Terracotta / Crimson Screen */
+      --screen-deep: #2E1514;
+      --screen-mid: #522320;
+      --screen-soft: #7A3530;
+
+      /* Warm Cream Text & Peach/Rose Bottom Strip */
+      --cream: #FAF3EC;
+      --cream-soft: #F5DFD8;
+      --strip: #F2C5B8;
+      --strip-dark: #D99B8A;
+      --strip-text: #2E1514;
+
+      /* Tactile Accents */
+      --mint: #7CE0B5;
+      --mint-dark: #2B8A61;
+      --coral: #F08A95;
+      --coral-dark: #B54350;
+      --gold: #FFD45C;
+      --sky: #9FD4F7;
+
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -38,177 +46,302 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html,
+    body {
       min-height: 100%;
       overflow-x: hidden;
     }
 
     body {
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--page-bg);
       background-image:
-        radial-gradient(circle at 12% 10%, rgba(72, 169, 232, 0.16) 0%, transparent 42%),
-        radial-gradient(circle at 88% 12%, rgba(255, 212, 92, 0.24) 0%, transparent 40%),
-        radial-gradient(circle at 86% 90%, rgba(101, 203, 160, 0.18) 0%, transparent 44%),
-        radial-gradient(circle at 12% 88%, rgba(255, 130, 144, 0.16) 0%, transparent 40%);
-      color: var(--text);
+        radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 0),
+        radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 0);
+      background-size: 18px 18px;
+      background-position: 0 0, 9px 9px;
+      color: var(--cream);
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: max(12px, env(safe-area-inset-top)) 12px max(24px, env(safe-area-inset-bottom));
+      padding: max(18px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
       line-height: 1.45;
     }
 
     .app-shell {
       width: 100%;
-      max-width: 660px;
+      max-width: 600px;
       position: relative;
       z-index: 1;
     }
 
-    .screen {
-      display: none;
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px 16px;
-      box-shadow: var(--shadow);
+    /* Matte Charcoal Game Cartridge Chassis (exact Memorix ratio & structure) */
+    .cartridge {
       position: relative;
+      background: linear-gradient(180deg, var(--shell-top) 0%, var(--shell-mid) 45%, var(--shell-bot) 100%);
+      border: 3px solid var(--shell-edge);
+      border-radius: 22px;
+      padding: 16px 34px 18px;
+      box-shadow:
+        0 26px 52px -18px rgba(0, 0, 0, 0.4),
+        0 6px 0 #181818,
+        inset 0 2px 1px rgba(255, 255, 255, 0.14),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .side-grips {
+      position: absolute;
+      top: 96px;
+      bottom: 86px;
+      width: 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .side-grips.left { left: 10px; }
+    .side-grips.right { right: 10px; }
+
+    .side-grips span {
+      display: block;
+      width: 100%;
+      height: 44px;
+      border-radius: 6px;
+      background: #232323;
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.85),
+        0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .cart-header {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .vent-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .vent-lines span {
+      display: block;
+      height: 4px;
+      border-radius: 99px;
+      background: #1B1B1B;
+      box-shadow:
+        inset 0 1px 2px rgba(0, 0, 0, 0.9),
+        0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .nameplate {
+      padding: 6px 26px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #3A3A3A 0%, #2C2C2C 100%);
+      border: 2px solid #202020;
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.4),
+        0 1px 0 rgba(255, 255, 255, 0.12);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 1.05rem;
+      letter-spacing: 0.16em;
+      color: #161616;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.16);
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    .label-frame {
+      border: 3px solid #161616;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--screen-deep);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+        0 2px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .cart-stage {
+      position: relative;
+      min-height: 350px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse at 70% 28%, var(--screen-soft) 0%, var(--screen-mid) 46%, var(--screen-deep) 88%),
+        var(--screen-deep);
       overflow: hidden;
     }
 
-    .screen::before {
+    .cart-stage > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .bottom-strip {
+      background: linear-gradient(180deg, #F7D7CD 0%, var(--strip) 100%);
+      border-top: 2px solid #2E1514;
+      color: var(--strip-text);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .cart-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 2px 0;
+    }
+
+    .screw {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #9B9B9B, #4A4A4A 70%, #242424);
+      border: 1.5px solid #181818;
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.35),
+        0 1px 0 rgba(255, 255, 255, 0.14);
+      position: relative;
+    }
+
+    .screw::before,
+    .screw::after {
       content: "";
       position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 5px;
-      background: linear-gradient(90deg, var(--purple), var(--sky), var(--yellow), var(--mint), var(--coral));
+      background: #232323;
+      border-radius: 1px;
+      top: 50%;
+      left: 50%;
+    }
+
+    .screw::before {
+      width: 9px;
+      height: 2px;
+      transform: translate(-50%, -50%) rotate(-32deg);
+    }
+
+    .screw::after {
+      width: 2px;
+      height: 9px;
+      transform: translate(-50%, -50%) rotate(-32deg);
+    }
+
+    .speaker-slits {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .speaker-slits span {
+      display: block;
+      width: 4px;
+      height: 20px;
+      border-radius: 99px;
+      background: #171717;
+      box-shadow:
+        inset 0 1px 3px rgba(0, 0, 0, 0.9),
+        1px 0 0 rgba(255, 255, 255, 0.1);
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      width: 100%;
     }
 
     .screen.active {
       display: block;
-      animation: screenIn 0.34s var(--ease) forwards;
+      animation: screenIn 0.28s var(--ease) forwards;
     }
 
     @keyframes screenIn {
-      from { opacity: 0; transform: translateY(12px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .text-center { text-align: center; }
 
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border: none;
-      border-radius: 15px;
-      padding: 12px 15px;
-      min-height: 46px;
-      font-family: inherit;
-      font-size: 0.92rem;
+    /* Typography */
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
       font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.14s var(--ease), box-shadow 0.16s ease, background-color 0.16s ease, opacity 0.16s ease;
-      touch-action: manipulation;
-      user-select: none;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--strip);
+      margin-bottom: 6px;
     }
 
-    .btn:hover:not(:disabled) { transform: translateY(-2px); }
-    .btn:active:not(:disabled) { transform: translateY(1px) scale(0.97); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
-    .btn-block { width: 100%; }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--purple) 0%, #8A69EB 100%);
-      color: #FFFFFF;
-      box-shadow: 0 10px 22px rgba(118, 84, 214, 0.28);
-    }
-
-    .btn-secondary {
-      background: #F2F5FF;
-      color: var(--purple-dark);
-      border: 1.5px solid #D6DCF7;
-    }
-
-    .btn-mint {
-      background: linear-gradient(135deg, #4AC08E, var(--mint));
-      color: #FFFFFF;
-      box-shadow: 0 8px 18px rgba(101, 203, 160, 0.32);
-    }
-
-    .btn-coral {
-      background: linear-gradient(135deg, #EF6B7A, var(--coral));
-      color: #FFFFFF;
-      box-shadow: 0 8px 18px rgba(255, 130, 144, 0.3);
-    }
-
-    .btn-sm {
-      min-height: 36px;
-      padding: 6px 11px;
-      font-size: 0.78rem;
-      border-radius: 11px;
-    }
-
-    /* Welcome Screen */
     .hero-title {
-      font-size: clamp(2.4rem, 9vw, 3.4rem);
+      font-size: clamp(2.15rem, 8vw, 3.15rem);
       font-weight: 900;
-      letter-spacing: 0.04em;
-      line-height: 1.04;
-      background: linear-gradient(125deg, var(--purple) 15%, var(--sky) 85%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      letter-spacing: 0.03em;
+      line-height: 0.98;
+      color: var(--cream);
+      text-transform: uppercase;
       margin-bottom: 6px;
     }
 
     .hero-tagline {
-      font-size: clamp(1rem, 3.8vw, 1.2rem);
+      font-size: 0.98rem;
       font-weight: 800;
-      color: var(--text);
-      margin-bottom: 16px;
+      color: var(--cream-soft);
+      margin-bottom: 14px;
     }
 
     .welcome-visual {
-      background: linear-gradient(135deg, #F5F8FF 0%, #FFFDF4 100%);
-      border: 2px solid #DCE3F6;
-      border-radius: 22px;
-      padding: 16px 12px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-sm);
+      background: rgba(29, 12, 12, 0.56);
+      border: 1.5px solid rgba(242, 197, 184, 0.35);
+      border-radius: 12px;
+      padding: 14px 12px;
+      margin-bottom: 14px;
     }
 
     .floating-ops {
       display: flex;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 10px;
     }
 
     .op-chip {
       width: 34px;
       height: 34px;
-      border-radius: 11px;
+      border-radius: 8px;
       display: grid;
       place-items: center;
-      font-size: 1.1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.05rem;
       font-weight: 900;
+      background: var(--screen-mid);
+      border: 1.5px solid var(--strip);
+      color: var(--cream);
       animation: floatOp 3s ease-in-out infinite;
     }
 
-    .op-chip:nth-child(1) { background: var(--sky-soft); color: #196CA6; }
-    .op-chip:nth-child(2) { background: var(--coral-soft); color: var(--coral-dark); animation-delay: -0.75s; }
-    .op-chip:nth-child(3) { background: var(--mint-soft); color: var(--mint-dark); animation-delay: -1.5s; }
-    .op-chip:nth-child(4) { background: var(--yellow-soft); color: #825900; animation-delay: -2.25s; }
+    .op-chip:nth-child(2) { animation-delay: -0.75s; }
+    .op-chip:nth-child(3) { animation-delay: -1.5s; }
+    .op-chip:nth-child(4) { animation-delay: -2.25s; }
 
     @keyframes floatOp {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
+      50% { transform: translateY(-5px); }
     }
 
     .welcome-tiles-row {
@@ -221,38 +354,99 @@
     }
 
     .demo-num-tile {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: #FFFFFF;
-      border: 2px solid #CFD8F2;
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      background: var(--screen-mid);
+      border: 2px solid var(--strip);
+      box-shadow: -2px 3px 0 #1B0B0A;
       display: grid;
       place-items: center;
-      font-size: 1.2rem;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.25rem;
       font-weight: 900;
-      color: var(--purple-dark);
-      box-shadow: var(--shadow-sm);
+      color: var(--cream);
     }
 
     .target-callout {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: linear-gradient(135deg, var(--purple), var(--sky));
-      color: #FFFFFF;
+      background: var(--cream);
+      color: var(--screen-deep);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-weight: 900;
-      font-size: 1.05rem;
-      padding: 8px 18px;
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      padding: 6px 16px;
       border-radius: 99px;
-      box-shadow: 0 8px 18px rgba(118, 84, 214, 0.25);
+      border: 2px solid var(--screen-deep);
     }
 
     .welcome-intro {
-      font-size: 0.96rem;
-      font-weight: 600;
-      color: var(--text);
-      max-width: 480px;
+      font-size: 0.88rem;
+      color: var(--cream-soft);
+      max-width: 440px;
       margin: 0 auto 18px;
+    }
+
+    /* Buttons (tactile Memorix press) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 10px;
+      padding: 12px 15px;
+      min-height: 46px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.15s ease;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .btn:active:not(:disabled) { transform: translateY(3px); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-block { width: 100%; }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #FCF2EE 0%, var(--strip) 100%);
+      color: var(--screen-deep);
+      border: 2px solid var(--screen-deep);
+      box-shadow: 0 4px 0 #180A0A;
+    }
+
+    .btn-secondary {
+      background: rgba(29, 12, 12, 0.62);
+      color: var(--cream);
+      border: 2px solid rgba(242, 197, 184, 0.45);
+      box-shadow: 0 4px 0 #180A0A;
+    }
+
+    .btn-mint {
+      background: linear-gradient(180deg, #B5F0D6 0%, var(--mint) 100%);
+      color: #0E2B1E;
+      border: 2px solid #0E2B1E;
+      box-shadow: 0 4px 0 #091C13;
+    }
+
+    .btn-coral {
+      background: linear-gradient(180deg, #F8B6BD 0%, var(--coral) 100%);
+      color: #2E1514;
+      border: 2px solid #2E1514;
+      box-shadow: 0 4px 0 #180A0A;
+    }
+
+    .btn-sm {
+      min-height: 34px;
+      padding: 5px 11px;
+      font-size: 0.74rem;
+      border-radius: 8px;
     }
 
     /* Main Game Header */
@@ -261,18 +455,17 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
     }
 
     .brand-mark {
-      font-size: 1.45rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.96rem;
       font-weight: 900;
-      letter-spacing: 0.04em;
-      background: linear-gradient(125deg, var(--purple), var(--sky));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--strip);
     }
 
     .header-actions {
@@ -285,55 +478,58 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      background: #F7F9FF;
-      border: 1.5px solid #E2E8F8;
-      border-radius: 14px;
+      background: rgba(29, 12, 12, 0.52);
+      border: 1px solid rgba(242, 197, 184, 0.28);
+      border-radius: 10px;
       padding: 8px 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .prog-circle {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
-      border: 2.5px solid var(--purple);
-      background: #FFFFFF;
-      transition: transform 0.24s var(--ease), background-color 0.24s ease;
+      border: 2px solid var(--strip);
+      background: transparent;
+      transition: transform 0.2s var(--ease), background-color 0.2s ease;
     }
 
     .prog-circle.done {
       background: var(--mint);
-      border-color: var(--mint-dark);
-      transform: scale(1.12);
+      border-color: var(--mint);
+      transform: scale(1.1);
     }
 
     .prog-circle.active {
-      box-shadow: 0 0 0 4px rgba(118, 84, 214, 0.2);
+      background: var(--cream);
+      box-shadow: 0 0 0 4px rgba(242, 197, 184, 0.25);
     }
 
     /* Target Hero Display */
     .target-hero-box {
-      background: linear-gradient(135deg, #F3F0FF 0%, #ECF7FF 100%);
-      border: 2px solid #D5CDF7;
-      border-radius: 22px;
-      padding: 14px 16px;
+      background: rgba(29, 12, 12, 0.55);
+      border: 1.5px solid rgba(242, 197, 184, 0.36);
+      border-radius: 12px;
+      padding: 12px 16px;
       text-align: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .target-eyebrow {
-      font-size: 0.74rem;
-      font-weight: 900;
-      letter-spacing: 0.1em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--purple-dark);
+      color: var(--strip);
     }
 
     .target-number {
-      font-size: clamp(2.4rem, 9vw, 3.3rem);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(2.2rem, 8vw, 3.1rem);
       font-weight: 900;
       line-height: 1.05;
-      color: var(--text);
+      color: var(--cream);
       margin-top: 2px;
     }
 
@@ -341,77 +537,73 @@
     .numbers-tray {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 9px;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .num-tile {
-      min-height: 62px;
-      border-radius: 18px;
-      border: 2px solid #CFD8F2;
-      background: #FFFFFF;
-      color: var(--text);
-      font-family: inherit;
-      font-size: clamp(1.3rem, 5vw, 1.7rem);
+      min-height: 56px;
+      border-radius: 10px;
+      border: 2px solid var(--strip);
+      background: var(--screen-mid);
+      color: var(--cream);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(1.3rem, 5vw, 1.65rem);
       font-weight: 900;
       cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.14s var(--ease), background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      box-shadow: -2px 3px 0 #1B0B0A;
+      transition: transform 0.1s ease, background-color 0.12s ease, opacity 0.14s ease;
       touch-action: manipulation;
+      user-select: none;
     }
 
-    .num-tile:hover:not(:disabled) {
-      transform: translateY(-2px);
-      border-color: var(--purple);
+    .num-tile:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #1B0B0A;
     }
 
     .num-tile.selected {
-      background: var(--purple);
-      color: #FFFFFF;
-      border-color: var(--purple-dark);
-      transform: scale(1.04);
+      background: var(--cream);
+      color: var(--screen-deep);
+      border-color: #FFFFFF;
     }
 
     .num-tile.used {
-      background: #EEF2FB;
-      color: #9AA3BE;
-      border-color: #DCE2F2;
+      background: rgba(29, 12, 12, 0.45);
+      color: rgba(245, 223, 216, 0.35);
+      border-color: rgba(242, 197, 184, 0.2);
       opacity: 0.55;
       cursor: not-allowed;
       box-shadow: none;
-      transform: none;
     }
 
     /* Operator Buttons */
     .ops-tray {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 9px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .op-btn {
-      min-height: 52px;
-      border-radius: 16px;
-      border: 2px solid #D6DCF5;
-      background: #F7F9FF;
-      color: var(--purple-dark);
-      font-family: inherit;
-      font-size: 1.45rem;
+      min-height: 46px;
+      border-radius: 8px;
+      border: 2px solid #1E0B0B;
+      background: linear-gradient(180deg, #8A403A 0%, #632A26 100%);
+      color: var(--cream);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.35rem;
       font-weight: 900;
       cursor: pointer;
-      transition: transform 0.12s var(--ease), background-color 0.14s ease, border-color 0.14s ease;
+      box-shadow: 0 3px 0 #1B0B0A;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
       touch-action: manipulation;
-    }
-
-    .op-btn:hover:not(:disabled) {
-      transform: translateY(-2px);
-      background: var(--purple-soft);
-      border-color: var(--purple);
+      user-select: none;
     }
 
     .op-btn:active:not(:disabled) {
-      transform: scale(0.95);
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #1B0B0A;
     }
 
     .op-btn:disabled {
@@ -421,126 +613,118 @@
 
     /* Expression Builder Area */
     .expr-box {
-      min-height: 62px;
-      background: #F6F8FF;
-      border: 2px solid #DCE3F6;
-      border-radius: 18px;
-      padding: 12px 14px;
+      min-height: 58px;
+      background: rgba(29, 12, 12, 0.62);
+      border: 1.5px solid rgba(242, 197, 184, 0.34);
+      border-radius: 10px;
+      padding: 10px 12px;
       margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 7px;
-      font-size: clamp(1.15rem, 4.4vw, 1.5rem);
+      gap: 6px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(1.1rem, 4.4vw, 1.45rem);
       font-weight: 900;
-      color: var(--text);
+      color: var(--cream);
     }
 
     .expr-placeholder {
-      font-size: 0.88rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: var(--muted);
+      color: var(--strip);
     }
 
     .expr-token-num {
-      background: var(--purple-soft);
-      color: var(--purple-dark);
-      border: 1.5px solid #CBBBF7;
-      border-radius: 10px;
+      background: var(--screen-mid);
+      color: var(--cream);
+      border: 1.5px solid var(--strip);
+      border-radius: 7px;
       padding: 2px 9px;
-      animation: tokenPop 0.16s var(--ease);
+      animation: tokenPop 0.14s var(--ease);
     }
 
     .expr-token-op {
-      background: var(--sky-soft);
-      color: #166399;
-      border: 1.5px solid #B5DDF8;
-      border-radius: 10px;
+      background: rgba(242, 197, 184, 0.2);
+      color: var(--strip);
+      border: 1.5px solid rgba(242, 197, 184, 0.5);
+      border-radius: 7px;
       padding: 2px 8px;
-      animation: tokenPop 0.16s var(--ease);
+      animation: tokenPop 0.14s var(--ease);
     }
 
     @keyframes tokenPop {
-      from { transform: scale(0.82); opacity: 0.4; }
+      from { transform: scale(0.84); opacity: 0.4; }
       to { transform: scale(1); opacity: 1; }
     }
 
     .feedback-msg {
-      min-height: 42px;
-      border-radius: 14px;
-      background: #F5F7FF;
-      border: 1.5px solid #E0E6F7;
+      min-height: 38px;
+      border-radius: 8px;
+      background: rgba(29, 12, 12, 0.58);
+      border: 1.5px solid rgba(242, 197, 184, 0.34);
       padding: 8px 12px;
-      font-size: 0.84rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: var(--text);
-      margin-bottom: 12px;
+      color: var(--cream);
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
     }
 
-    .feedback-msg.hidden {
-      display: none;
-    }
-
-    .feedback-msg.error {
-      background: var(--coral-soft);
-      border-color: #F7BDC5;
-      color: var(--coral-dark);
-    }
-
-    .feedback-msg.hint {
-      background: var(--purple-soft);
-      border-color: #C9B9F7;
-      color: var(--purple-dark);
-    }
+    .feedback-msg.hidden { display: none; }
+    .feedback-msg.error { background: rgba(240, 138, 149, 0.18); border-color: var(--coral); color: #FFB5BD; }
+    .feedback-msg.hint { background: rgba(255, 212, 92, 0.16); border-color: var(--gold); color: #FFE699; }
 
     .success-card {
       display: none;
-      background: linear-gradient(135deg, #E6F9F0 0%, #EEF8FF 100%);
-      border: 2px solid #8DDFBA;
-      border-radius: 18px;
+      background: rgba(124, 224, 181, 0.16);
+      border: 2px solid var(--mint);
+      border-radius: 10px;
       padding: 12px 14px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       text-align: center;
-      animation: screenIn 0.25s var(--ease);
+      animation: screenIn 0.24s var(--ease);
     }
 
-    .success-card.active {
-      display: block;
-    }
+    .success-card.active { display: block; }
 
     .success-title {
-      font-size: 1.2rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.15rem;
       font-weight: 900;
-      color: #176E48;
+      color: var(--mint);
     }
 
     .success-sub {
-      font-size: 0.86rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
       font-weight: 800;
-      color: var(--text);
+      color: var(--cream);
       margin-top: 2px;
     }
 
     .builder-actions {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr 1.4fr;
-      gap: 8px;
+      grid-template-columns: 1fr 1fr 1fr 1.35fr;
+      gap: 7px;
     }
 
     /* Round & Final Summary Screens */
     .summary-badge {
       display: inline-block;
-      background: var(--mint-soft);
-      border: 1.5px solid #96E0BE;
-      color: #18704A;
-      font-size: 0.76rem;
-      font-weight: 900;
-      letter-spacing: 0.08em;
+      background: rgba(29, 12, 12, 0.6);
+      border: 1px solid var(--strip);
+      color: var(--strip);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       padding: 5px 14px;
       border-radius: 99px;
@@ -548,39 +732,41 @@
     }
 
     .summary-title {
-      font-size: clamp(1.6rem, 6vw, 2.25rem);
+      font-size: clamp(1.45rem, 5.5vw, 2.05rem);
       font-weight: 900;
-      color: var(--text);
+      color: var(--cream);
+      text-transform: uppercase;
       margin-bottom: 14px;
     }
 
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
-      margin-bottom: 18px;
+      gap: 8px;
+      margin-bottom: 14px;
       text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     .stat-box {
-      background: #F6F8FF;
-      border: 1.5px solid #E1E7F8;
-      border-radius: 16px;
-      padding: 11px 13px;
+      background: rgba(29, 12, 12, 0.55);
+      border: 1px solid rgba(242, 197, 184, 0.3);
+      border-radius: 8px;
+      padding: 10px 12px;
     }
 
     .stat-label {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
+      letter-spacing: 0.06em;
+      color: var(--strip);
     }
 
     .stat-val {
-      font-size: 1.22rem;
+      font-size: 1.15rem;
       font-weight: 900;
-      color: var(--text);
+      color: var(--cream);
       margin-top: 2px;
     }
 
@@ -589,14 +775,13 @@
       gap: 9px;
     }
 
-    @media (max-width: 500px) {
-      .screen {
-        padding: 18px 12px;
-        border-radius: 20px;
-      }
-      .builder-actions {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    @media (max-width: 480px) {
+      .cartridge { padding: 14px 18px 14px; border-radius: 18px; }
+      .side-grips { display: none; }
+      .nameplate { padding: 5px 16px; font-size: 0.9rem; }
+      .cart-stage { min-height: 310px; padding: 18px 14px; }
+      .bottom-strip { padding: 8px 12px; font-size: 0.74rem; }
+      .builder-actions { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -607,169 +792,208 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="shared/cartridge/game-shell.css" />
+  <script defer src="shared/cartridge/audio.js"></script>
+  <script defer src="shared/cartridge/game-shell.js" data-num="02" data-cat="Number Deduction"></script>
 </head>
+
 <body>
   <main class="app-shell">
-    <!-- WELCOME SCREEN -->
-    <section id="screen-welcome" class="screen active text-center" aria-label="Welcome to Crack the CODE">
-      <h1 class="hero-title">Crack the CODE</h1>
-      <p class="hero-tagline">Four Numbers. One Target. Can You Crack It?</p>
+    <div class="cartridge">
+      <!-- Side Grip Notches -->
+      <div class="side-grips left" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="side-grips right" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
-      <div class="welcome-visual" aria-hidden="true">
-        <div class="floating-ops">
-          <span class="op-chip">+</span>
-          <span class="op-chip">−</span>
-          <span class="op-chip">×</span>
-          <span class="op-chip">÷</span>
+      <!-- Embossed Header Nameplate -->
+      <header class="cart-header">
+        <div class="vent-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="nameplate">CRACK CODE</div>
+        <div class="vent-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+      </header>
+
+      <!-- Recessed Screen Label Frame -->
+      <div class="label-frame">
+        <div class="cart-stage">
+          <!-- WELCOME SCREEN -->
+          <section id="screen-welcome" class="screen active text-center" aria-label="Welcome to Crack the CODE">
+            <div class="eyebrow">Target Deduction Unit</div>
+            <h1 class="hero-title">Crack the CODE</h1>
+            <p class="hero-tagline">Four Numbers. One Target. Can You Crack It?</p>
+
+            <div class="welcome-visual" aria-hidden="true">
+              <div class="floating-ops">
+                <span class="op-chip">+</span>
+                <span class="op-chip">−</span>
+                <span class="op-chip">×</span>
+                <span class="op-chip">÷</span>
+              </div>
+              <div class="welcome-tiles-row">
+                <div class="demo-num-tile">3</div>
+                <div class="demo-num-tile">5</div>
+                <div class="demo-num-tile">8</div>
+                <div class="demo-num-tile">10</div>
+              </div>
+              <div class="target-callout">TARGET: 24</div>
+            </div>
+
+            <p class="welcome-intro">
+              Four numbers. One target. Use your mathematical creativity to find the answer!
+            </p>
+
+            <button type="button" class="btn btn-primary btn-block" id="btnPlayNow">
+              PLAY NOW
+            </button>
+          </section>
+
+          <!-- MAIN GAME SCREEN -->
+          <section id="screen-game" class="screen" aria-label="Crack the CODE Gameplay">
+            <div class="game-header">
+              <div class="brand-mark">Crack the CODE</div>
+              <div class="header-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="btnRestartSession">RESTART</button>
+                <button type="button" class="btn btn-coral btn-sm" id="btnFinishGame">FINISH</button>
+              </div>
+            </div>
+
+            <div class="round-progress-bar" aria-label="Round progress">
+              <div class="prog-circle active" id="progDot0"></div>
+              <div class="prog-circle" id="progDot1"></div>
+              <div class="prog-circle" id="progDot2"></div>
+              <div class="prog-circle" id="progDot3"></div>
+              <div class="prog-circle" id="progDot4"></div>
+            </div>
+
+            <div class="target-hero-box">
+              <div class="target-eyebrow">Target Number</div>
+              <div class="target-number" id="targetNumberDisplay">24</div>
+            </div>
+
+            <div class="numbers-tray" id="numbersTray" role="group" aria-label="Four given numbers"></div>
+
+            <div class="ops-tray" role="group" aria-label="Mathematical operators">
+              <button type="button" class="op-btn" data-op="+">+</button>
+              <button type="button" class="op-btn" data-op="-">−</button>
+              <button type="button" class="op-btn" data-op="*">×</button>
+              <button type="button" class="op-btn" data-op="/">÷</button>
+            </div>
+
+            <div class="expr-box" id="exprBox" aria-live="polite">
+              <span class="expr-placeholder">Tap a number, pick an operator, and use all 4 numbers once.</span>
+            </div>
+
+            <div id="successCard" class="success-card" aria-live="polite">
+              <div class="success-title">TARGET HIT!</div>
+              <div class="success-sub" id="successDetail"></div>
+            </div>
+
+            <div class="feedback-msg hidden" id="feedbackMsg" role="status" aria-live="polite"></div>
+
+            <div class="builder-actions">
+              <button type="button" class="btn btn-secondary" id="btnUndo">UNDO</button>
+              <button type="button" class="btn btn-secondary" id="btnClear">CLEAR</button>
+              <button type="button" class="btn btn-secondary" id="btnHint">HINT</button>
+              <button type="button" class="btn btn-mint" id="btnSubmit">SUBMIT</button>
+            </div>
+          </section>
+
+          <!-- ROUND COMPLETION SCREEN -->
+          <section id="screen-round" class="screen text-center" aria-label="Round Complete">
+            <div class="summary-badge">Round Complete</div>
+            <h2 class="summary-title">FANTASTIC! YOU HIT THE TARGET!</h2>
+
+            <div class="stats-grid">
+              <div class="stat-box">
+                <div class="stat-label">Puzzles Completed</div>
+                <div class="stat-val">5 / 5</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Round Score</div>
+                <div class="stat-val" id="roundScoreVal">0</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Overall Score</div>
+                <div class="stat-val" id="roundOverallVal">0</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Correct Answers</div>
+                <div class="stat-val" id="roundCorrectVal">0</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Hints Used</div>
+                <div class="stat-val" id="roundHintsVal">0</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Accuracy</div>
+                <div class="stat-val" id="roundAccuracyVal">100%</div>
+              </div>
+            </div>
+
+            <div class="stack-btns">
+              <button type="button" class="btn btn-primary btn-block" id="btnContinueRound">
+                CONTINUE
+              </button>
+              <button type="button" class="btn btn-secondary btn-block" id="btnFinishFromRound">
+                FINISH GAME
+              </button>
+            </div>
+          </section>
+
+          <!-- FINAL RESULTS SCREEN -->
+          <section id="screen-results" class="screen text-center" aria-label="Final Results">
+            <div class="summary-badge">Session Summary</div>
+            <h2 class="summary-title">YOUR RESULTS</h2>
+
+            <div class="stats-grid">
+              <div class="stat-box">
+                <div class="stat-label">Total Puzzles Solved</div>
+                <div class="stat-val" id="resSolved">0</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Total Score</div>
+                <div class="stat-val" id="resScore">0</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Average Solving Time</div>
+                <div class="stat-val" id="resAvgTime">0.0s</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Accuracy</div>
+                <div class="stat-val" id="resAccuracy">0%</div>
+              </div>
+              <div class="stat-box" style="grid-column: 1 / -1;">
+                <div class="stat-label">Best Score</div>
+                <div class="stat-val" id="resBest">0</div>
+              </div>
+            </div>
+
+            <div class="stack-btns">
+              <button type="button" class="btn btn-primary btn-block" id="btnPlayAgain">
+                PLAY AGAIN
+              </button>
+              <button type="button" class="btn btn-secondary btn-block" id="btnBackHome">
+                BACK TO HOME
+              </button>
+            </div>
+          </section>
         </div>
-        <div class="welcome-tiles-row">
-          <div class="demo-num-tile">3</div>
-          <div class="demo-num-tile">5</div>
-          <div class="demo-num-tile">8</div>
-          <div class="demo-num-tile">10</div>
+
+        <!-- Peach/Rose Bottom Cartridge Strip -->
+        <div class="bottom-strip">
+          <span>Nº 02</span>
+          <span>NUMBER DEDUCTION</span>
         </div>
-        <div class="target-callout">TARGET: 24</div>
       </div>
 
-      <p class="welcome-intro">
-        Four numbers. One target. Use your mathematical creativity to find the answer!
-      </p>
-
-      <button type="button" class="btn btn-primary btn-block" id="btnPlayNow">
-        PLAY NOW
-      </button>
-    </section>
-
-    <!-- MAIN GAME SCREEN -->
-    <section id="screen-game" class="screen" aria-label="Crack the CODE Gameplay">
-      <div class="game-header">
-        <div class="brand-mark">Crack the CODE</div>
-        <div class="header-actions">
-          <button type="button" class="btn btn-secondary btn-sm" id="btnRestartSession">RESTART</button>
-          <button type="button" class="btn btn-coral btn-sm" id="btnFinishGame">FINISH</button>
+      <!-- Bottom Screws & Speaker Slits -->
+      <footer class="cart-footer" aria-hidden="true">
+        <span class="screw"></span>
+        <div class="speaker-slits">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
-      </div>
-
-      <div class="round-progress-bar" aria-label="Round progress">
-        <div class="prog-circle active" id="progDot0"></div>
-        <div class="prog-circle" id="progDot1"></div>
-        <div class="prog-circle" id="progDot2"></div>
-        <div class="prog-circle" id="progDot3"></div>
-        <div class="prog-circle" id="progDot4"></div>
-      </div>
-
-      <div class="target-hero-box">
-        <div class="target-eyebrow">Target Number</div>
-        <div class="target-number" id="targetNumberDisplay">24</div>
-      </div>
-
-      <div class="numbers-tray" id="numbersTray" role="group" aria-label="Four given numbers"></div>
-
-      <div class="ops-tray" role="group" aria-label="Mathematical operators">
-        <button type="button" class="op-btn" data-op="+">+</button>
-        <button type="button" class="op-btn" data-op="-">−</button>
-        <button type="button" class="op-btn" data-op="*">×</button>
-        <button type="button" class="op-btn" data-op="/">÷</button>
-      </div>
-
-      <div class="expr-box" id="exprBox" aria-live="polite">
-        <span class="expr-placeholder">Tap a number, pick an operator, and use all 4 numbers once.</span>
-      </div>
-
-      <div id="successCard" class="success-card" aria-live="polite">
-        <div class="success-title">TARGET HIT!</div>
-        <div class="success-sub" id="successDetail"></div>
-      </div>
-
-      <div class="feedback-msg hidden" id="feedbackMsg" role="status" aria-live="polite"></div>
-
-      <div class="builder-actions">
-        <button type="button" class="btn btn-secondary" id="btnUndo">UNDO</button>
-        <button type="button" class="btn btn-secondary" id="btnClear">CLEAR</button>
-        <button type="button" class="btn btn-secondary" id="btnHint">HINT</button>
-        <button type="button" class="btn btn-mint" id="btnSubmit">SUBMIT</button>
-      </div>
-    </section>
-
-    <!-- ROUND COMPLETION SCREEN -->
-    <section id="screen-round" class="screen text-center" aria-label="Round Complete">
-      <div class="summary-badge">Round Complete</div>
-      <h2 class="summary-title">FANTASTIC! YOU HIT THE TARGET!</h2>
-
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-label">Puzzles Completed</div>
-          <div class="stat-val">5 / 5</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Round Score</div>
-          <div class="stat-val" id="roundScoreVal">0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Overall Score</div>
-          <div class="stat-val" id="roundOverallVal">0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Correct Answers</div>
-          <div class="stat-val" id="roundCorrectVal">0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Hints Used</div>
-          <div class="stat-val" id="roundHintsVal">0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Accuracy</div>
-          <div class="stat-val" id="roundAccuracyVal">100%</div>
-        </div>
-      </div>
-
-      <div class="stack-btns">
-        <button type="button" class="btn btn-primary btn-block" id="btnContinueRound">
-          CONTINUE
-        </button>
-        <button type="button" class="btn btn-secondary btn-block" id="btnFinishFromRound">
-          FINISH GAME
-        </button>
-      </div>
-    </section>
-
-    <!-- FINAL RESULTS SCREEN -->
-    <section id="screen-results" class="screen text-center" aria-label="Final Results">
-      <div class="summary-badge">Session Summary</div>
-      <h2 class="summary-title">YOUR RESULTS</h2>
-
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-label">Total Puzzles Solved</div>
-          <div class="stat-val" id="resSolved">0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Total Score</div>
-          <div class="stat-val" id="resScore">0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Average Solving Time</div>
-          <div class="stat-val" id="resAvgTime">0.0s</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Accuracy</div>
-          <div class="stat-val" id="resAccuracy">0%</div>
-        </div>
-        <div class="stat-box" style="grid-column: 1 / -1;">
-          <div class="stat-label">Best Score</div>
-          <div class="stat-val" id="resBest">0</div>
-        </div>
-      </div>
-
-      <div class="stack-btns">
-        <button type="button" class="btn btn-primary btn-block" id="btnPlayAgain">
-          PLAY AGAIN
-        </button>
-        <button type="button" class="btn btn-secondary btn-block" id="btnBackHome">
-          BACK TO HOME
-        </button>
-      </div>
-    </section>
+        <span class="screw"></span>
+      </footer>
+    </div>
   </main>
 
   <script>
@@ -1527,4 +1751,5 @@
     })();
   </script>
 </body>
+
 </html>
