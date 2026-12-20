@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MEMORIX – Soft Pink Cartridge Edition</title>
+  <title>MEMORIX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       /* Page Backdrop */
@@ -48,7 +51,7 @@
     }
 
     body {
-      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: 'Rajdhani', sans-serif;
       background-color: var(--page-bg);
       background-image:
         radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 0),
@@ -193,7 +196,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.84rem;
       font-weight: 800;
       letter-spacing: 0.08em;
@@ -276,7 +279,7 @@
 
     /* Typography */
     .eyebrow {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
       font-size: 0.74rem;
       font-weight: 800;
       letter-spacing: 0.14em;
@@ -319,7 +322,7 @@
       border-radius: 12px;
       background: rgba(29, 16, 20, 0.55);
       border: 1.5px solid rgba(232, 192, 200, 0.35);
-      font-family: Georgia, 'Times New Roman', serif;
+      font-family: 'Rajdhani', sans-serif;
       font-size: 2.2rem;
       font-weight: 900;
       letter-spacing: 0.18em;
@@ -333,21 +336,6 @@
       margin: 0 auto 16px;
     }
 
-    .best-strip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(29, 16, 20, 0.6);
-      border: 1px solid rgba(232, 192, 200, 0.42);
-      border-radius: 99px;
-      padding: 6px 16px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--cream);
-      margin-bottom: 18px;
-    }
-
     /* HUD */
     .hud-bar {
       display: flex;
@@ -359,7 +347,7 @@
       border-radius: 10px;
       padding: 8px 12px;
       margin-bottom: 16px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
       flex-wrap: wrap;
     }
 
@@ -389,7 +377,7 @@
       background: rgba(232, 192, 200, 0.14);
       border: 1px solid rgba(232, 192, 200, 0.4);
       color: var(--cream);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
       font-size: 0.7rem;
       font-weight: 800;
       letter-spacing: 0.08em;
@@ -412,7 +400,7 @@
       border-radius: 10px;
       padding: 13px 20px;
       min-height: 48px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family:'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
       font-size: 0.92rem;
       font-weight: 900;
       letter-spacing: 0.08em;
@@ -467,10 +455,10 @@
     /* Prep Screen */
     .prep-stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
       margin: 16px 0 18px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
     }
 
     .prep-stat-box {
@@ -507,7 +495,7 @@
     }
 
     .countdown-num {
-      font-family: Georgia, 'Times New Roman', serif;
+      font-family: 'Rajdhani', sans-serif;
       font-size: 3.6rem;
       font-weight: 900;
       color: var(--cream);
@@ -524,7 +512,7 @@
     /* Progress Bar */
     .level-progress-wrap {
       margin-bottom: 16px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
     }
 
     .level-progress-meta {
@@ -585,7 +573,7 @@
       box-shadow: -3px 4px 0 #1F1115;
       display: grid;
       place-items: center;
-      font-family: Georgia, 'Times New Roman', serif;
+      font-family: 'Rajdhani', sans-serif;
       font-size: clamp(1.8rem, 6vw, 2.4rem);
       font-weight: 900;
       color: var(--cream);
@@ -614,7 +602,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
       font-size: 0.76rem;
       font-weight: 700;
       color: var(--blush);
@@ -642,7 +630,7 @@
       background: #4E2F37;
       border: 2px solid var(--cream);
       color: var(--cream);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
       font-size: 1.2rem;
       font-weight: 900;
       display: grid;
@@ -685,7 +673,7 @@
       border: 2px solid #241318;
       background: linear-gradient(180deg, #633D47 0%, #4A2B33 100%);
       color: var(--cream);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
       font-size: 1.22rem;
       font-weight: 900;
       cursor: pointer;
@@ -718,7 +706,7 @@
       border-radius: 12px;
       padding: 20px 16px;
       margin-bottom: 16px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
     }
 
     .result-success {
@@ -766,7 +754,7 @@
       border: 1px solid rgba(232, 192, 200, 0.45);
       border-radius: 6px;
       padding: 4px 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
       font-size: 1rem;
       font-weight: 900;
       color: var(--cream);
@@ -793,7 +781,7 @@
       border-radius: 12px;
       padding: 18px 14px;
       margin-bottom: 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
     }
 
     .summary-hero-label {
@@ -813,25 +801,29 @@
     }
 
     .summary-title-badge {
-      display: inline-block;
-      border: 1px solid var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 140px;
+      margin-top: 14px;
+      padding: 20px;
+      border: 2px solid var(--blush);
+      border-radius: 12px;
       color: var(--cream);
-      font-size: 0.76rem;
+      font-size: clamp(2rem, 7vw, 3.2rem);
       font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 4px 12px;
-      border-radius: 99px;
-      margin-top: 4px;
+      letter-spacing: 0.06em;
+      line-height: 1.1;
+      text-align: center;
     }
-
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       margin-bottom: 16px;
       text-align: left;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
     }
 
     .stat-card {
@@ -922,10 +914,6 @@
               Start with a 4-digit sequence and watch it grow longer and faster with every level you clear. Enter the digits back in exact order.
             </p>
 
-            <div class="best-strip">
-              PERSONAL BEST: <span id="welcomeBestScore">0</span>
-            </div>
-
             <button type="button" class="btn btn-primary btn-block" id="btnStartChallenge">
               START CHALLENGE
             </button>
@@ -947,16 +935,12 @@
                 <div class="prep-stat-label">Score</div>
                 <div class="prep-stat-val" id="prepScore">0</div>
               </div>
-              <div class="prep-stat-box">
-                <div class="prep-stat-label">Best</div>
-                <div class="prep-stat-val" id="prepBest">0</div>
-              </div>
             </div>
 
             <div class="countdown-circle">
               <span id="prepCountdownNum" class="countdown-num">3</span>
             </div>
-            <p style="font-family: ui-monospace, monospace; font-size: 0.78rem; color: var(--blush);">
+            <p style="font-family: 'Rajdhani', sans-serif, monospace; font-size: 0.78rem; color: var(--blush);">
               Starting sequence automatically...
             </p>
           </section>
@@ -1056,9 +1040,7 @@
           <!-- SCREEN 6: SUMMARY -->
           <section id="screen-summary" class="screen text-center" aria-label="Game Results">
             <div class="eyebrow">Session Complete</div>
-            <div id="newBestBanner" class="new-best-banner" style="display: none;">
-              NEW PERSONAL BEST RECORD!
-            </div>
+            
 
             <div class="summary-hero-score">
               <div class="summary-hero-label">Final Score</div>
@@ -1066,32 +1048,6 @@
               <div class="summary-title-badge" id="sumRankTitle">NOVICE RECALLER</div>
             </div>
 
-            <div class="stats-grid">
-              <div class="stat-card">
-                <div class="stat-card-title">Highest Level</div>
-                <div class="stat-card-value" id="sumLevel">1</div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-card-title">Personal Best</div>
-                <div class="stat-card-value" id="sumBest">0</div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-card-title">Correct Sequences</div>
-                <div class="stat-card-value" id="sumCorrect">0</div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-card-title">Longest Sequence</div>
-                <div class="stat-card-value" id="sumLongest">0 digits</div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-card-title">Best Streak</div>
-                <div class="stat-card-value" id="sumBestStreak">0</div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-card-title">Score Multiplier</div>
-                <div class="stat-card-value" id="sumMultiplier">1.0×</div>
-              </div>
-            </div>
 
             <div class="action-stack">
               <button type="button" class="btn btn-primary btn-block" id="btnPlayAgain">
@@ -1106,7 +1062,7 @@
 
         <!-- Dusty Blush Bottom Cartridge Strip -->
         <div class="blush-strip">
-          <span id="stripLeft">Nº 01</span>
+          <span id="stripLeft">Nº 04</span>
           <span id="stripRight">NUMBER MEMORY</span>
         </div>
       </div>
@@ -1212,10 +1168,10 @@
         Object.values(screens).forEach(s => s.classList.remove('active'));
         screens[key].classList.add('active');
         if (key === 'welcome') {
-          updateStrip('Nº 01', 'NUMBER MEMORY');
+          updateStrip('Nº 04', 'NUMBER MEMORY');
         } else {
           const num = String(state.level).padStart(2, '0');
-          updateStrip(`Nº ${num}`, `SCORE: ${state.score}`);
+          updateStrip('Nº 04');
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -1280,8 +1236,7 @@
 
         document.getElementById('prepLevel').textContent = state.level;
         document.getElementById('prepScore').textContent = state.score;
-        document.getElementById('prepBest').textContent = state.bestScore;
-
+        
         const countEl = document.getElementById('prepCountdownNum');
         let count = 3;
 
@@ -1473,7 +1428,7 @@
 
           document.getElementById('valScore').textContent = state.score;
           document.getElementById('valStreak').textContent = state.streak;
-          updateStrip(`Nº ${String(state.level).padStart(2, '0')}`, `SCORE: ${state.score}`);
+          updateStrip('Nº 04');
 
           banner.className = 'result-banner result-success';
           heading.textContent = 'PERFECT MEMORY!';
@@ -1535,9 +1490,6 @@
         clearAllTimers();
         updatePersonalBestIfNeeded();
         showScreen('summary');
-
-        document.getElementById('newBestBanner').style.display =
-          state.isNewPersonalBest && state.score > 0 ? 'block' : 'none';
 
         document.getElementById('sumFinalScore').textContent = state.score;
         document.getElementById('sumRankTitle').textContent = getTitleByScore(state.score);
