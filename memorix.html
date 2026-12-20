@@ -3,26 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MEMORIX – Train Your Brain. Challenge Your Memory.</title>
+  <title>MEMORIX – Soft Pink Cartridge Edition</title>
   <style>
     :root {
-      --bg: #F8FAFF;
-      --card: #FFFFFF;
-      --purple: #7654D6;
-      --purple-dark: #5736B5;
-      --purple-soft: #EFEAFE;
-      --sky: #48A9E8;
-      --yellow: #FFD45C;
-      --mint: #65CBA0;
-      --mint-dark: #42A77C;
-      --coral: #FF8290;
-      --coral-dark: #DF5C6B;
-      --text: #24243A;
-      --muted: #5A5A76;
-      --border: #E3E8F7;
-      --shadow: 0 20px 44px -14px rgba(87, 54, 181, 0.15), 0 4px 12px rgba(36, 36, 58, 0.04);
-      --shadow-sm: 0 6px 16px rgba(36, 36, 58, 0.06);
-      --radius: 26px;
+      /* Page Backdrop */
+      --page-bg: #F2ECEC;
+
+      /* Dark Matte Charcoal Cartridge Shell */
+      --shell-top: #414141;
+      --shell-mid: #323232;
+      --shell-bot: #262626;
+      --shell-edge: #1B1B1B;
+
+      /* Soft Muted Pink Screen (no purple, no neon) */
+      --screen-deep: #2B1A1E;
+      --screen-mid: #4A2C34;
+      --screen-soft: #6E434E;
+
+      /* Warm Cream Text & Dusty Blush Strip */
+      --cream: #FAF3EC;
+      --cream-soft: #EEDFD6;
+      --blush: #E8C0C8;
+      --blush-dark: #C996A0;
+      --strip-text: #2B1A1E;
+
+      /* Tactile Accents */
+      --rose-btn: #D4909C;
+      --rose-btn-dark: #9E5C68;
+      --danger: #F08A95;
+
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -39,62 +48,21 @@
     }
 
     body {
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--page-bg);
       background-image:
-        radial-gradient(circle at 10% 12%, rgba(72, 169, 232, 0.15) 0%, transparent 40%),
-        radial-gradient(circle at 90% 10%, rgba(255, 212, 92, 0.22) 0%, transparent 38%),
-        radial-gradient(circle at 85% 90%, rgba(101, 203, 160, 0.17) 0%, transparent 42%),
-        radial-gradient(circle at 12% 88%, rgba(255, 130, 144, 0.15) 0%, transparent 38%);
-      color: var(--text);
+        radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 0),
+        radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 0);
+      background-size: 18px 18px;
+      background-position: 0 0, 9px 9px;
+      color: var(--cream);
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: max(12px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
-      line-height: 1.5;
-    }
-
-    /* Subtle floating geometric accents */
-    .ambient-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .geo-float {
-      position: absolute;
-      opacity: 0.22;
-      animation: floatShape 12s ease-in-out infinite;
-    }
-
-    .gf-1 {
-      width: 22px; height: 22px; border-radius: 6px;
-      background: var(--purple); top: 12%; left: 8%;
-      transform: rotate(15deg);
-    }
-    .gf-2 {
-      width: 18px; height: 18px; border-radius: 50%;
-      background: var(--sky); top: 20%; right: 10%;
-      animation-delay: -3s;
-    }
-    .gf-3 {
-      width: 24px; height: 24px; border-radius: 7px;
-      background: var(--yellow); bottom: 18%; left: 11%;
-      animation-delay: -6s;
-    }
-    .gf-4 {
-      width: 20px; height: 20px; border-radius: 50%;
-      background: var(--mint); bottom: 14%; right: 9%;
-      animation-delay: -9s;
-    }
-
-    @keyframes floatShape {
-      0%, 100% { transform: translateY(0px) rotate(12deg); }
-      50% { transform: translateY(-10px) rotate(28deg); }
+      padding: max(18px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
+      line-height: 1.45;
     }
 
     .app-shell {
@@ -104,188 +72,335 @@
       z-index: 1;
     }
 
-    /* Screens */
-    .screen {
-      display: none;
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 26px 20px;
-      box-shadow: var(--shadow);
-      border: 1.5px solid var(--border);
+    /* Matte Charcoal Game Cartridge Chassis */
+    .cartridge {
       position: relative;
+      background: linear-gradient(180deg, var(--shell-top) 0%, var(--shell-mid) 45%, var(--shell-bot) 100%);
+      border: 3px solid var(--shell-edge);
+      border-radius: 22px;
+      padding: 16px 34px 18px;
+      box-shadow:
+        0 26px 52px -18px rgba(0, 0, 0, 0.4),
+        0 6px 0 #181818,
+        inset 0 2px 1px rgba(255, 255, 255, 0.14),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Side Grip Notches */
+    .side-grips {
+      position: absolute;
+      top: 96px;
+      bottom: 86px;
+      width: 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .side-grips.left { left: 10px; }
+    .side-grips.right { right: 10px; }
+
+    .side-grips span {
+      display: block;
+      width: 100%;
+      height: 44px;
+      border-radius: 6px;
+      background: #232323;
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.85),
+        0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    /* Top Header: Side Vents + Embossed Pill Nameplate */
+    .cart-header {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .vent-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .vent-lines span {
+      display: block;
+      height: 4px;
+      border-radius: 99px;
+      background: #1B1B1B;
+      box-shadow:
+        inset 0 1px 2px rgba(0, 0, 0, 0.9),
+        0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .nameplate {
+      padding: 6px 26px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #3A3A3A 0%, #2C2C2C 100%);
+      border: 2px solid #202020;
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.4),
+        0 1px 0 rgba(255, 255, 255, 0.12);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 1.05rem;
+      letter-spacing: 0.16em;
+      color: #161616;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.16);
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    /* Inner Screen Frame */
+    .label-frame {
+      border: 3px solid #161616;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--screen-deep);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+        0 2px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Calm Muted Pink Display Area */
+    .pink-stage {
+      position: relative;
+      min-height: 350px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse at 70% 28%, var(--screen-soft) 0%, var(--screen-mid) 46%, var(--screen-deep) 88%),
+        var(--screen-deep);
       overflow: hidden;
     }
 
-    .screen::before {
+    .pink-stage > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Dusty Blush Bottom Strip */
+    .blush-strip {
+      background: linear-gradient(180deg, #EFCDD4 0%, var(--blush) 100%);
+      border-top: 2px solid #241318;
+      color: var(--strip-text);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Bottom Hardware Footer */
+    .cart-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 2px 0;
+    }
+
+    .screw {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #9B9B9B, #4A4A4A 70%, #242424);
+      border: 1.5px solid #181818;
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.35),
+        0 1px 0 rgba(255, 255, 255, 0.14);
+      position: relative;
+    }
+    .screw::before,
+    .screw::after {
       content: "";
       position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 5px;
-      background: linear-gradient(90deg, var(--purple), var(--sky), var(--yellow), var(--mint), var(--coral));
+      background: #232323;
+      border-radius: 1px;
+      top: 50%;
+      left: 50%;
+    }
+    .screw::before {
+      width: 9px;
+      height: 2px;
+      transform: translate(-50%, -50%) rotate(-32deg);
+    }
+    .screw::after {
+      width: 2px;
+      height: 9px;
+      transform: translate(-50%, -50%) rotate(-32deg);
+    }
+
+    .speaker-slits {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .speaker-slits span {
+      display: block;
+      width: 4px;
+      height: 20px;
+      border-radius: 99px;
+      background: #171717;
+      box-shadow:
+        inset 0 1px 3px rgba(0, 0, 0, 0.9),
+        1px 0 0 rgba(255, 255, 255, 0.1);
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      width: 100%;
     }
 
     .screen.active {
       display: block;
-      animation: screenFade 0.36s var(--ease) forwards;
+      animation: screenIn 0.28s var(--ease) forwards;
     }
 
-    @keyframes screenFade {
-      from { opacity: 0; transform: translateY(14px) scale(0.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .text-center { text-align: center; }
 
-    /* Top HUD inside active game screens */
+    /* Typography */
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blush);
+      margin-bottom: 6px;
+    }
+
+    .game-title {
+      font-size: clamp(2.5rem, 8.5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 0.96;
+      letter-spacing: 0.02em;
+      color: var(--cream);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .game-subtitle {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--cream-soft);
+      margin-bottom: 4px;
+    }
+
+    .game-hook {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--blush);
+      margin-bottom: 18px;
+    }
+
+    .welcome-digits {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 0 auto 18px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      background: rgba(29, 16, 20, 0.55);
+      border: 1.5px solid rgba(232, 192, 200, 0.35);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      color: var(--cream);
+    }
+
+    .welcome-desc {
+      font-size: 0.88rem;
+      color: #EFE0E3;
+      max-width: 420px;
+      margin: 0 auto 16px;
+    }
+
+    .best-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(29, 16, 20, 0.6);
+      border: 1px solid rgba(232, 192, 200, 0.42);
+      border-radius: 99px;
+      padding: 6px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--cream);
+      margin-bottom: 18px;
+    }
+
+    /* HUD */
     .hud-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: #F5F7FF;
-      border: 1.5px solid #E1E7F8;
-      border-radius: 16px;
-      padding: 9px 12px;
+      background: rgba(29, 16, 20, 0.52);
+      border: 1px solid rgba(232, 192, 200, 0.25);
+      border-radius: 10px;
+      padding: 8px 12px;
       margin-bottom: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       flex-wrap: wrap;
     }
 
     .hud-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .hud-chip {
-      background: #FFFFFF;
-      border: 1px solid #DCE3F5;
-      border-radius: 10px;
-      padding: 4px 10px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #E2C4CB;
     }
 
     .hud-chip strong {
-      color: var(--purple);
+      color: var(--cream);
+      font-size: 0.86rem;
+    }
+
+    .streak-chip strong {
+      color: #FFD9B8;
     }
 
     .btn-mini {
-      border: 1.5px solid #D6DCF7;
-      background: #FFFFFF;
-      color: var(--purple-dark);
-      font-family: inherit;
-      font-size: 0.75rem;
+      background: rgba(232, 192, 200, 0.14);
+      border: 1px solid rgba(232, 192, 200, 0.4);
+      color: var(--cream);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
       font-weight: 800;
-      padding: 6px 10px;
-      border-radius: 10px;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 6px;
       cursor: pointer;
-      transition: background-color 0.15s ease, transform 0.12s ease;
+      transition: background-color 0.15s ease;
     }
 
-    .btn-mini:hover { background: #EEF2FF; }
-    .btn-mini:active { transform: scale(0.95); }
-
-    /* Welcome Screen */
-    .brand-pill {
-      display: inline-block;
-      background: var(--purple-soft);
-      color: var(--purple);
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 6px 14px;
-      border-radius: 99px;
-      margin-bottom: 10px;
-    }
-
-    .game-title {
-      font-size: clamp(2.2rem, 8vw, 3.2rem);
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      line-height: 1.05;
-      background: linear-gradient(125deg, var(--purple) 15%, var(--sky) 85%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 6px;
-    }
-
-    .game-subtitle {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .game-hook {
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: var(--purple);
-      margin-bottom: 16px;
-    }
-
-    /* CSS Memory Illustration */
-    .memory-visual {
-      position: relative;
-      width: 170px;
-      height: 120px;
-      margin: 0 auto 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .memory-core {
-      width: 88px;
-      height: 88px;
-      border-radius: 28px;
-      background: linear-gradient(135deg, var(--purple), var(--sky));
-      display: grid;
-      place-items: center;
-      color: #FFFFFF;
-      font-size: 1.7rem;
-      font-weight: 900;
-      box-shadow: 0 14px 28px rgba(118, 84, 214, 0.3);
-      animation: corePulse 3s ease-in-out infinite;
-      position: relative;
-      z-index: 2;
-    }
-
-    @keyframes corePulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
-    }
-
-    .node-badge {
-      position: absolute;
-      width: 34px; height: 34px;
-      border-radius: 11px;
-      font-size: 0.92rem;
-      font-weight: 900;
-      display: grid;
-      place-items: center;
-      box-shadow: var(--shadow-sm);
-      animation: nodeFloat 3.4s ease-in-out infinite;
-    }
-
-    .nb-1 { background: var(--yellow); color: var(--text); top: 4px; left: 10px; }
-    .nb-2 { background: var(--mint); color: #FFFFFF; top: 8px; right: 8px; animation-delay: 0.5s; }
-    .nb-3 { background: var(--coral); color: #FFFFFF; bottom: 6px; left: 14px; animation-delay: 1s; }
-    .nb-4 { background: var(--purple-soft); color: var(--purple); bottom: 4px; right: 14px; animation-delay: 1.5s; }
-
-    @keyframes nodeFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-
-    .welcome-desc {
-      font-size: 0.95rem;
-      color: var(--muted);
-      max-width: 480px;
-      margin: 0 auto 22px;
+    .btn-mini:hover {
+      background: rgba(232, 192, 200, 0.28);
     }
 
     /* Buttons */
@@ -294,106 +409,138 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      border: none;
-      border-radius: 16px;
-      padding: 15px 22px;
-      min-height: 52px;
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 800;
+      border-radius: 10px;
+      padding: 13px 20px;
+      min-height: 48px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.92rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       cursor: pointer;
-      transition: transform 0.15s var(--ease), box-shadow 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.15s ease;
       touch-action: manipulation;
       user-select: none;
     }
 
-    .btn:hover:not(:disabled) { transform: translateY(-2px); }
-    .btn:active:not(:disabled) { transform: translateY(1px) scale(0.97); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
     .btn-block { width: 100%; }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--purple) 0%, #8A69EB 100%);
-      color: #FFFFFF;
-      box-shadow: 0 10px 22px rgba(118, 84, 214, 0.3);
+      background: linear-gradient(180deg, #FCF6F0 0%, #ECDAD2 100%);
+      color: #2B1A1E;
+      border: 2px solid #2B1A1E;
+      box-shadow: 0 4px 0 #1C0F12;
+    }
+    .btn-primary:active:not(:disabled) {
+      box-shadow: 0 1px 0 #1C0F12;
     }
 
     .btn-secondary {
-      background: #F1F4FF;
-      color: var(--purple-dark);
-      border: 1.5px solid #D6DCF7;
+      background: rgba(29, 16, 20, 0.62);
+      color: var(--cream);
+      border: 2px solid rgba(232, 192, 200, 0.45);
+      box-shadow: 0 4px 0 #1C0F12;
+    }
+    .btn-secondary:active:not(:disabled) {
+      box-shadow: 0 1px 0 #1C0F12;
     }
 
-    .btn-mint {
-      background: linear-gradient(135deg, #4EC090, var(--mint));
-      color: #FFFFFF;
-      box-shadow: 0 8px 18px rgba(101, 203, 160, 0.35);
+    .btn-blush {
+      background: linear-gradient(180deg, #F0CFD6 0%, var(--blush) 100%);
+      color: #2B1A1E;
+      border: 2px solid #351D23;
+      box-shadow: 0 4px 0 #241318;
+    }
+    .btn-blush:active:not(:disabled) {
+      box-shadow: 0 1px 0 #241318;
     }
 
-    /* Screen 2: Preparation Countdown */
-    .prep-level-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #F6F8FF;
-      border: 1.5px solid #E1E7F8;
-      border-radius: 99px;
-      padding: 6px 16px;
-      margin: 14px 0 16px;
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: var(--muted);
+    /* Prep Screen */
+    .prep-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
-    .prep-level-pill strong {
-      color: var(--purple);
-      font-size: 1rem;
+    .prep-stat-box {
+      background: rgba(29, 16, 20, 0.52);
+      border: 1px solid rgba(232, 192, 200, 0.28);
+      border-radius: 10px;
+      padding: 10px 6px;
+    }
+
+    .prep-stat-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blush);
+    }
+
+    .prep-stat-val {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--cream);
+      margin-top: 2px;
     }
 
     .countdown-circle {
-      width: 132px;
-      height: 132px;
-      margin: 8px auto 14px;
+      width: 118px;
+      height: 118px;
+      margin: 8px auto 12px;
       border-radius: 50%;
-      background: linear-gradient(145deg, #FFF8E1, #EAF5FF);
-      border: 6px solid var(--purple);
+      border: 4px solid var(--cream);
+      background: rgba(29, 16, 20, 0.52);
       display: grid;
       place-items: center;
-      box-shadow: 0 12px 26px rgba(118, 84, 214, 0.18);
     }
 
     .countdown-num {
+      font-family: Georgia, 'Times New Roman', serif;
       font-size: 3.6rem;
       font-weight: 900;
-      color: var(--purple);
+      color: var(--cream);
       line-height: 1;
-      animation: countPop 0.75s var(--ease);
+      animation: countPop 0.72s var(--ease);
     }
 
     @keyframes countPop {
-      0% { transform: scale(0.35); opacity: 0; }
-      65% { transform: scale(1.14); opacity: 1; }
+      0% { transform: scale(0.4); opacity: 0; }
+      65% { transform: scale(1.12); opacity: 1; }
       100% { transform: scale(1); opacity: 1; }
     }
 
-    /* Level & Timer Progress Bar */
+    /* Progress Bar */
     .level-progress-wrap {
       margin-bottom: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     .level-progress-meta {
       display: flex;
       justify-content: space-between;
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--blush);
       margin-bottom: 6px;
     }
 
     .progress-track {
       width: 100%;
       height: 10px;
-      background: #E9EEF9;
+      background: rgba(29, 16, 20, 0.62);
+      border: 1px solid rgba(232, 192, 200, 0.28);
       border-radius: 99px;
       overflow: hidden;
     }
@@ -401,22 +548,22 @@
     .progress-fill {
       height: 100%;
       width: 100%;
-      background: linear-gradient(90deg, var(--sky), var(--purple));
+      background: linear-gradient(90deg, var(--blush), var(--cream));
       border-radius: 99px;
-      transition: width 0.1s linear, background-color 0.25s ease;
+      transition: width 0.08s linear;
     }
 
-    /* Screen 3: Number Memorization */
+    /* Memorization Sequence */
     .sequence-stage {
-      min-height: 170px;
+      min-height: 148px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #F6F8FF 0%, #FFFDF5 100%);
-      border: 2px solid #DFE6F8;
-      border-radius: 22px;
-      padding: 22px 14px;
+      background: rgba(29, 16, 20, 0.48);
+      border: 1.5px solid rgba(232, 192, 200, 0.3);
+      border-radius: 12px;
+      padding: 20px 14px;
       margin-bottom: 14px;
     }
 
@@ -425,67 +572,61 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      animation: seqAppear 0.35s var(--ease);
-    }
-
-    @keyframes seqAppear {
-      from { opacity: 0; transform: scale(0.92); }
-      to { opacity: 1; transform: scale(1); }
+      gap: 10px;
     }
 
     .digit-tile {
-      min-width: 46px;
-      height: 58px;
-      padding: 0 9px;
-      border-radius: 15px;
-      background: #FFFFFF;
-      border: 2px solid #D4DCF5;
-      box-shadow: 0 6px 14px rgba(36, 36, 58, 0.06);
+      min-width: 50px;
+      height: 62px;
+      padding: 0 10px;
+      border-radius: 10px;
+      background: #4E2F37;
+      border: 2px solid var(--blush);
+      box-shadow: -3px 4px 0 #1F1115;
       display: grid;
       place-items: center;
-      font-size: clamp(1.6rem, 6vw, 2.35rem);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(1.8rem, 6vw, 2.4rem);
       font-weight: 900;
-      color: var(--text);
+      color: var(--cream);
     }
-
-    .digit-tile:nth-child(4n+1) { border-color: #C2B2F2; color: var(--purple-dark); }
-    .digit-tile:nth-child(4n+2) { border-color: #AED9F7; color: #1B6FA8; }
-    .digit-tile:nth-child(4n+3) { border-color: #F6DC8E; color: #8A6100; }
-    .digit-tile:nth-child(4n+4) { border-color: #A8E2C8; color: #1A724D; }
 
     .timer-readout {
       margin-top: 12px;
-      font-size: 0.86rem;
-      font-weight: 800;
-      color: var(--purple);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--blush);
     }
 
     .tip-banner {
-      background: #F4F7FF;
-      border-left: 4px solid var(--sky);
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 600;
+      border-left: 3px solid var(--blush);
+      background: rgba(29, 16, 20, 0.42);
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      color: #EFE0E3;
       text-align: left;
+      border-radius: 0 8px 8px 0;
     }
 
-    /* Screen 4: Player Input & Keypad */
-    .input-subtitle {
-      font-size: 0.88rem;
+    /* Input & Keypad */
+    .input-status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
       font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 12px;
+      color: var(--blush);
+      margin-bottom: 10px;
     }
 
     .slots-box {
-      min-height: 74px;
-      background: #F6F8FF;
-      border: 2px solid #DCE2F6;
-      border-radius: 20px;
-      padding: 12px;
+      min-height: 68px;
+      background: rgba(29, 16, 20, 0.58);
+      border: 1.5px solid rgba(232, 192, 200, 0.32);
+      border-radius: 10px;
+      padding: 10px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -497,195 +638,189 @@
     .slot-dot {
       width: 34px;
       height: 42px;
-      border-radius: 11px;
-      background: #FFFFFF;
-      border: 2px solid var(--purple);
-      color: var(--purple-dark);
+      border-radius: 7px;
+      background: #4E2F37;
+      border: 2px solid var(--cream);
+      color: var(--cream);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 1.2rem;
       font-weight: 900;
       display: grid;
       place-items: center;
-      animation: slotPop 0.16s var(--ease);
+      animation: slotPop 0.14s var(--ease);
     }
 
     .slot-empty {
       width: 34px;
       height: 42px;
-      border-radius: 11px;
-      border: 2px dashed #CBD3EE;
-      background: rgba(255, 255, 255, 0.55);
+      border-radius: 7px;
+      border: 1.5px dashed rgba(232, 192, 200, 0.38);
       display: grid;
       place-items: center;
     }
 
     .slot-empty::after {
       content: "";
-      width: 8px;
-      height: 8px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: #B9C3E3;
+      background: rgba(232, 192, 200, 0.35);
     }
 
     @keyframes slotPop {
-      from { transform: scale(0.75); opacity: 0.4; }
+      from { transform: scale(0.8); opacity: 0.4; }
       to { transform: scale(1); opacity: 1; }
     }
 
     .keypad {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
+      gap: 8px;
       margin-bottom: 12px;
     }
 
     .key-btn {
-      min-height: 54px;
-      border-radius: 16px;
-      border: 1.5px solid #DCE2F5;
-      background: #FFFFFF;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 1.35rem;
+      min-height: 46px;
+      border-radius: 8px;
+      border: 2px solid #241318;
+      background: linear-gradient(180deg, #633D47 0%, #4A2B33 100%);
+      color: var(--cream);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.22rem;
       font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 3px 8px rgba(36, 36, 58, 0.05);
-      transition: transform 0.1s ease, background-color 0.12s ease, border-color 0.12s ease;
+      box-shadow: 0 3px 0 #1F1115;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
       touch-action: manipulation;
       user-select: none;
     }
 
-    .key-btn:hover { border-color: var(--purple); background: #FAF9FF; }
-    .key-btn:active, .key-btn.pressed {
-      transform: scale(0.94);
-      background: var(--purple-soft);
-      border-color: var(--purple);
+    .key-btn:active,
+    .key-btn.pressed {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #1F1115;
     }
 
     .key-action {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--muted);
-      background: #F4F6FF;
+      font-size: 0.84rem;
+      background: linear-gradient(180deg, #754C57 0%, #58353F 100%);
     }
 
     .key-clear {
-      color: var(--coral-dark);
-      background: #FFF6F7;
-      border-color: #FAD0D5;
+      background: linear-gradient(180deg, var(--rose-btn) 0%, #B8727E 100%);
+      color: #FFFFFF;
+      border-color: #6B343E;
+      box-shadow: 0 3px 0 var(--rose-btn-dark);
     }
 
-    /* Screen 5: Validation Feedback */
+    /* Validation */
     .result-banner {
-      border-radius: 22px;
-      padding: 24px 18px;
-      margin-bottom: 18px;
+      border-radius: 12px;
+      padding: 20px 16px;
+      margin-bottom: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     .result-success {
-      background: linear-gradient(135deg, #E8FBF2 0%, #F0F8FF 100%);
-      border: 2px solid #9AE2C3;
+      background: rgba(232, 192, 200, 0.14);
+      border: 2px solid var(--blush);
     }
 
     .result-fail {
-      background: linear-gradient(135deg, #FFF3F5 0%, #FFF9E8 100%);
-      border: 2px solid #FBC2C9;
+      background: rgba(240, 138, 149, 0.14);
+      border: 2px solid var(--danger);
     }
 
     .result-heading {
-      font-size: clamp(1.6rem, 6vw, 2.2rem);
+      font-size: clamp(1.5rem, 5.5vw, 2rem);
       font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--cream);
       margin-bottom: 6px;
-      animation: badgeBounce 0.45s var(--ease);
     }
 
-    @keyframes badgeBounce {
-      0% { transform: scale(0.75); opacity: 0; }
-      65% { transform: scale(1.06); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
+    .result-fail .result-heading {
+      color: #FFB5BD;
     }
-
-    .result-success .result-heading { color: #1A754E; }
-    .result-fail .result-heading { color: #B83546; }
 
     .points-earned {
       display: inline-block;
-      background: var(--yellow);
-      color: var(--text);
+      background: var(--cream);
+      color: #2B1A1E;
       font-weight: 900;
-      font-size: 0.92rem;
-      padding: 6px 14px;
+      font-size: 0.84rem;
+      padding: 5px 12px;
       border-radius: 99px;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     .compare-seq {
       margin-top: 12px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--text);
+      font-size: 0.84rem;
+      color: #EFE0E3;
     }
 
     .compare-seq code {
       display: inline-block;
-      background: #FFFFFF;
-      border: 1.5px solid #DCE2F5;
-      border-radius: 10px;
+      background: rgba(29, 16, 20, 0.8);
+      border: 1px solid rgba(232, 192, 200, 0.45);
+      border-radius: 6px;
       padding: 4px 10px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 1rem;
-      font-weight: 800;
-      color: var(--purple-dark);
+      font-weight: 900;
+      color: var(--cream);
       letter-spacing: 0.14em;
       margin-top: 4px;
     }
 
-    /* Screen 7: Game Over / Summary */
+    /* Summary */
     .new-best-banner {
-      background: linear-gradient(135deg, #FFF3C4, #FFE48A);
-      border: 2px solid #F5C33B;
-      color: #6E4B00;
+      background: var(--cream);
+      color: #2B1A1E;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-weight: 900;
-      font-size: 0.92rem;
-      padding: 10px 14px;
-      border-radius: 16px;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      padding: 8px 12px;
+      border-radius: 8px;
       margin-bottom: 14px;
-      animation: badgeBounce 0.5s var(--ease);
     }
 
     .summary-hero-score {
-      background: linear-gradient(135deg, var(--purple) 0%, var(--sky) 100%);
-      color: #FFFFFF;
-      border-radius: 22px;
-      padding: 20px 16px;
+      background: rgba(29, 16, 20, 0.55);
+      border: 2px solid var(--blush);
+      border-radius: 12px;
+      padding: 18px 14px;
       margin-bottom: 14px;
-      box-shadow: 0 12px 26px rgba(118, 84, 214, 0.28);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     .summary-hero-label {
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      opacity: 0.9;
+      color: var(--blush);
     }
 
     .summary-hero-num {
-      font-size: clamp(2.4rem, 9vw, 3.3rem);
+      font-size: clamp(2.4rem, 8vw, 3.2rem);
       font-weight: 900;
       line-height: 1.1;
+      color: var(--cream);
       margin: 4px 0;
     }
 
     .summary-title-badge {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      color: #FFFFFF;
-      font-size: 0.95rem;
+      border: 1px solid var(--cream);
+      color: var(--cream);
+      font-size: 0.76rem;
       font-weight: 900;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 5px 14px;
+      padding: 4px 12px;
       border-radius: 99px;
       margin-top: 4px;
     }
@@ -693,30 +828,31 @@
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 8px;
+      margin-bottom: 16px;
       text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     .stat-card {
-      background: #F6F8FF;
-      border: 1.5px solid #E2E7F8;
-      border-radius: 16px;
-      padding: 12px 14px;
+      background: rgba(29, 16, 20, 0.48);
+      border: 1px solid rgba(232, 192, 200, 0.28);
+      border-radius: 8px;
+      padding: 10px 12px;
     }
 
     .stat-card-title {
-      font-size: 0.72rem;
-      font-weight: 800;
+      font-size: 0.66rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
+      letter-spacing: 0.08em;
+      color: var(--blush);
     }
 
     .stat-card-value {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 900;
-      color: var(--text);
+      color: var(--cream);
       margin-top: 2px;
     }
 
@@ -725,14 +861,25 @@
       gap: 10px;
     }
 
-    @media (max-width: 460px) {
-      .screen {
-        padding: 20px 14px;
-        border-radius: 22px;
+    @media (max-width: 480px) {
+      .cartridge {
+        padding: 14px 18px 14px;
+        border-radius: 18px;
       }
-      .key-btn {
-        min-height: 52px;
-        font-size: 1.25rem;
+      .side-grips {
+        display: none;
+      }
+      .nameplate {
+        padding: 5px 16px;
+        font-size: 0.9rem;
+      }
+      .pink-stage {
+        min-height: 310px;
+        padding: 18px 14px;
+      }
+      .blush-strip {
+        padding: 8px 12px;
+        font-size: 0.74rem;
       }
     }
 
@@ -746,201 +893,240 @@
   </style>
 </head>
 <body>
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="geo-float gf-1"></div>
-    <div class="geo-float gf-2"></div>
-    <div class="geo-float gf-3"></div>
-    <div class="geo-float gf-4"></div>
-  </div>
-
   <main class="app-shell">
-    <!-- SCREEN 1: WELCOME -->
-    <section id="screen-welcome" class="screen active text-center" aria-label="Welcome Screen">
-      <div class="brand-pill">Number Memory Challenge</div>
-      <h1 class="game-title">MEMORIX</h1>
-      <p class="game-subtitle">Train Your Brain. Challenge Your Memory.</p>
-      <p class="game-hook">How powerful is your memory?</p>
+    <div class="cartridge">
+      <!-- Side Grip Notches -->
+      <div class="side-grips left" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="side-grips right" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
-      <div class="memory-visual" aria-hidden="true">
-        <div class="node-badge nb-1">3</div>
-        <div class="node-badge nb-2">8</div>
-        <div class="memory-core">7 2 9 4</div>
-        <div class="node-badge nb-3">4</div>
-        <div class="node-badge nb-4">1</div>
-      </div>
+      <!-- Embossed Header Nameplate -->
+      <header class="cart-header">
+        <div class="vent-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="nameplate">MEMORIX</div>
+        <div class="vent-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+      </header>
 
-      <p class="welcome-desc">
-        Start with a gentle sequence and watch it grow longer and faster with every level you clear. Enter the digits back in exact order.
-      </p>
+      <!-- Recessed Screen Label Frame -->
+      <div class="label-frame">
+        <div class="pink-stage">
+          <!-- SCREEN 1: WELCOME -->
+          <section id="screen-welcome" class="screen active text-center" aria-label="Welcome Screen">
+            <div class="eyebrow">Memory Recall Unit</div>
+            <h1 class="game-title">MEMORIX</h1>
+            <p class="game-subtitle">Train Your Brain. Challenge Your Memory.</p>
+            <p class="game-hook">How powerful is your memory?</p>
 
-      <button type="button" class="btn btn-primary btn-block" id="btnStartChallenge">
-        START CHALLENGE
-      </button>
-    </section>
+            <div class="welcome-digits" aria-hidden="true">7 2 9 4</div>
 
-    <!-- SCREEN 2: GAME PREPARATION -->
-    <section id="screen-prep" class="screen text-center" aria-label="Game Preparation">
-      <div class="brand-pill">Get Ready</div>
-      <h2 style="font-size: clamp(1.5rem, 5.5vw, 2rem); font-weight: 900; color: var(--text);">
-        Get ready to test your memory!
-      </h2>
+            <p class="welcome-desc">
+              Start with a 4-digit sequence and watch it grow longer and faster with every level you clear. Enter the digits back in exact order.
+            </p>
 
-      <div class="prep-level-pill">
-        Level <strong id="prepLevel">1</strong>
-      </div>
+            <div class="best-strip">
+              PERSONAL BEST: <span id="welcomeBestScore">0</span>
+            </div>
 
-      <div class="countdown-circle">
-        <span id="prepCountdownNum" class="countdown-num">3</span>
-      </div>
-      <p style="font-size: 0.88rem; font-weight: 700; color: var(--muted);">
-        Starting sequence automatically...
-      </p>
-    </section>
+            <button type="button" class="btn btn-primary btn-block" id="btnStartChallenge">
+              START CHALLENGE
+            </button>
+          </section>
 
-    <!-- SCREEN 3: NUMBER MEMORIZATION -->
-    <section id="screen-memorize" class="screen text-center" aria-label="Memorize Sequence">
-      <div class="hud-bar">
-        <div class="hud-group">
-          <span class="hud-chip">LVL <strong id="memLevel">1</strong></span>
-          <span class="hud-chip">SCORE <strong id="memScore">0</strong></span>
+          <!-- SCREEN 2: PREPARATION -->
+          <section id="screen-prep" class="screen text-center" aria-label="Game Preparation">
+            <div class="eyebrow">Get Ready</div>
+            <h2 style="font-size: clamp(1.35rem, 5vw, 1.8rem); font-weight: 900; color: var(--cream);">
+              Get ready to test your memory!
+            </h2>
+
+            <div class="prep-stats">
+              <div class="prep-stat-box">
+                <div class="prep-stat-label">Level</div>
+                <div class="prep-stat-val" id="prepLevel">1</div>
+              </div>
+              <div class="prep-stat-box">
+                <div class="prep-stat-label">Score</div>
+                <div class="prep-stat-val" id="prepScore">0</div>
+              </div>
+              <div class="prep-stat-box">
+                <div class="prep-stat-label">Best</div>
+                <div class="prep-stat-val" id="prepBest">0</div>
+              </div>
+            </div>
+
+            <div class="countdown-circle">
+              <span id="prepCountdownNum" class="countdown-num">3</span>
+            </div>
+            <p style="font-family: ui-monospace, monospace; font-size: 0.78rem; color: var(--blush);">
+              Starting sequence automatically...
+            </p>
+          </section>
+
+          <!-- SCREEN 3: NUMBER MEMORIZATION -->
+          <section id="screen-memorize" class="screen text-center" aria-label="Memorize Sequence">
+            <div class="hud-bar">
+              <div class="hud-group">
+                <span class="hud-chip">LVL <strong id="memLevel">1</strong></span>
+                <span class="hud-chip">SCORE <strong id="memScore">0</strong></span>
+                <span class="hud-chip streak-chip">STRK <strong id="memStreak">0</strong></span>
+              </div>
+              <button type="button" class="btn-mini" data-action="restart">RESTART</button>
+            </div>
+
+            <div class="level-progress-wrap">
+              <div class="level-progress-meta">
+                <span id="memLengthLabel">MEMORIZE 4 DIGITS</span>
+                <span id="memTimerText">3.6s</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="memTimerBar"></div>
+              </div>
+            </div>
+
+            <div class="sequence-stage">
+              <div id="sequenceDisplay" class="sequence-display" aria-live="off"></div>
+              <div id="timerReadout" class="timer-readout">Watch closely...</div>
+            </div>
+
+            <div class="tip-banner" id="memoryTip"></div>
+          </section>
+
+          <!-- SCREEN 4: PLAYER INPUT -->
+          <section id="screen-input" class="screen text-center" aria-label="Reproduce Sequence">
+            <div class="hud-bar">
+              <div class="hud-group">
+                <span class="hud-chip">LVL <strong id="inLevel">1</strong></span>
+                <span class="hud-chip">SCORE <strong id="inScore">0</strong></span>
+                <span class="hud-chip streak-chip">STRK <strong id="inStreak">0</strong></span>
+              </div>
+              <button type="button" class="btn-mini" data-action="restart">RESTART</button>
+            </div>
+
+            <h2 style="font-size: clamp(1.2rem, 4.5vw, 1.55rem); font-weight: 900; color: var(--cream); margin-bottom: 6px; letter-spacing: 0.03em;">
+              Now reproduce the sequence!
+            </h2>
+
+            <div class="input-status-row">
+              <span id="digitCountLabel">Entered: 0 of 4 digits</span>
+              <span id="targetDigitsBadge">Target: 4</span>
+            </div>
+
+            <div class="slots-box" id="slotsBox" aria-label="Entered digits"></div>
+
+            <div class="keypad" role="group" aria-label="Numeric Keypad">
+              <button type="button" class="key-btn" data-digit="1">1</button>
+              <button type="button" class="key-btn" data-digit="2">2</button>
+              <button type="button" class="key-btn" data-digit="3">3</button>
+              <button type="button" class="key-btn" data-digit="4">4</button>
+              <button type="button" class="key-btn" data-digit="5">5</button>
+              <button type="button" class="key-btn" data-digit="6">6</button>
+              <button type="button" class="key-btn" data-digit="7">7</button>
+              <button type="button" class="key-btn" data-digit="8">8</button>
+              <button type="button" class="key-btn" data-digit="9">9</button>
+              <button type="button" class="key-btn key-action key-clear" id="btnClear">CLR</button>
+              <button type="button" class="key-btn" data-digit="0">0</button>
+              <button type="button" class="key-btn key-action" id="btnBackspace" aria-label="Backspace">⌫</button>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-block" id="btnSubmitSeq" disabled>
+              SUBMIT SEQUENCE
+            </button>
+          </section>
+
+          <!-- SCREEN 5: VALIDATION -->
+          <section id="screen-validate" class="screen text-center" aria-label="Answer Validation">
+            <div class="hud-bar">
+              <div class="hud-group">
+                <span class="hud-chip">LVL <strong id="valLevel">1</strong></span>
+                <span class="hud-chip">SCORE <strong id="valScore">0</strong></span>
+                <span class="hud-chip streak-chip">STRK <strong id="valStreak">0</strong></span>
+              </div>
+              <button type="button" class="btn-mini" data-action="restart">RESTART</button>
+            </div>
+
+            <div id="resultBanner" class="result-banner">
+              <div id="resultHeading" class="result-heading">PERFECT MEMORY!</div>
+              <p id="resultDetail" style="font-size: 0.86rem; color: #EFE0E3;"></p>
+              <div id="pointsBadge" class="points-earned" style="display: none;"></div>
+              <div id="compareBox" class="compare-seq" style="display: none;"></div>
+            </div>
+
+            <div id="validateActions" class="action-stack"></div>
+          </section>
+
+          <!-- SCREEN 6: SUMMARY -->
+          <section id="screen-summary" class="screen text-center" aria-label="Game Results">
+            <div class="eyebrow">Session Complete</div>
+            <div id="newBestBanner" class="new-best-banner" style="display: none;">
+              NEW PERSONAL BEST RECORD!
+            </div>
+
+            <div class="summary-hero-score">
+              <div class="summary-hero-label">Final Score</div>
+              <div class="summary-hero-num" id="sumFinalScore">0</div>
+              <div class="summary-title-badge" id="sumRankTitle">NOVICE RECALLER</div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-card-title">Highest Level</div>
+                <div class="stat-card-value" id="sumLevel">1</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-title">Personal Best</div>
+                <div class="stat-card-value" id="sumBest">0</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-title">Correct Sequences</div>
+                <div class="stat-card-value" id="sumCorrect">0</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-title">Longest Sequence</div>
+                <div class="stat-card-value" id="sumLongest">0 digits</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-title">Best Streak</div>
+                <div class="stat-card-value" id="sumBestStreak">0</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-title">Score Multiplier</div>
+                <div class="stat-card-value" id="sumMultiplier">1.0×</div>
+              </div>
+            </div>
+
+            <div class="action-stack">
+              <button type="button" class="btn btn-primary btn-block" id="btnPlayAgain">
+                PLAY AGAIN
+              </button>
+              <button type="button" class="btn btn-secondary btn-block" id="btnBackHome">
+                BACK TO HOME
+              </button>
+            </div>
+          </section>
         </div>
-        <button type="button" class="btn-mini" data-action="restart">RESTART</button>
-      </div>
 
-      <div class="level-progress-wrap">
-        <div class="level-progress-meta">
-          <span id="memLengthLabel">Memorize 4 Digits</span>
-          <span id="memTimerText">3.6s</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="memTimerBar"></div>
+        <!-- Dusty Blush Bottom Cartridge Strip -->
+        <div class="blush-strip">
+          <span id="stripLeft">Nº 01</span>
+          <span id="stripRight">NUMBER MEMORY</span>
         </div>
       </div>
 
-      <div class="sequence-stage">
-        <div id="sequenceDisplay" class="sequence-display" aria-live="off"></div>
-        <div id="timerReadout" class="timer-readout">Watch closely...</div>
-      </div>
-
-      <div class="tip-banner" id="memoryTip"></div>
-    </section>
-
-    <!-- SCREEN 4: PLAYER INPUT -->
-    <section id="screen-input" class="screen text-center" aria-label="Reproduce Sequence">
-      <div class="hud-bar">
-        <div class="hud-group">
-          <span class="hud-chip">LVL <strong id="inLevel">1</strong></span>
-          <span class="hud-chip">SCORE <strong id="inScore">0</strong></span>
+      <!-- Bottom Screws & Speaker Slits -->
+      <footer class="cart-footer" aria-hidden="true">
+        <span class="screw"></span>
+        <div class="speaker-slits">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
-        <button type="button" class="btn-mini" data-action="restart">RESTART</button>
-      </div>
-
-      <h2 style="font-size: clamp(1.35rem, 5vw, 1.75rem); font-weight: 900; margin-bottom: 4px;">
-        Now reproduce the sequence!
-      </h2>
-      <p class="input-subtitle">Fill every slot in the exact order you saw.</p>
-
-      <div class="slots-box" id="slotsBox" aria-label="Entered digits"></div>
-
-      <div class="keypad" role="group" aria-label="Numeric Keypad">
-        <button type="button" class="key-btn" data-digit="1">1</button>
-        <button type="button" class="key-btn" data-digit="2">2</button>
-        <button type="button" class="key-btn" data-digit="3">3</button>
-        <button type="button" class="key-btn" data-digit="4">4</button>
-        <button type="button" class="key-btn" data-digit="5">5</button>
-        <button type="button" class="key-btn" data-digit="6">6</button>
-        <button type="button" class="key-btn" data-digit="7">7</button>
-        <button type="button" class="key-btn" data-digit="8">8</button>
-        <button type="button" class="key-btn" data-digit="9">9</button>
-        <button type="button" class="key-btn key-action key-clear" id="btnClear">CLEAR</button>
-        <button type="button" class="key-btn" data-digit="0">0</button>
-        <button type="button" class="key-btn key-action" id="btnBackspace" aria-label="Backspace">⌫</button>
-      </div>
-
-      <button type="button" class="btn btn-primary btn-block" id="btnSubmitSeq" disabled>
-        SUBMIT SEQUENCE
-      </button>
-    </section>
-
-    <!-- SCREEN 5: ANSWER VALIDATION -->
-    <section id="screen-validate" class="screen text-center" aria-label="Answer Validation">
-      <div class="hud-bar">
-        <div class="hud-group">
-          <span class="hud-chip">LVL <strong id="valLevel">1</strong></span>
-          <span class="hud-chip">SCORE <strong id="valScore">0</strong></span>
-        </div>
-        <button type="button" class="btn-mini" data-action="restart">RESTART</button>
-      </div>
-
-      <div id="resultBanner" class="result-banner">
-        <div id="resultHeading" class="result-heading">PERFECT MEMORY!</div>
-        <p id="resultDetail" style="font-size: 0.94rem; font-weight: 600; color: var(--muted);"></p>
-        <div id="pointsBadge" class="points-earned" style="display: none;"></div>
-        <div id="compareBox" class="compare-seq" style="display: none;"></div>
-      </div>
-
-      <div id="validateActions" class="action-stack"></div>
-    </section>
-
-    <!-- SCREEN 7: GAME OVER / SUMMARY -->
-    <section id="screen-summary" class="screen text-center" aria-label="Game Results">
-      <div class="brand-pill">Session Complete</div>
-      <div id="newBestBanner" class="new-best-banner" style="display: none;">
-        NEW PERSONAL BEST RECORD!
-      </div>
-
-      <div class="summary-hero-score">
-        <div class="summary-hero-label">Final Score</div>
-        <div class="summary-hero-num" id="sumFinalScore">0</div>
-        <div class="summary-title-badge" id="sumRankTitle">NOVICE RECALLER</div>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-card-title">Highest Level</div>
-          <div class="stat-card-value" id="sumLevel">1</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-card-title">Personal Best</div>
-          <div class="stat-card-value" id="sumBest">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-card-title">Correct Sequences</div>
-          <div class="stat-card-value" id="sumCorrect">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-card-title">Longest Sequence</div>
-          <div class="stat-card-value" id="sumLongest">0 digits</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-card-title">Best Streak</div>
-          <div class="stat-card-value" id="sumBestStreak">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-card-title">Score Multiplier</div>
-          <div class="stat-card-value" id="sumMultiplier">1.0×</div>
-        </div>
-      </div>
-
-      <div class="action-stack">
-        <button type="button" class="btn btn-primary btn-block" id="btnPlayAgain">
-          PLAY AGAIN
-        </button>
-        <button type="button" class="btn btn-secondary btn-block" id="btnBackHome">
-          BACK TO HOME
-        </button>
-      </div>
-    </section>
+        <span class="screw"></span>
+      </footer>
+    </div>
   </main>
 
   <script>
     (function () {
       'use strict';
 
-      /* -----------------------------------------------------------
-       * 1. CONFIGURATION & STORAGE
-       * Gentle start (4 digits, 3600ms) -> progressively tighter & longer
-       * --------------------------------------------------------- */
       const GAME_CONFIG = {
         startLength: 4,
         startDurationMs: 3600,
@@ -959,8 +1145,7 @@
 
       function loadBestScore() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          return Number(raw) || 0;
+          return Number(localStorage.getItem(STORAGE_KEY)) || 0;
         } catch (e) {
           return 0;
         }
@@ -969,14 +1154,9 @@
       function saveBestScore(scoreVal) {
         try {
           localStorage.setItem(STORAGE_KEY, String(scoreVal));
-        } catch (e) {
-          // Ignore storage errors in restricted contexts
-        }
+        } catch (e) {}
       }
 
-      /* -----------------------------------------------------------
-       * 2. GAME STATE & TIMER MANAGEMENT
-       * --------------------------------------------------------- */
       const state = {
         level: 1,
         score: 0,
@@ -986,7 +1166,7 @@
         longestSequence: 0,
         currentSequence: [],
         userInput: [],
-        phase: 'welcome', // welcome | prep | memorize | input | validate | summary
+        phase: 'welcome',
         isSubmitting: false,
         isNewPersonalBest: false,
         bestScore: loadBestScore()
@@ -1013,9 +1193,6 @@
         }
       }
 
-      /* -----------------------------------------------------------
-       * 3. DOM ELEMENTS & HELPERS
-       * --------------------------------------------------------- */
       const screens = {
         welcome: document.getElementById('screen-welcome'),
         prep: document.getElementById('screen-prep'),
@@ -1025,11 +1202,26 @@
         summary: document.getElementById('screen-summary')
       };
 
+      function updateStrip(leftText, rightText) {
+        document.getElementById('stripLeft').textContent = leftText;
+        document.getElementById('stripRight').textContent = rightText;
+      }
+
       function showScreen(key) {
         state.phase = key;
         Object.values(screens).forEach(s => s.classList.remove('active'));
         screens[key].classList.add('active');
+        if (key === 'welcome') {
+          updateStrip('Nº 01', 'NUMBER MEMORY');
+        } else {
+          const num = String(state.level).padStart(2, '0');
+          updateStrip(`Nº ${num}`, `SCORE: ${state.score}`);
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function refreshBestDisplay() {
+        document.getElementById('welcomeBestScore').textContent = state.bestScore;
       }
 
       function updatePersonalBestIfNeeded() {
@@ -1037,12 +1229,10 @@
           state.bestScore = state.score;
           state.isNewPersonalBest = true;
           saveBestScore(state.bestScore);
+          refreshBestDisplay();
         }
       }
 
-      /* -----------------------------------------------------------
-       * 4. SEQUENCE GENERATION & PROGRESSIVE DIFFICULTY
-       * --------------------------------------------------------- */
       function getSequenceLengthForLevel(level) {
         return GAME_CONFIG.startLength + (level - 1);
       }
@@ -1063,11 +1253,7 @@
           if (i > 0 && candidate === seq[i - 1]) {
             candidate = (candidate + 1 + Math.floor(Math.random() * 8)) % 10;
           }
-          if (
-            i >= 2 &&
-            seq[i - 1] - seq[i - 2] === 1 &&
-            candidate - seq[i - 1] === 1
-          ) {
+          if (i >= 2 && seq[i - 1] - seq[i - 2] === 1 && candidate - seq[i - 1] === 1) {
             candidate = (candidate + 3) % 10;
           }
           seq.push(candidate);
@@ -1075,9 +1261,6 @@
         return seq;
       }
 
-      /* -----------------------------------------------------------
-       * 5. GAME FLOW: PREP -> MEMORIZE -> INPUT -> VALIDATE
-       * --------------------------------------------------------- */
       function startNewSession() {
         clearAllTimers();
         state.level = 1;
@@ -1096,6 +1279,8 @@
         showScreen('prep');
 
         document.getElementById('prepLevel').textContent = state.level;
+        document.getElementById('prepScore').textContent = state.score;
+        document.getElementById('prepBest').textContent = state.bestScore;
 
         const countEl = document.getElementById('prepCountdownNum');
         let count = 3;
@@ -1104,7 +1289,7 @@
           countEl.textContent = val;
           countEl.style.animation = 'none';
           void countEl.offsetWidth;
-          countEl.style.animation = 'countPop 0.75s cubic-bezier(0.22, 1, 0.36, 1)';
+          countEl.style.animation = 'countPop 0.72s cubic-bezier(0.22, 1, 0.36, 1)';
         }
 
         setCountVal(count);
@@ -1133,14 +1318,12 @@
 
         document.getElementById('memLevel').textContent = state.level;
         document.getElementById('memScore').textContent = state.score;
-        document.getElementById('memLengthLabel').textContent = `Memorize ${seqLen} Digits`;
+        document.getElementById('memStreak').textContent = state.streak;
+        document.getElementById('memLengthLabel').textContent = `MEMORIZE ${seqLen} DIGITS`;
         document.getElementById('memoryTip').textContent = MEMORY_TIPS[(state.level - 1) % MEMORY_TIPS.length];
 
         const displayEl = document.getElementById('sequenceDisplay');
         displayEl.innerHTML = '';
-        displayEl.style.animation = 'none';
-        void displayEl.offsetWidth;
-        displayEl.style.animation = 'seqAppear 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
 
         state.currentSequence.forEach(digit => {
           const tile = document.createElement('div');
@@ -1153,7 +1336,7 @@
         const timerTextEl = document.getElementById('memTimerText');
         const readoutEl = document.getElementById('timerReadout');
         barEl.style.width = '100%';
-        barEl.style.background = 'linear-gradient(90deg, var(--sky), var(--purple))';
+        barEl.style.background = 'linear-gradient(90deg, var(--blush), var(--cream))';
 
         const startTime = performance.now();
 
@@ -1165,7 +1348,7 @@
 
           barEl.style.width = pct + '%';
           if (pct < 28) {
-            barEl.style.background = 'linear-gradient(90deg, var(--coral), var(--yellow))';
+            barEl.style.background = 'linear-gradient(90deg, var(--rose-btn), var(--cream))';
           }
 
           timerTextEl.textContent = `${(remaining / 1000).toFixed(1)}s`;
@@ -1192,6 +1375,8 @@
 
         document.getElementById('inLevel').textContent = state.level;
         document.getElementById('inScore').textContent = state.score;
+        document.getElementById('inStreak').textContent = state.streak;
+        document.getElementById('targetDigitsBadge').textContent = `Target: ${targetLen}`;
 
         renderInputSlots(targetLen);
       }
@@ -1213,6 +1398,8 @@
           }
         }
 
+        document.getElementById('digitCountLabel').textContent =
+          `Entered: ${state.userInput.length} of ${targetLen} digits`;
         document.getElementById('btnSubmitSeq').disabled =
           state.userInput.length !== targetLen || state.isSubmitting;
       }
@@ -1285,16 +1472,18 @@
           updatePersonalBestIfNeeded();
 
           document.getElementById('valScore').textContent = state.score;
+          document.getElementById('valStreak').textContent = state.streak;
+          updateStrip(`Nº ${String(state.level).padStart(2, '0')}`, `SCORE: ${state.score}`);
 
           banner.className = 'result-banner result-success';
           heading.textContent = 'PERFECT MEMORY!';
           detail.textContent = `Level ${state.level} cleared! Moving to Level ${state.level + 1}...`;
           pointsBadge.style.display = 'inline-block';
-          pointsBadge.textContent = `+${earned} PTS`;
+          pointsBadge.textContent = `+${earned} PTS (STREAK ${state.streak}X)`;
 
           const nextBtn = document.createElement('button');
           nextBtn.type = 'button';
-          nextBtn.className = 'btn btn-mint btn-block';
+          nextBtn.className = 'btn btn-blush btn-block';
           nextBtn.textContent = 'NEXT LEVEL NOW';
           nextBtn.addEventListener('click', () => {
             clearAllTimers();
@@ -1314,6 +1503,7 @@
           updatePersonalBestIfNeeded();
 
           document.getElementById('valScore').textContent = state.score;
+          document.getElementById('valStreak').textContent = state.streak;
 
           banner.className = 'result-banner result-fail';
           heading.textContent = 'NOT QUITE!';
@@ -1333,9 +1523,6 @@
         }
       }
 
-      /* -----------------------------------------------------------
-       * 6. GAME OVER / SUMMARY SCREEN WITH SCORE-BASED TITLE
-       * --------------------------------------------------------- */
       function getTitleByScore(scoreVal) {
         if (scoreVal >= 2500) return 'GRANDMASTER OF RECALL';
         if (scoreVal >= 1400) return 'MEMORY VIRTUOSO';
@@ -1361,11 +1548,9 @@
           `${state.longestSequence} ${state.longestSequence === 1 ? 'digit' : 'digits'}`;
         document.getElementById('sumBestStreak').textContent = state.bestStreak;
         document.getElementById('sumMultiplier').textContent = `${getLevelMultiplier(state.level).toFixed(1)}×`;
+        updateStrip('FINAL', getTitleByScore(state.score));
       }
 
-      /* -----------------------------------------------------------
-       * 7. EVENT WIRING (TOUCH, CLICK, KEYBOARD)
-       * --------------------------------------------------------- */
       document.getElementById('btnStartChallenge').addEventListener('click', startNewSession);
 
       document.querySelectorAll('[data-action="restart"]').forEach(btn => {
@@ -1383,6 +1568,7 @@
       document.getElementById('btnPlayAgain').addEventListener('click', startNewSession);
       document.getElementById('btnBackHome').addEventListener('click', () => {
         clearAllTimers();
+        refreshBestDisplay();
         showScreen('welcome');
       });
 
@@ -1404,6 +1590,8 @@
           }
         }
       });
+
+      refreshBestDisplay();
     })();
   </script>
 </body>
