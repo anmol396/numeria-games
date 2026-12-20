@@ -5,35 +5,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#F2ECEC" />
-  <title>Tangram Takeover </title>
+  <title>Tangram – Cartridge Edition</title>
   <style>
     :root {
-      /* Page Backdrop */
       --page-bg: #F2ECEC;
-
-      /* Dark Matte Charcoal Cartridge Shell */
       --shell-top: #414141;
       --shell-mid: #323232;
       --shell-bot: #262626;
       --shell-edge: #1B1B1B;
 
-      /* Unique Tangram Palette: Deep Navy / Royal Screen */
       --screen-deep: #0B1936;
       --screen-mid: #102652;
       --screen-soft: #1B3B7A;
 
-      /* Crisp Cream Text & Ice-Blue Bottom Strip */
       --cream: #F4F7FC;
       --cream-soft: #CBD9F5;
       --strip: #BFDBFE;
       --strip-text: #0B1936;
 
-      /* Accents */
       --blue: #60A5FA;
       --navy: #0F2A5F;
       --gold: #FBBF24;
       --mint: #34D399;
-      --mint-dark: #059669;
 
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -74,7 +67,6 @@
       justify-content: center;
     }
 
-    /* Matte Charcoal Game Cartridge Chassis */
     .cartridge {
       position: relative;
       background: linear-gradient(180deg, var(--shell-top) 0%, var(--shell-mid) 45%, var(--shell-bot) 100%);
@@ -251,7 +243,6 @@
         1px 0 0 rgba(255, 255, 255, 0.1);
     }
 
-    /* Top Bar inside Cartridge Screen */
     .top-bar {
       display: flex;
       align-items: center;
@@ -261,56 +252,6 @@
       padding-bottom: 12px;
       margin-bottom: 12px;
       border-bottom: 1px solid rgba(191, 219, 254, 0.24);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: none;
-      border: none;
-      padding: 2px;
-      cursor: pointer;
-      color: var(--cream);
-      font-family: inherit;
-      text-align: left;
-    }
-
-    .brand-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: var(--strip);
-      color: var(--screen-deep);
-      border: 2px solid #071024;
-      font-family: Georgia, 'Times New Roman', serif;
-      font-weight: 900;
-      font-size: 1rem;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .brand-name {
-      display: block;
-      font-size: 0.96rem;
-      font-weight: 900;
-      letter-spacing: 0.06em;
-      line-height: 1.05;
-      text-transform: uppercase;
-    }
-
-    .brand-sub {
-      font-family: var(--mono);
-      font-size: 0.66rem;
-      font-weight: 700;
-      color: var(--strip);
-    }
-
-    .top-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
     }
 
     .pill-btn {
@@ -332,12 +273,6 @@
     .pill-btn:hover {
       border-color: var(--gold);
       color: var(--gold);
-    }
-
-    .pill-btn.active {
-      background: var(--strip);
-      color: var(--screen-deep);
-      border-color: var(--screen-deep);
     }
 
     .screen {
@@ -450,37 +385,41 @@
     }
 
     .guide-item {
-      background: rgba(7, 16, 36, 0.54);
-      border: 1px solid rgba(191, 219, 254, 0.28);
+      background: rgba(7, 16, 36, 0.58);
+      border: 1px solid rgba(191, 219, 254, 0.3);
       border-radius: 10px;
       padding: 12px 14px;
       display: flex;
-      gap: 10px;
+      gap: 12px;
       align-items: flex-start;
     }
 
     .guide-num {
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
       border-radius: 50%;
       background: var(--strip);
       color: var(--screen-deep);
       font-family: var(--mono);
       font-weight: 900;
-      font-size: 0.8rem;
-      display: grid;
-      place-items: center;
+      font-size: 0.88rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
+      position: relative;
+      z-index: 2;
     }
 
     .guide-item strong { display: block; font-size: 0.86rem; margin-bottom: 2px; color: var(--cream); }
     .guide-item span { font-size: 0.78rem; color: var(--cream-soft); line-height: 1.4; }
     .guide-item span strong { display: inline; font-size: inherit; margin-bottom: 0; color: var(--gold); }
 
-    /* HUD */
     .hud {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
 
@@ -566,6 +505,10 @@
     .piece-poly {
       cursor: grab;
       transition: filter 0.12s;
+    }
+
+    .piece-poly:active {
+      cursor: grabbing;
     }
 
     .piece-poly.selected {
@@ -710,51 +653,34 @@
       .bottom-strip { padding: 8px 12px; font-size: 0.72rem; }
     }
   </style>
-  <link rel="stylesheet" href="shared/cartridge/game-shell.css" />
-  <script defer src="shared/cartridge/audio.js"></script>
-  <script defer src="shared/cartridge/game-shell.js" data-num="09" data-cat="Geometry &amp; Shapes"></script>
 </head>
 
 <body>
   <div class="container">
     <div class="cartridge">
-      <!-- Side Grip Notches -->
       <div class="side-grips left" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <div class="side-grips right" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
-      <!-- Embossed Header Nameplate -->
       <header class="cart-header">
         <div class="vent-lines" aria-hidden="true"><span></span><span></span><span></span></div>
         <div class="nameplate">TANGRAM</div>
         <div class="vent-lines" aria-hidden="true"><span></span><span></span><span></span></div>
       </header>
 
-      <!-- Recessed Screen Label Frame -->
       <div class="label-frame">
         <div class="cart-stage">
           <div class="top-bar">
-            <button type="button" class="brand" id="btnHome">
-              <span class="brand-badge">N</span>
-              <span>
-                <span class="brand-name">NUMERIA</span>
-                <span class="brand-sub">Tangram Takeover</span>
-              </span>
-            </button>
-            <div class="top-actions">
-              <button type="button" class="pill-btn" id="btnModeToggle">MODE: RELAXED</button>
-              <button type="button" class="pill-btn active" id="btnGhostToggle">GHOST GUIDE: ON</button>
-              <button type="button" class="pill-btn" id="btnLevelsTop" style="display:none;">LEVELS</button>
-            </div>
+            <button type="button" class="pill-btn" id="btnHome">HOME</button>
+            <button type="button" class="pill-btn" id="btnLevelsTop" style="display:none;">LEVELS</button>
           </div>
 
           <!-- WELCOME SCREEN -->
           <section class="screen active" id="screenWelcome">
             <div class="center" style="margin: auto 0;">
               <div class="eyebrow">Geometry &middot; Spatial Reasoning</div>
-              <h1 class="hero-title">TANGRAM TAKEOVER</h1>
+              <h1 class="hero-title">TANGRAM</h1>
               <p class="lead">
                 Drag all <strong>7 geometric pieces</strong> into the target silhouette.
-                Designed for both <strong>laptop</strong> (mouse + keyboard shortcuts) and <strong>phone</strong> (thumb-friendly lifted dragging &amp; tap-to-rotate).
               </p>
 
               <div class="guide-grid">
@@ -769,28 +695,28 @@
                   <span class="guide-num">2</span>
                   <div>
                     <strong>Rotate 45°</strong>
-                    <span>Tap a selected piece to rotate it by 45°, or press <strong>R</strong> on your laptop.</span>
+                    <span>Tap a selected piece or use <strong>Rotate 45°</strong> to turn it.</span>
                   </div>
                 </div>
                 <div class="guide-item">
                   <span class="guide-num">3</span>
                   <div>
                     <strong>Flip Parallelogram</strong>
-                    <span>Use <strong>Flip</strong> or press <strong>F</strong> to flip the parallelogram.</span>
+                    <span>Use <strong>Flip</strong> to mirror the parallelogram.</span>
                   </div>
                 </div>
                 <div class="guide-item">
                   <span class="guide-num">4</span>
                   <div>
                     <strong>Complete the Puzzle</strong>
-                    <span>Arrange all pieces without overlapping to complete the puzzle.</span>
+                    <span>Snap all 7 pieces into the silhouette to finish.</span>
                   </div>
                 </div>
               </div>
 
               <div class="btn-row">
-                <button type="button" class="btn btn-primary" id="btnStart">START RANDOM PUZZLE</button>
-                <button type="button" class="btn btn-secondary" id="btnOpenLevelsWelcome" style="display:none;">CHOOSE LEVEL</button>
+                <button type="button" class="btn btn-primary" id="btnStart">START PUZZLE</button>
+                <button type="button" class="btn btn-secondary" id="btnOpenLevelsWelcome">CHOOSE LEVEL</button>
               </div>
             </div>
           </section>
@@ -819,10 +745,6 @@
               <div class="hud-box">
                 <div class="hud-label">Placed</div>
                 <div class="hud-val" id="hudPlaced">0 / 7</div>
-              </div>
-              <div class="hud-box">
-                <div class="hud-label">Timer</div>
-                <div class="hud-val" id="hudTimer">∞</div>
               </div>
               <div class="hud-box">
                 <div class="hud-label">Hints</div>
@@ -861,10 +783,9 @@
                   <button type="button" class="ctrl-btn" id="btnReset">↺ RESET</button>
                 </div>
                 <div class="tip-box">
-                  <strong>Laptop shortcuts:</strong> Press <strong>R</strong> to rotate selected piece, <strong>F</strong> to flip, and <strong>H</strong> for a hint.<br><br>
-                  <strong>Phone tips:</strong> Dragging lifts the piece above your thumb. Tap a selected piece to rotate it 45°!
+                  <strong>Touch tip:</strong> Dragging lifts the piece above your thumb. Tap a selected piece to rotate it 45°.
                 </div>
-                <button type="button" class="btn btn-secondary" id="btnLevelsGame" style="display:none;width:100%;">LEVEL SELECT</button>
+                <button type="button" class="btn btn-secondary" id="btnLevelsGame" style="width:100%;">LEVEL SELECT</button>
               </aside>
             </div>
           </section>
@@ -877,22 +798,20 @@
               <div class="stars-big" id="winStars">★★★</div>
               <p class="lead" id="winMsg">You placed all 7 tangram pieces cleanly.</p>
               <div class="btn-row">
-                <button type="button" class="btn btn-mint" id="btnNext">NEXT RANDOM PUZZLE</button>
+                <button type="button" class="btn btn-mint" id="btnNext">NEXT PUZZLE</button>
                 <button type="button" class="btn btn-secondary" id="btnReplay">REPLAY</button>
-                <button type="button" class="btn btn-secondary" id="btnWinLevels" style="display:none;">LEVELS</button>
+                <button type="button" class="btn btn-secondary" id="btnWinLevels">LEVELS</button>
               </div>
             </div>
           </section>
         </div>
 
-        <!-- Ice-Blue Bottom Cartridge Strip -->
         <div class="bottom-strip">
           <span>Nº 09</span>
           <span>GEOMETRY &amp; SHAPES</span>
         </div>
       </div>
 
-      <!-- Bottom Screws & Speaker Slits -->
       <footer class="cart-footer" aria-hidden="true">
         <span class="screw"></span>
         <div class="speaker-slits">
@@ -910,7 +829,7 @@
   (function () {
     "use strict";
 
-    const STORAGE_KEY = "numeria_tangram_takeover_v2";
+    const STORAGE_KEY = "numeria_tangram_takeover_v3";
     const PIECE_DEFS = [
       { id: "L1", name: "Large Triangle 1", color: "#0F2A5F", pts: [[-53.3,-26.7],[26.7,-26.7],[-53.3,53.3]], sym: 360 },
       { id: "L2", name: "Large Triangle 2", color: "#1E40AF", pts: [[-26.7,-53.3],[53.3,26.7],[-26.7,26.7]], sym: 360 },
@@ -923,7 +842,7 @@
 
     const LEVELS = [
       {
-        id: 1, title: "Level 1: The Square", timeLimit: 180,
+        id: 1, title: "Level 1: The Square",
         targets: {
           L1: { x: 165, y: 120, r: 0,   f: 1 },
           L2: { x: 245, y: 120, r: 90,  f: 1 },
@@ -935,7 +854,7 @@
         }
       },
       {
-        id: 2, title: "Level 2: Sailing Boat", timeLimit: 180,
+        id: 2, title: "Level 2: Sailing Boat",
         targets: {
           L1: { x: 195, y: 125, r: 45,  f: 1 },
           L2: { x: 255, y: 135, r: 225, f: 1 },
@@ -947,7 +866,7 @@
         }
       },
       {
-        id: 3, title: "Level 3: The Rocket", timeLimit: 180,
+        id: 3, title: "Level 3: The Rocket",
         targets: {
           L1: { x: 180, y: 155, r: 225, f: 1 },
           L2: { x: 220, y: 155, r: 45,  f: 1 },
@@ -959,7 +878,7 @@
         }
       },
       {
-        id: 4, title: "Level 4: Cozy House", timeLimit: 150,
+        id: 4, title: "Level 4: Cozy House",
         targets: {
           L1: { x: 170, y: 115, r: 315, f: 1 },
           L2: { x: 230, y: 115, r: 135, f: 1 },
@@ -971,7 +890,7 @@
         }
       },
       {
-        id: 5, title: "Level 5: Geometric Swan", timeLimit: 150,
+        id: 5, title: "Level 5: Geometric Swan",
         targets: {
           L1: { x: 165, y: 185, r: 180, f: 1 },
           L2: { x: 215, y: 195, r: 0,   f: 1 },
@@ -983,7 +902,7 @@
         }
       },
       {
-        id: 6, title: "Level 6: Twin Crown", timeLimit: 120,
+        id: 6, title: "Level 6: Twin Crown",
         targets: {
           L1: { x: 140, y: 140, r: 270, f: 1 },
           L2: { x: 260, y: 140, r: 90,  f: 1 },
@@ -1013,10 +932,6 @@
 
     const state = {
       levelIndex: 0,
-      timedMode: false,
-      ghostOn: true,
-      timeLeft: 180,
-      timerId: null,
       hintsUsed: 0,
       selectedId: null,
       pieces: {}
@@ -1029,12 +944,12 @@
         game: document.getElementById("screenGame"),
         win: document.getElementById("screenWin")
       },
+      btnLevelsTop: document.getElementById("btnLevelsTop"),
       boardSvg: document.getElementById("boardSvg"),
       layerGhost: document.getElementById("layerGhost"),
       layerPieces: document.getElementById("layerPieces"),
       hudLevel: document.getElementById("hudLevel"),
       hudPlaced: document.getElementById("hudPlaced"),
-      hudTimer: document.getElementById("hudTimer"),
       hudHints: document.getElementById("hudHints"),
       levelTitle: document.getElementById("levelTitle"),
       selectedLabel: document.getElementById("selectedLabel"),
@@ -1042,15 +957,13 @@
       levelsSummary: document.getElementById("levelsSummary"),
       winStars: document.getElementById("winStars"),
       winMsg: document.getElementById("winMsg"),
-      btnModeToggle: document.getElementById("btnModeToggle"),
-      btnGhostToggle: document.getElementById("btnGhostToggle"),
       toast: document.getElementById("toast")
     };
 
     function showScreen(name) {
       Object.values(els.screens).forEach(s => s.classList.remove("active"));
       els.screens[name].classList.add("active");
-      if (name !== "game") stopTimer();
+      els.btnLevelsTop.style.display = name === "game" ? "inline-flex" : "none";
     }
 
     let toastTimer = null;
@@ -1074,37 +987,11 @@
       return Math.min(d, sym - d) <= 22;
     }
 
-    function stopTimer() {
-      if (state.timerId) {
-        clearInterval(state.timerId);
-        state.timerId = null;
-      }
-    }
-
-    function startTimer() {
-      stopTimer();
-      if (!state.timedMode) {
-        els.hudTimer.textContent = "∞";
-        return;
-      }
-      const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-      els.hudTimer.textContent = fmt(state.timeLeft);
-      state.timerId = setInterval(() => {
-        state.timeLeft = Math.max(0, state.timeLeft - 1);
-        els.hudTimer.textContent = fmt(state.timeLeft);
-        if (state.timeLeft === 0) {
-          stopTimer();
-          showToast("Time's up! Keep practicing or reset.");
-        }
-      }, 1000);
-    }
-
     function loadLevel(idx) {
       state.levelIndex = Math.max(0, Math.min(LEVELS.length - 1, idx));
       const lvl = LEVELS[state.levelIndex];
       state.hintsUsed = 0;
       state.selectedId = null;
-      state.timeLeft = lvl.timeLimit;
 
       const trayPos = [
         { x: 55,  y: 330 },
@@ -1127,10 +1014,9 @@
       });
 
       els.levelTitle.textContent = lvl.title;
+      showScreen("game");
       renderBoard();
       updateHud();
-      showScreen("game");
-      startTimer();
     }
 
     function updateHud() {
@@ -1138,7 +1024,6 @@
       els.hudLevel.textContent = `${state.levelIndex + 1} / ${LEVELS.length}`;
       els.hudPlaced.textContent = `${snappedCount} / 7`;
       els.hudHints.textContent = String(state.hintsUsed);
-      if (!state.timedMode) els.hudTimer.textContent = "∞";
       const sel = state.selectedId ? PIECE_DEFS.find(d => d.id === state.selectedId) : null;
       els.selectedLabel.textContent = sel ? `Selected: ${sel.name}` : "Tap a piece to select";
     }
@@ -1146,24 +1031,23 @@
     function renderBoard() {
       const lvl = LEVELS[state.levelIndex];
       els.layerGhost.innerHTML = "";
-      if (state.ghostOn) {
-        PIECE_DEFS.forEach(def => {
-          const t = lvl.targets[def.id];
-          const poly = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
-          poly.setAttribute("points", polyToString(def.pts));
-          poly.setAttribute("transform", `translate(${t.x},${t.y}) rotate(${t.r}) scale(${t.f},1)`);
-          poly.setAttribute("fill", "#DBEAFE");
-          poly.setAttribute("fill-opacity", "0.75");
-          poly.setAttribute("stroke", "#93C5FD");
-          poly.setAttribute("stroke-width", "1.5");
-          poly.setAttribute("stroke-dasharray", "4 3");
-          els.layerGhost.appendChild(poly);
-        });
-      }
+      PIECE_DEFS.forEach(def => {
+        const t = lvl.targets[def.id];
+        const poly = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+        poly.setAttribute("points", polyToString(def.pts));
+        poly.setAttribute("transform", `translate(${t.x},${t.y}) rotate(${t.r}) scale(${t.f},1)`);
+        poly.setAttribute("fill", "#DBEAFE");
+        poly.setAttribute("fill-opacity", "0.75");
+        poly.setAttribute("stroke", "#93C5FD");
+        poly.setAttribute("stroke-width", "1.5");
+        poly.setAttribute("stroke-dasharray", "4 3");
+        els.layerGhost.appendChild(poly);
+      });
 
       els.layerPieces.innerHTML = "";
       PIECE_DEFS.forEach(def => {
         const p = state.pieces[def.id];
+        if (!p) return;
         const poly = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
         poly.setAttribute("points", polyToString(def.pts));
         poly.setAttribute("transform", `translate(${p.x},${p.y}) rotate(${p.r}) scale(${p.f},1)`);
@@ -1197,8 +1081,7 @@
       state.selectedId = id;
       const pt = svgCoords(e);
       const p = state.pieces[id];
-      const isTouch = e.pointerType === "touch";
-      const liftY = isTouch ? 24 : 0;
+      const liftY = e.pointerType === "touch" ? 24 : 0;
 
       drag = {
         id,
@@ -1210,7 +1093,6 @@
         wasSelected
       };
 
-      e.currentTarget.setPointerCapture(e.pointerId);
       renderBoard();
       updateHud();
 
@@ -1226,8 +1108,7 @@
         drag.moved = true;
       }
       const pt = svgCoords(e);
-      const isTouch = e.pointerType === "touch";
-      const liftY = isTouch ? 24 : 0;
+      const liftY = e.pointerType === "touch" ? 24 : 0;
       const p = state.pieces[drag.id];
       p.x = Math.max(25, Math.min(375, pt.x + drag.offX));
       p.y = Math.max(25, Math.min(375, (pt.y - liftY) + drag.offY));
@@ -1308,7 +1189,6 @@
     function checkWin() {
       const allDone = PIECE_DEFS.every(d => state.pieces[d.id].snapped);
       if (!allDone) return;
-      stopTimer();
       const stars = state.hintsUsed === 0 ? 3 : state.hintsUsed <= 2 ? 2 : 1;
       if (stars > saveData.stars[state.levelIndex]) {
         saveData.stars[state.levelIndex] = stars;
@@ -1335,7 +1215,6 @@
       showScreen("levels");
     }
 
-    document.getElementById("btnHome").addEventListener("click", () => showScreen("welcome"));
     function pickRandomPuzzleIndex(excludeIdx = -1) {
       if (LEVELS.length <= 1) return 0;
       let next = Math.floor(Math.random() * LEVELS.length);
@@ -1344,6 +1223,8 @@
       }
       return next;
     }
+
+    document.getElementById("btnHome").addEventListener("click", () => showScreen("welcome"));
     document.getElementById("btnStart").addEventListener("click", () => loadLevel(pickRandomPuzzleIndex(-1)));
     document.getElementById("btnOpenLevelsWelcome").addEventListener("click", renderLevels);
     document.getElementById("btnLevelsTop").addEventListener("click", renderLevels);
@@ -1357,33 +1238,12 @@
       showToast("Stars reset.");
     });
 
-    els.btnModeToggle.addEventListener("click", () => {
-      state.timedMode = !state.timedMode;
-      els.btnModeToggle.textContent = state.timedMode ? "MODE: TIMED" : "MODE: RELAXED";
-      els.btnModeToggle.classList.toggle("active", state.timedMode);
-      if (els.screens.game.classList.contains("active")) startTimer();
-    });
-
-    els.btnGhostToggle.addEventListener("click", () => {
-      state.ghostOn = !state.ghostOn;
-      els.btnGhostToggle.textContent = state.ghostOn ? "GHOST GUIDE: ON" : "GHOST GUIDE: OFF";
-      els.btnGhostToggle.classList.toggle("active", state.ghostOn);
-      renderBoard();
-    });
-
     document.getElementById("btnRotate").addEventListener("click", rotateSelected);
     document.getElementById("btnFlip").addEventListener("click", flipSelected);
     document.getElementById("btnHint").addEventListener("click", giveHint);
     document.getElementById("btnReset").addEventListener("click", () => loadLevel(state.levelIndex));
     document.getElementById("btnNext").addEventListener("click", () => loadLevel(pickRandomPuzzleIndex(state.levelIndex)));
     document.getElementById("btnReplay").addEventListener("click", () => loadLevel(state.levelIndex));
-
-    window.addEventListener("keydown", (e) => {
-      if (!els.screens.game.classList.contains("active")) return;
-      if (e.key === "r" || e.key === "R") rotateSelected();
-      if (e.key === "f" || e.key === "F") flipSelected();
-      if (e.key === "h" || e.key === "H") giveHint();
-    });
   })();
   </script>
 </body>
