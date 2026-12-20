@@ -5,6 +5,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>CODEBREAKER – VAULT | Deep Indigo Cartridge Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       /* Page Backdrop (matches Memorix) */
@@ -54,7 +57,7 @@
     }
 
     body {
-      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: system-ui, -apple-system, 'Rajdhani', sans-serif;
       background-color: var(--page-bg);
       background-image:
         radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 0),
@@ -348,7 +351,9 @@
       border-radius: 10px;
       padding: 12px 18px;
       min-height: 46px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       font-size: 0.88rem;
       font-weight: 900;
       letter-spacing: 0.08em;
@@ -378,17 +383,19 @@
     }
 
     .btn-gold {
-      background: linear-gradient(180deg, #FFE699 0%, var(--gold) 100%);
-      color: #261B04;
-      border: 2px solid #261B04;
-      box-shadow: 0 4px 0 #1A1202;
+      background: linear-gradient(135deg, #6945A8 0%, #9470D0 100%);
+      color: #FFE18A;
+      border: 2px solid #49316D;
+      box-shadow: 0 4px 0 #211735;
+      text-shadow: 0 1px 2px rgba(30, 15, 50, 0.35);
     }
 
     .btn-mint {
-      background: linear-gradient(180deg, #B5F0D6 0%, var(--mint) 100%);
-      color: #0E2B1E;
-      border: 2px solid #0E2B1E;
-      box-shadow: 0 4px 0 #091C13;
+      background: linear-gradient(135deg, #6945A8 0%, #9470D0 100%);
+      color: #91E7BC;
+      border: 2px solid #49316D;
+      box-shadow: 0 4px 0 #211735;
+      text-shadow: 0 1px 2px rgba(30, 15, 50, 0.35);
     }
 
     .btn-sm {
@@ -541,7 +548,7 @@
       justify-content: center;
       gap: 6px;
       flex-wrap: wrap;
-      font-family: Georgia, 'Times New Roman', serif;
+      font-family: 'Rajdhani', sans-serif;
       font-size: clamp(1.1rem, 4.5vw, 1.45rem);
       font-weight: 900;
     }
@@ -579,7 +586,7 @@
       border: 1.5px solid rgba(215, 204, 242, 0.45);
       display: grid;
       place-items: center;
-      font-family: Georgia, 'Times New Roman', serif;
+      font-family: 'Rajdhani', sans-serif;
       font-size: 1.05rem;
       font-weight: 900;
       color: var(--cream);
@@ -655,16 +662,16 @@
     }
 
     .message-banner {
-      min-height: 40px;
+      min-height: 60px;
       border-radius: 8px;
       background: rgba(18, 12, 34, 0.6);
       border: 1.5px solid rgba(215, 204, 242, 0.35);
       padding: 8px 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.8rem;
+      font-family: ui-monospace, Rajdhani, Menlo, monospace;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--cream);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -673,7 +680,7 @@
 
     .message-banner.hidden { display: none; }
     .message-banner.denied { background: rgba(240, 138, 149, 0.16); border-color: var(--danger); color: #FFB5BD; }
-    .message-banner.hint { background: rgba(255, 212, 92, 0.15); border-color: var(--gold); color: #FFE699; }
+    .message-banner.hint {background: rgba(164, 75, 184, 0.13); border-color: #92764C; color: #D9BD7A;}
     .message-banner.unlocked-msg { background: rgba(124, 224, 181, 0.16); border-color: var(--mint); color: var(--mint); }
 
     .action-row {
