@@ -1,33 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CODEBREAKER – VAULT | Crack The Numbers. Unlock The Mystery!</title>
+  <title>CODEBREAKER – VAULT | Deep Indigo Cartridge Edition</title>
   <style>
     :root {
-      --bg: #F8FAFF;
-      --surface: #FFFFFF;
-      --surface-soft: #F2F5FF;
-      --purple: #7654D6;
-      --violet: #48347F;
-      --purple-soft: #EFEAFE;
-      --sky: #48A9E8;
-      --sky-soft: #E5F4FF;
+      /* Page Backdrop (matches Memorix) */
+      --page-bg: #F2ECEC;
+
+      /* Dark Matte Charcoal Cartridge Shell (matches Memorix) */
+      --shell-top: #414141;
+      --shell-mid: #323232;
+      --shell-bot: #262626;
+      --shell-edge: #1B1B1B;
+
+      /* Unique Code Breaker Palette: Deep Indigo / Plum Screen */
+      --screen-deep: #1D1633;
+      --screen-mid: #332559;
+      --screen-soft: #4D3882;
+
+      /* Warm Cream Text & Lilac Bottom Strip */
+      --cream: #FAF3EC;
+      --cream-soft: #EAE2FA;
+      --strip: #D7CCF2;
+      --strip-dark: #B8A6E8;
+      --strip-text: #1D1633;
+
+      /* Tactile Accents */
+      --accent-btn: #B8A6E8;
+      --accent-btn-dark: #7A60C4;
       --gold: #FFD45C;
-      --gold-soft: #FFF6D6;
-      --mint: #65CBA0;
-      --mint-dark: #2E8B63;
-      --mint-soft: #E6F9F0;
-      --coral: #FF8290;
-      --coral-dark: #C84555;
-      --coral-soft: #FFEBEF;
-      --text: #24243A;
-      --muted: #565672;
-      --border: #DCE3F6;
-      --shadow: 0 22px 48px -16px rgba(72, 52, 127, 0.16), 0 6px 16px rgba(36, 36, 58, 0.05);
-      --shadow-sm: 0 6px 14px rgba(36, 36, 58, 0.06);
-      --radius: 26px;
+      --gold-dark: #C99A1B;
+      --mint: #7CE0B5;
+      --mint-dark: #2C8A62;
+      --danger: #F08A95;
+
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -38,156 +47,278 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html,
+    body {
       min-height: 100%;
       overflow-x: hidden;
     }
 
     body {
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--page-bg);
       background-image:
-        radial-gradient(circle at 12% 10%, rgba(118, 84, 214, 0.14) 0%, transparent 42%),
-        radial-gradient(circle at 88% 12%, rgba(255, 212, 92, 0.24) 0%, transparent 40%),
-        radial-gradient(circle at 85% 90%, rgba(72, 169, 232, 0.16) 0%, transparent 44%),
-        radial-gradient(circle at 14% 88%, rgba(101, 203, 160, 0.16) 0%, transparent 40%);
-      color: var(--text);
+        radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 0),
+        radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 0);
+      background-size: 18px 18px;
+      background-position: 0 0, 9px 9px;
+      color: var(--cream);
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: max(12px, env(safe-area-inset-top)) 12px max(26px, env(safe-area-inset-bottom));
+      padding: max(18px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
       line-height: 1.45;
     }
 
-    .vault-shell {
+    .app-shell {
       width: 100%;
-      max-width: 650px;
+      max-width: 600px;
       position: relative;
       z-index: 1;
     }
 
-    .screen {
-      display: none;
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px 16px;
-      box-shadow: var(--shadow);
+    /* Matte Charcoal Game Cartridge Chassis (exact Memorix ratio & structure) */
+    .cartridge {
       position: relative;
+      background: linear-gradient(180deg, var(--shell-top) 0%, var(--shell-mid) 45%, var(--shell-bot) 100%);
+      border: 3px solid var(--shell-edge);
+      border-radius: 22px;
+      padding: 16px 34px 18px;
+      box-shadow:
+        0 26px 52px -18px rgba(0, 0, 0, 0.4),
+        0 6px 0 #181818,
+        inset 0 2px 1px rgba(255, 255, 255, 0.14),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .side-grips {
+      position: absolute;
+      top: 96px;
+      bottom: 86px;
+      width: 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .side-grips.left { left: 10px; }
+    .side-grips.right { right: 10px; }
+
+    .side-grips span {
+      display: block;
+      width: 100%;
+      height: 44px;
+      border-radius: 6px;
+      background: #232323;
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.85),
+        0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .cart-header {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .vent-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .vent-lines span {
+      display: block;
+      height: 4px;
+      border-radius: 99px;
+      background: #1B1B1B;
+      box-shadow:
+        inset 0 1px 2px rgba(0, 0, 0, 0.9),
+        0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .nameplate {
+      padding: 6px 26px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #3A3A3A 0%, #2C2C2C 100%);
+      border: 2px solid #202020;
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.4),
+        0 1px 0 rgba(255, 255, 255, 0.12);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 1.05rem;
+      letter-spacing: 0.16em;
+      color: #161616;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.16);
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    .label-frame {
+      border: 3px solid #161616;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--screen-deep);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+        0 2px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .cart-stage {
+      position: relative;
+      min-height: 350px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse at 70% 28%, var(--screen-soft) 0%, var(--screen-mid) 46%, var(--screen-deep) 88%),
+        var(--screen-deep);
       overflow: hidden;
     }
 
-    .screen::before {
+    .cart-stage > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .bottom-strip {
+      background: linear-gradient(180deg, #E5DCF7 0%, var(--strip) 100%);
+      border-top: 2px solid #1D1633;
+      color: var(--strip-text);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .cart-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 2px 0;
+    }
+
+    .screw {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #9B9B9B, #4A4A4A 70%, #242424);
+      border: 1.5px solid #181818;
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.35),
+        0 1px 0 rgba(255, 255, 255, 0.14);
+      position: relative;
+    }
+
+    .screw::before,
+    .screw::after {
       content: "";
       position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 5px;
-      background: linear-gradient(90deg, var(--violet), var(--purple), var(--gold), var(--sky), var(--mint));
+      background: #232323;
+      border-radius: 1px;
+      top: 50%;
+      left: 50%;
+    }
+
+    .screw::before {
+      width: 9px;
+      height: 2px;
+      transform: translate(-50%, -50%) rotate(-32deg);
+    }
+
+    .screw::after {
+      width: 2px;
+      height: 9px;
+      transform: translate(-50%, -50%) rotate(-32deg);
+    }
+
+    .speaker-slits {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .speaker-slits span {
+      display: block;
+      width: 4px;
+      height: 20px;
+      border-radius: 99px;
+      background: #171717;
+      box-shadow:
+        inset 0 1px 3px rgba(0, 0, 0, 0.9),
+        1px 0 0 rgba(255, 255, 255, 0.1);
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      width: 100%;
     }
 
     .screen.active {
       display: block;
-      animation: screenReveal 0.36s var(--ease) forwards;
+      animation: screenIn 0.28s var(--ease) forwards;
     }
 
-    @keyframes screenReveal {
-      from { opacity: 0; transform: translateY(14px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .text-center { text-align: center; }
 
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border: none;
-      border-radius: 15px;
-      padding: 12px 16px;
-      min-height: 46px;
-      font-family: inherit;
-      font-size: 0.92rem;
+    /* Typography */
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
       font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.14s var(--ease), box-shadow 0.16s ease, background-color 0.16s ease, opacity 0.16s ease;
-      touch-action: manipulation;
-      user-select: none;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--strip);
+      margin-bottom: 6px;
     }
 
-    .btn:hover:not(:disabled) { transform: translateY(-2px); }
-    .btn:active:not(:disabled) { transform: translateY(1px) scale(0.97); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
-    .btn-block { width: 100%; }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--violet) 0%, var(--purple) 100%);
-      color: #FFFFFF;
-      box-shadow: 0 12px 24px rgba(72, 52, 127, 0.28);
-    }
-
-    .btn-secondary {
-      background: #F2F5FF;
-      color: var(--violet);
-      border: 1.5px solid #D5DCF4;
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, #F6C33B, var(--gold));
-      color: var(--text);
-      box-shadow: 0 8px 18px rgba(255, 212, 92, 0.35);
-    }
-
-    .btn-mint {
-      background: linear-gradient(135deg, #43B886, var(--mint));
-      color: #FFFFFF;
-      box-shadow: 0 8px 18px rgba(101, 203, 160, 0.32);
-    }
-
-    .btn-sm {
-      min-height: 36px;
-      padding: 6px 11px;
-      font-size: 0.78rem;
-      border-radius: 11px;
-    }
-
-    /* Intro Screen */
     .intro-title {
-      font-size: clamp(1.9rem, 7.5vw, 2.85rem);
+      font-size: clamp(1.95rem, 7.2vw, 2.75rem);
       font-weight: 900;
-      letter-spacing: 0.04em;
-      line-height: 1.08;
-      background: linear-gradient(125deg, var(--violet) 15%, var(--purple) 55%, var(--sky) 95%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      line-height: 1.02;
+      letter-spacing: 0.03em;
+      color: var(--cream);
+      text-transform: uppercase;
       margin-bottom: 6px;
     }
 
     .intro-tagline {
-      font-size: clamp(0.98rem, 3.8vw, 1.16rem);
+      font-size: 0.96rem;
       font-weight: 800;
-      color: var(--text);
-      margin-bottom: 16px;
+      color: var(--cream-soft);
+      margin-bottom: 14px;
     }
 
     .vault-hero-stage {
-      position: relative;
-      background: linear-gradient(145deg, #F3F0FF 0%, #EDF6FF 55%, #FFFDF3 100%);
-      border: 2px solid #D5CDF7;
-      border-radius: 24px;
-      padding: 18px 14px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-sm);
+      background: rgba(18, 12, 34, 0.55);
+      border: 1.5px solid rgba(215, 204, 242, 0.34);
+      border-radius: 12px;
+      padding: 14px 12px;
+      margin: 0 auto 14px;
+      max-width: 240px;
     }
 
     .vault-door-svg {
-      width: 156px;
-      height: 156px;
-      margin: 0 auto 8px;
+      width: 126px;
+      height: 126px;
+      margin: 0 auto;
       display: block;
     }
 
@@ -202,10 +333,69 @@
     }
 
     .intro-story {
-      font-size: 0.94rem;
-      color: var(--muted);
-      max-width: 500px;
+      font-size: 0.88rem;
+      color: var(--cream-soft);
+      max-width: 440px;
       margin: 0 auto 18px;
+    }
+
+    /* Buttons (tactile Memorix press) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 10px;
+      padding: 12px 18px;
+      min-height: 46px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.15s ease;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .btn:active:not(:disabled) { transform: translateY(3px); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-block { width: 100%; }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #F6F1FF 0%, var(--strip) 100%);
+      color: var(--screen-deep);
+      border: 2px solid var(--screen-deep);
+      box-shadow: 0 4px 0 #110C20;
+    }
+
+    .btn-secondary {
+      background: rgba(18, 12, 34, 0.65);
+      color: var(--cream);
+      border: 2px solid rgba(215, 204, 242, 0.45);
+      box-shadow: 0 4px 0 #110C20;
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #FFE699 0%, var(--gold) 100%);
+      color: #261B04;
+      border: 2px solid #261B04;
+      box-shadow: 0 4px 0 #1A1202;
+    }
+
+    .btn-mint {
+      background: linear-gradient(180deg, #B5F0D6 0%, var(--mint) 100%);
+      color: #0E2B1E;
+      border: 2px solid #0E2B1E;
+      box-shadow: 0 4px 0 #091C13;
+    }
+
+    .btn-sm {
+      min-height: 34px;
+      padding: 5px 11px;
+      font-size: 0.74rem;
+      border-radius: 8px;
     }
 
     /* Chamber Top Bar & 5 Vault Locks */
@@ -219,10 +409,11 @@
     }
 
     .mini-brand {
-      font-size: 1.05rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86rem;
       font-weight: 900;
-      letter-spacing: 0.04em;
-      color: var(--violet);
+      letter-spacing: 0.1em;
+      color: var(--strip);
     }
 
     .locks-track {
@@ -230,52 +421,49 @@
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
       margin-bottom: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     .lock-slot {
-      border: 1.5px solid #DCE3F6;
-      background: #F7F9FF;
-      border-radius: 13px;
+      border: 1.5px solid rgba(215, 204, 242, 0.28);
+      background: rgba(18, 12, 34, 0.52);
+      border-radius: 8px;
       padding: 7px 4px;
       text-align: center;
-      font-size: 0.7rem;
-      font-weight: 900;
-      color: var(--muted);
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--cream-soft);
       transition: all 0.2s var(--ease);
     }
 
     .lock-slot.completed {
-      background: var(--mint-soft);
+      background: rgba(124, 224, 181, 0.2);
       border-color: var(--mint);
-      color: var(--mint-dark);
+      color: var(--mint);
     }
 
     .lock-slot.active {
-      background: var(--purple-soft);
-      border-color: var(--purple);
-      color: var(--violet);
-      box-shadow: 0 0 0 3px rgba(118, 84, 214, 0.16);
+      background: rgba(184, 166, 232, 0.26);
+      border-color: var(--strip);
+      color: var(--cream);
     }
 
-    /* Interactive Vault Chamber Panel */
+    /* Chamber Card */
     .vault-chamber-card {
-      background: linear-gradient(145deg, #F6F8FF 0%, #FFFFFF 100%);
-      border: 2px solid #D7DDF2;
-      border-radius: 22px;
-      padding: 16px 14px;
-      margin-bottom: 12px;
-      position: relative;
+      background: rgba(18, 12, 34, 0.48);
+      border: 1.5px solid rgba(215, 204, 242, 0.3);
+      border-radius: 12px;
+      padding: 15px 14px;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
     .vault-chamber-card.shake {
       animation: vaultShake 0.42s ease;
-      border-color: var(--coral);
+      border-color: var(--danger);
     }
 
     .vault-chamber-card.unlocked {
       border-color: var(--mint);
-      background: linear-gradient(145deg, #E8FAF2 0%, #FFFFFF 100%);
     }
 
     @keyframes vaultShake {
@@ -291,61 +479,58 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       flex-wrap: wrap;
     }
 
     .chamber-name {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 900;
-      color: var(--violet);
+      color: var(--cream);
     }
 
     .lock-status-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.74rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
       font-weight: 900;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 99px;
-      background: var(--purple-soft);
-      color: var(--violet);
+      background: rgba(215, 204, 242, 0.16);
+      color: var(--strip);
     }
 
     .lock-status-badge.status-err {
-      background: var(--coral-soft);
-      color: var(--coral-dark);
+      background: rgba(240, 138, 149, 0.2);
+      color: #FFB5BD;
     }
 
     .lock-status-badge.status-ok {
-      background: var(--mint-soft);
-      color: var(--mint-dark);
+      background: rgba(124, 224, 181, 0.2);
+      color: var(--mint);
     }
 
     .status-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: var(--purple);
+      background: currentColor;
     }
 
-    .status-err .status-dot { background: var(--coral-dark); }
-    .status-ok .status-dot { background: var(--mint-dark); }
-
     .instruction-line {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--cream-soft);
       margin-bottom: 10px;
     }
 
-    /* Puzzle Visual Presentation */
     .puzzle-display-box {
-      background: #FFFFFF;
-      border: 2px solid #DCE3F6;
-      border-radius: 18px;
-      padding: 14px 12px;
+      background: rgba(14, 10, 26, 0.55);
+      border: 1.5px solid rgba(215, 204, 242, 0.28);
+      border-radius: 10px;
+      padding: 12px 10px;
       margin-bottom: 10px;
       text-align: center;
     }
@@ -356,26 +541,27 @@
       justify-content: center;
       gap: 6px;
       flex-wrap: wrap;
+      font-family: Georgia, 'Times New Roman', serif;
       font-size: clamp(1.1rem, 4.5vw, 1.45rem);
       font-weight: 900;
     }
 
     .seq-item {
-      min-width: 42px;
-      height: 44px;
+      min-width: 44px;
+      height: 46px;
       padding: 0 10px;
-      border-radius: 12px;
-      background: var(--surface-soft);
-      border: 1.5px solid #D5DCF4;
+      border-radius: 8px;
+      background: var(--screen-mid);
+      border: 1.5px solid var(--strip);
       display: inline-grid;
       place-items: center;
-      color: var(--text);
+      color: var(--cream);
     }
 
     .seq-item.missing {
-      background: var(--gold-soft);
-      border: 2px dashed #D8A518;
-      color: #7D5600;
+      background: rgba(255, 212, 92, 0.16);
+      border: 2px dashed var(--gold);
+      color: var(--gold);
     }
 
     .pattern-grid {
@@ -388,35 +574,36 @@
     .grid-cell {
       height: 44px;
       padding: 0 10px;
-      border-radius: 12px;
-      background: var(--sky-soft);
-      border: 1.5px solid #B6DEF9;
+      border-radius: 8px;
+      background: var(--screen-mid);
+      border: 1.5px solid rgba(215, 204, 242, 0.45);
       display: grid;
       place-items: center;
+      font-family: Georgia, 'Times New Roman', serif;
       font-size: 1.05rem;
       font-weight: 900;
-      color: #155A8A;
+      color: var(--cream);
     }
 
     .grid-cell.missing {
-      background: var(--gold-soft);
-      border: 2px dashed #D8A518;
-      color: #7D5600;
+      background: rgba(255, 212, 92, 0.16);
+      border: 2px dashed var(--gold);
+      color: var(--gold);
     }
 
     .riddle-text {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--cream);
       line-height: 1.5;
     }
 
-    /* Code Display & Numerical Keypad */
+    /* Code Display & Keypad */
     .code-readout {
-      min-height: 52px;
-      background: #FFFFFF;
-      border: 2px solid #D2D9F0;
-      border-radius: 16px;
+      min-height: 48px;
+      background: rgba(14, 10, 26, 0.65);
+      border: 1.5px solid rgba(215, 204, 242, 0.34);
+      border-radius: 10px;
       padding: 8px 14px;
       margin-bottom: 10px;
       display: flex;
@@ -426,10 +613,11 @@
     }
 
     .code-digits {
-      font-size: 1.55rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.5rem;
       font-weight: 900;
       letter-spacing: 0.14em;
-      color: var(--violet);
+      color: var(--cream);
     }
 
     .keypad-grid {
@@ -440,44 +628,42 @@
     }
 
     .key-btn {
-      min-height: 50px;
-      border-radius: 15px;
-      border: 1.5px solid #D6DCF5;
-      background: #FFFFFF;
-      color: var(--text);
-      font-family: inherit;
+      min-height: 46px;
+      border-radius: 8px;
+      border: 2px solid #140F24;
+      background: linear-gradient(180deg, #4B387D 0%, #35265E 100%);
+      color: var(--cream);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 1.18rem;
       font-weight: 900;
       cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.1s ease, background-color 0.12s ease;
+      box-shadow: 0 3px 0 #140F24;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
       touch-action: manipulation;
-    }
-
-    .key-btn:hover:not(:disabled) {
-      background: var(--purple-soft);
-      border-color: var(--purple);
+      user-select: none;
     }
 
     .key-btn:active:not(:disabled) {
-      transform: scale(0.95);
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #140F24;
     }
 
     .key-btn.key-util {
-      font-size: 0.85rem;
-      background: #F4F6FE;
-      color: var(--muted);
+      font-size: 0.8rem;
+      background: linear-gradient(180deg, #5A4591 0%, #41316E 100%);
+      color: var(--strip);
     }
 
     .message-banner {
-      min-height: 44px;
-      border-radius: 14px;
-      background: #F5F7FF;
-      border: 1.5px solid #DCE3F6;
+      min-height: 40px;
+      border-radius: 8px;
+      background: rgba(18, 12, 34, 0.6);
+      border: 1.5px solid rgba(215, 204, 242, 0.35);
       padding: 8px 12px;
-      font-size: 0.84rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
       font-weight: 700;
-      color: var(--text);
+      color: var(--cream);
       margin-bottom: 10px;
       display: flex;
       align-items: center;
@@ -485,27 +671,10 @@
       text-align: center;
     }
 
-    .message-banner.hidden {
-      display: none;
-    }
-
-    .message-banner.denied {
-      background: var(--coral-soft);
-      border-color: #F6BAC3;
-      color: var(--coral-dark);
-    }
-
-    .message-banner.hint {
-      background: var(--purple-soft);
-      border-color: #C9B9F7;
-      color: var(--violet);
-    }
-
-    .message-banner.unlocked-msg {
-      background: var(--mint-soft);
-      border-color: #93DFBD;
-      color: var(--mint-dark);
-    }
+    .message-banner.hidden { display: none; }
+    .message-banner.denied { background: rgba(240, 138, 149, 0.16); border-color: var(--danger); color: #FFB5BD; }
+    .message-banner.hint { background: rgba(255, 212, 92, 0.15); border-color: var(--gold); color: #FFE699; }
+    .message-banner.unlocked-msg { background: rgba(124, 224, 181, 0.16); border-color: var(--mint); color: var(--mint); }
 
     .action-row {
       display: grid;
@@ -515,55 +684,57 @@
 
     /* Final Reveal & Summary */
     .final-banner {
-      background: linear-gradient(135deg, #E8FAF2 0%, #F1EEFF 100%);
-      border: 2px solid #8CDDB9;
-      border-radius: 20px;
+      background: rgba(18, 12, 34, 0.62);
+      border: 2px solid var(--mint);
+      border-radius: 12px;
       padding: 16px 14px;
       margin-bottom: 14px;
     }
 
     .final-access-title {
-      font-size: clamp(1.35rem, 5.2vw, 1.85rem);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(1.35rem, 5.2vw, 1.8rem);
       font-weight: 900;
-      color: var(--mint-dark);
+      color: var(--mint);
       line-height: 1.2;
       margin-bottom: 6px;
     }
 
     .final-secret-quote {
-      font-size: 1rem;
-      font-weight: 900;
-      color: var(--violet);
-      margin-top: 4px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--strip);
+      margin-top: 6px;
     }
 
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
-      margin-bottom: 16px;
+      gap: 8px;
+      margin-bottom: 14px;
       text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     .summary-cell {
-      background: #F6F8FF;
-      border: 1.5px solid #E1E7F8;
-      border-radius: 15px;
-      padding: 11px 12px;
+      background: rgba(18, 12, 34, 0.55);
+      border: 1px solid rgba(215, 204, 242, 0.3);
+      border-radius: 8px;
+      padding: 10px 12px;
     }
 
     .summary-label {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
+      letter-spacing: 0.06em;
+      color: var(--strip);
     }
 
     .summary-val {
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       font-weight: 900;
-      color: var(--text);
+      color: var(--cream);
       margin-top: 2px;
     }
 
@@ -572,15 +743,13 @@
       gap: 9px;
     }
 
-    @media (max-width: 460px) {
-      .screen {
-        padding: 18px 12px;
-        border-radius: 22px;
-      }
-      .lock-slot {
-        font-size: 0.64rem;
-        padding: 6px 2px;
-      }
+    @media (max-width: 480px) {
+      .cartridge { padding: 14px 18px 14px; border-radius: 18px; }
+      .side-grips { display: none; }
+      .nameplate { padding: 5px 16px; font-size: 0.9rem; }
+      .cart-stage { min-height: 310px; padding: 18px 14px; }
+      .bottom-strip { padding: 8px 12px; font-size: 0.74rem; }
+      .lock-slot { font-size: 0.58rem; padding: 6px 2px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -591,142 +760,181 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="shared/cartridge/game-shell.css" />
+  <script defer src="shared/cartridge/audio.js"></script>
+  <script defer src="shared/cartridge/game-shell.js" data-num="01" data-cat="Logic &amp; Deduction"></script>
 </head>
+
 <body>
-  <main class="vault-shell">
-    <!-- 1. INTRODUCTION SCREEN -->
-    <section id="screen-intro" class="screen active text-center" aria-label="CODEBREAKER – VAULT Introduction">
-      <h1 class="intro-title">CODEBREAKER – VAULT</h1>
-      <p class="intro-tagline">Crack The Numbers. Unlock The Mystery!</p>
+  <main class="app-shell">
+    <div class="cartridge">
+      <!-- Side Grip Notches -->
+      <div class="side-grips left" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="side-grips right" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
-      <div class="vault-hero-stage" aria-hidden="true">
-        <svg class="vault-door-svg" viewBox="0 0 156 156">
-          <circle cx="78" cy="78" r="70" fill="#FFFFFF" stroke="#48347F" stroke-width="5" />
-          <circle cx="78" cy="78" r="56" fill="#F4F1FF" stroke="#7654D6" stroke-width="2.5" stroke-dasharray="6 5" />
-          <g class="vault-wheel-spin">
-            <circle cx="78" cy="78" r="34" fill="#FFF8E1" stroke="#EAB308" stroke-width="3" />
-            <line x1="78" y1="44" x2="78" y2="112" stroke="#48347F" stroke-width="3.5" stroke-linecap="round" />
-            <line x1="44" y1="78" x2="112" y2="78" stroke="#48347F" stroke-width="3.5" stroke-linecap="round" />
-            <circle cx="78" cy="44" r="5" fill="#7654D6" />
-            <circle cx="78" cy="112" r="5" fill="#7654D6" />
-            <circle cx="44" cy="78" r="5" fill="#48A9E8" />
-            <circle cx="112" cy="78" r="5" fill="#48A9E8" />
-          </g>
-          <circle cx="78" cy="78" r="14" fill="#48347F" />
-          <circle cx="78" cy="78" r="6" fill="#FFD45C" />
-        </svg>
+      <!-- Embossed Header Nameplate -->
+      <header class="cart-header">
+        <div class="vent-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="nameplate">CODEBREAKER</div>
+        <div class="vent-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+      </header>
+
+      <!-- Recessed Screen Label Frame -->
+      <div class="label-frame">
+        <div class="cart-stage">
+          <!-- 1. INTRODUCTION SCREEN -->
+          <section id="screen-intro" class="screen active text-center" aria-label="CODEBREAKER – VAULT Introduction">
+            <div class="eyebrow">Vault Deduction Unit</div>
+            <h1 class="intro-title">CODEBREAKER</h1>
+            <p class="intro-tagline">Crack The Numbers. Unlock The Mystery!</p>
+
+            <div class="vault-hero-stage" aria-hidden="true">
+              <svg class="vault-door-svg" viewBox="0 0 156 156">
+                <circle cx="78" cy="78" r="70" fill="#251B42" stroke="#D7CCF2" stroke-width="4" />
+                <circle cx="78" cy="78" r="56" fill="#1D1633" stroke="#B8A6E8" stroke-width="2" stroke-dasharray="6 5" />
+                <g class="vault-wheel-spin">
+                  <circle cx="78" cy="78" r="34" fill="#332559" stroke="#FFD45C" stroke-width="3" />
+                  <line x1="78" y1="44" x2="78" y2="112" stroke="#FAF3EC" stroke-width="3.5" stroke-linecap="round" />
+                  <line x1="44" y1="78" x2="112" y2="78" stroke="#FAF3EC" stroke-width="3.5" stroke-linecap="round" />
+                  <circle cx="78" cy="44" r="5" fill="#D7CCF2" />
+                  <circle cx="78" cy="112" r="5" fill="#D7CCF2" />
+                  <circle cx="44" cy="78" r="5" fill="#7CE0B5" />
+                  <circle cx="112" cy="78" r="5" fill="#7CE0B5" />
+                </g>
+                <circle cx="78" cy="78" r="14" fill="#1D1633" stroke="#D7CCF2" stroke-width="2" />
+                <circle cx="78" cy="78" r="6" fill="#FFD45C" />
+              </svg>
+            </div>
+
+            <p class="intro-story">
+              An ancient vault has been sealed behind a series of mathematical mysteries. Only the sharpest minds can crack the codes and discover what lies inside.
+            </p>
+
+            <button type="button" class="btn btn-primary btn-block" id="btnEnterVault">
+              ENTER THE VAULT
+            </button>
+          </section>
+
+          <!-- 2. FIVE VAULT CHAMBERS SCREEN -->
+          <section id="screen-chamber" class="screen" aria-label="Active Vault Chamber">
+            <div class="top-bar">
+              <div class="mini-brand">CODEBREAKER – VAULT</div>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnRestartVault">RESTART</button>
+            </div>
+
+            <div class="locks-track" id="locksTrack" aria-label="Five vault locks progress">
+              <div class="lock-slot active" data-idx="0">1. SEQUENCE</div>
+              <div class="lock-slot" data-idx="1">2. EQUATION</div>
+              <div class="lock-slot" data-idx="2">3. PATTERN</div>
+              <div class="lock-slot" data-idx="3">4. LOGIC</div>
+              <div class="lock-slot" data-idx="4">5. FINAL CODE</div>
+            </div>
+
+            <div class="vault-chamber-card" id="vaultChamberCard">
+              <div class="chamber-header-row">
+                <div class="chamber-name" id="chamberTitle">1. THE NUMBER SEQUENCE</div>
+                <div class="lock-status-badge" id="lockStatusBadge">
+                  <span class="status-dot"></span>
+                  <span id="lockStatusText">LOCKED</span>
+                </div>
+              </div>
+
+              <p class="instruction-line" id="chamberInstruction"></p>
+
+              <div class="puzzle-display-box" id="puzzleDisplayBox"></div>
+
+              <div class="code-readout">
+                <span style="font-family: ui-monospace, monospace; font-size: 0.72rem; font-weight: 800; color: var(--strip); text-transform: uppercase;">Code</span>
+                <span class="code-digits" id="codeDigitsDisplay">—</span>
+              </div>
+
+              <div class="keypad-grid" id="keypadGrid" role="group" aria-label="Numerical keypad">
+                <button type="button" class="key-btn" data-digit="1">1</button>
+                <button type="button" class="key-btn" data-digit="2">2</button>
+                <button type="button" class="key-btn" data-digit="3">3</button>
+                <button type="button" class="key-btn" data-digit="4">4</button>
+                <button type="button" class="key-btn" data-digit="5">5</button>
+                <button type="button" class="key-btn" data-digit="6">6</button>
+                <button type="button" class="key-btn" data-digit="7">7</button>
+                <button type="button" class="key-btn" data-digit="8">8</button>
+                <button type="button" class="key-btn" data-digit="9">9</button>
+                <button type="button" class="key-btn key-util" data-action="clear">CLEAR</button>
+                <button type="button" class="key-btn" data-digit="0">0</button>
+                <button type="button" class="key-btn key-util" data-action="delete">DELETE</button>
+              </div>
+
+              <div class="message-banner hidden" id="messageBanner" role="status" aria-live="polite"></div>
+
+              <div class="action-row">
+                <button type="button" class="btn btn-gold" id="btnHint">HINT</button>
+                <button type="button" class="btn btn-mint" id="btnSubmitCode">SUBMIT CODE</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. FINAL VAULT REVEAL & CELEBRATION SCREEN -->
+          <section id="screen-complete" class="screen text-center" aria-label="Vault Unlocked Celebration">
+            <div class="final-banner">
+              <div class="final-access-title">ACCESS GRANTED</div>
+              <div style="font-weight: 800; color: var(--cream); font-size: 0.92rem;">
+                ALL VAULTS UNLOCKED — THE SECRET IS YOURS!
+              </div>
+              <div class="final-secret-quote">
+                “THE GREATEST CODE IS THE POWER OF YOUR MIND!”
+              </div>
+            </div>
+
+            <div class="summary-grid">
+              <div class="summary-cell">
+                <div class="summary-label">Chambers Completed</div>
+                <div class="summary-val">5 / 5</div>
+              </div>
+              <div class="summary-cell">
+                <div class="summary-label">Total Completion Time</div>
+                <div class="summary-val" id="finalTimeVal">0.0s</div>
+              </div>
+              <div class="summary-cell">
+                <div class="summary-label">Total Attempts</div>
+                <div class="summary-val" id="finalAttemptsVal">0</div>
+              </div>
+              <div class="summary-cell">
+                <div class="summary-label">Hints Used</div>
+                <div class="summary-val" id="finalHintsVal">0</div>
+              </div>
+              <div class="summary-cell" style="grid-column: 1 / -1;">
+                <div class="summary-label">Final Achievement</div>
+                <div class="summary-val" id="finalAchievementVal">Master Codebreaker</div>
+              </div>
+            </div>
+
+            <div class="stack-col">
+              <button type="button" class="btn btn-primary btn-block" id="btnPlayAgain">
+                PLAY AGAIN
+              </button>
+              <button type="button" class="btn btn-secondary btn-block" id="btnBackHome">
+                BACK TO HOME
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Lilac Bottom Cartridge Strip -->
+        <div class="bottom-strip">
+          <span>Nº 01</span>
+          <span>LOGIC &amp; DEDUCTION</span>
+        </div>
       </div>
 
-      <p class="intro-story">
-        An ancient vault has been sealed behind a series of mathematical mysteries. Only the sharpest minds can crack the codes and discover what lies inside.
-      </p>
-
-      <button type="button" class="btn btn-primary btn-block" id="btnEnterVault">
-        ENTER THE VAULT
-      </button>
-    </section>
-
-    <!-- 2. FIVE VAULT CHAMBERS SCREEN -->
-    <section id="screen-chamber" class="screen" aria-label="Active Vault Chamber">
-      <div class="top-bar">
-        <div class="mini-brand">CODEBREAKER – VAULT</div>
-        <button type="button" class="btn btn-secondary btn-sm" id="btnRestartVault">RESTART</button>
-      </div>
-
-      <div class="locks-track" id="locksTrack" aria-label="Five vault locks progress">
-        <div class="lock-slot active" data-idx="0">1. SEQUENCE</div>
-        <div class="lock-slot" data-idx="1">2. EQUATION</div>
-        <div class="lock-slot" data-idx="2">3. PATTERN</div>
-        <div class="lock-slot" data-idx="3">4. LOGIC</div>
-        <div class="lock-slot" data-idx="4">5. FINAL CODE</div>
-      </div>
-
-      <div class="vault-chamber-card" id="vaultChamberCard">
-        <div class="chamber-header-row">
-          <div class="chamber-name" id="chamberTitle">1. THE NUMBER SEQUENCE</div>
-          <div class="lock-status-badge" id="lockStatusBadge">
-            <span class="status-dot"></span>
-            <span id="lockStatusText">LOCKED</span>
-          </div>
+      <!-- Bottom Screws & Speaker Slits -->
+      <footer class="cart-footer" aria-hidden="true">
+        <span class="screw"></span>
+        <div class="speaker-slits">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
-
-        <p class="instruction-line" id="chamberInstruction"></p>
-
-        <div class="puzzle-display-box" id="puzzleDisplayBox"></div>
-
-        <div class="code-readout">
-          <span style="font-size: 0.74rem; font-weight: 800; color: var(--muted); text-transform: uppercase;">Code</span>
-          <span class="code-digits" id="codeDigitsDisplay">—</span>
-        </div>
-
-        <div class="keypad-grid" id="keypadGrid" role="group" aria-label="Numerical keypad">
-          <button type="button" class="key-btn" data-digit="1">1</button>
-          <button type="button" class="key-btn" data-digit="2">2</button>
-          <button type="button" class="key-btn" data-digit="3">3</button>
-          <button type="button" class="key-btn" data-digit="4">4</button>
-          <button type="button" class="key-btn" data-digit="5">5</button>
-          <button type="button" class="key-btn" data-digit="6">6</button>
-          <button type="button" class="key-btn" data-digit="7">7</button>
-          <button type="button" class="key-btn" data-digit="8">8</button>
-          <button type="button" class="key-btn" data-digit="9">9</button>
-          <button type="button" class="key-btn key-util" data-action="clear">CLEAR</button>
-          <button type="button" class="key-btn" data-digit="0">0</button>
-          <button type="button" class="key-btn key-util" data-action="delete">DELETE</button>
-        </div>
-
-        <div class="message-banner hidden" id="messageBanner" role="status" aria-live="polite"></div>
-
-        <div class="action-row">
-          <button type="button" class="btn btn-gold" id="btnHint">HINT</button>
-          <button type="button" class="btn btn-mint" id="btnSubmitCode">SUBMIT CODE</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. FINAL VAULT REVEAL & CELEBRATION SCREEN -->
-    <section id="screen-complete" class="screen text-center" aria-label="Vault Unlocked Celebration">
-      <div class="final-banner">
-        <div class="final-access-title">ACCESS GRANTED</div>
-        <div style="font-weight: 900; color: var(--text); font-size: 0.95rem;">
-          ALL VAULTS UNLOCKED — THE SECRET IS YOURS!
-        </div>
-        <div class="final-secret-quote">
-          “THE GREATEST CODE IS THE POWER OF YOUR MIND!”
-        </div>
-      </div>
-
-      <div class="summary-grid">
-        <div class="summary-cell">
-          <div class="summary-label">Chambers Completed</div>
-          <div class="summary-val">5 / 5</div>
-        </div>
-        <div class="summary-cell">
-          <div class="summary-label">Total Completion Time</div>
-          <div class="summary-val" id="finalTimeVal">0.0s</div>
-        </div>
-        <div class="summary-cell">
-          <div class="summary-label">Total Attempts</div>
-          <div class="summary-val" id="finalAttemptsVal">0</div>
-        </div>
-        <div class="summary-cell">
-          <div class="summary-label">Hints Used</div>
-          <div class="summary-val" id="finalHintsVal">0</div>
-        </div>
-        <div class="summary-cell" style="grid-column: 1 / -1;">
-          <div class="summary-label">Final Achievement</div>
-          <div class="summary-val" id="finalAchievementVal">Master Codebreaker</div>
-        </div>
-      </div>
-
-      <div class="stack-col">
-        <button type="button" class="btn btn-primary btn-block" id="btnPlayAgain">
-          PLAY AGAIN
-        </button>
-        <button type="button" class="btn btn-secondary btn-block" id="btnBackHome">
-          BACK TO HOME
-        </button>
-      </div>
-    </section>
+        <span class="screw"></span>
+      </footer>
+    </div>
   </main>
 
   <script>
@@ -1511,4 +1719,6 @@
     })();
   </script>
 </body>
+
 </html>
+```[cite: 41]
