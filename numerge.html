@@ -1,30 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>NUMERGE – Merge Your Way to Victory!</title>
   <style>
     :root {
-      --bg: #F8FAFF;
-      --card: #FFFFFF;
-      --purple: #7654D6;
-      --purple-dark: #5837B5;
-      --purple-soft: #EFEAFE;
-      --sky: #48A9E8;
-      --yellow: #FFD45C;
-      --mint: #65CBA0;
-      --mint-dark: #41A67B;
-      --coral: #FF8290;
-      --coral-dark: #DF5B6A;
-      --text: #24243A;
-      --muted: #5A5A76;
-      --border: #E2E7F7;
-      --empty-cell: #EEF2FD;
-      --empty-border: #D9E0F4;
-      --shadow: 0 20px 44px -14px rgba(88, 55, 181, 0.15), 0 4px 12px rgba(36, 36, 58, 0.04);
-      --shadow-sm: 0 6px 16px rgba(36, 36, 58, 0.06);
-      --radius: 26px;
+      /* Page Backdrop (matches Memorix) */
+      --page-bg: #F2ECEC;
+
+      /* Dark Matte Charcoal Cartridge Shell (matches Memorix) */
+      --shell-top: #414141;
+      --shell-mid: #323232;
+      --shell-bot: #262626;
+      --shell-edge: #1B1B1B;
+
+      /* Unique NUMERGE Palette: Deep Slate-Indigo Screen */
+      --screen-deep: #181D33;
+      --screen-mid: #273054;
+      --screen-soft: #3A477A;
+
+      /* Warm Cream Text & Soft Ice-Blue Bottom Strip */
+      --cream: #FAF3EC;
+      --cream-soft: #D8E2F7;
+      --strip: #C6D7F5;
+      --strip-dark: #97B3E6;
+      --strip-text: #181D33;
+
+      /* Tactile Accents */
+      --mint: #7CE0B5;
+      --mint-dark: #2B8A61;
+      --coral: #F08A95;
+      --coral-dark: #B54350;
+      --gold: #FFD45C;
+      --sky: #8FD4F5;
+
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -35,63 +46,233 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html,
+    body {
       min-height: 100%;
       overflow-x: hidden;
     }
 
     body {
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--page-bg);
       background-image:
-        radial-gradient(circle at 10% 12%, rgba(72, 169, 232, 0.15) 0%, transparent 40%),
-        radial-gradient(circle at 90% 10%, rgba(255, 212, 92, 0.22) 0%, transparent 38%),
-        radial-gradient(circle at 85% 90%, rgba(101, 203, 160, 0.17) 0%, transparent 42%),
-        radial-gradient(circle at 12% 88%, rgba(255, 130, 144, 0.15) 0%, transparent 38%);
-      color: var(--text);
+        radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 0),
+        radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 0);
+      background-size: 18px 18px;
+      background-position: 0 0, 9px 9px;
+      color: var(--cream);
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: max(12px, env(safe-area-inset-top)) 14px max(22px, env(safe-area-inset-bottom));
+      padding: max(18px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
       line-height: 1.45;
     }
 
     .app-shell {
       width: 100%;
-      max-width: 580px;
+      max-width: 600px;
       position: relative;
       z-index: 1;
     }
 
-    .screen {
-      display: none;
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 24px 18px;
-      box-shadow: var(--shadow);
-      border: 1.5px solid var(--border);
+    /* Matte Charcoal Game Cartridge Chassis (exact Memorix ratio & structure) */
+    .cartridge {
       position: relative;
+      background: linear-gradient(180deg, var(--shell-top) 0%, var(--shell-mid) 45%, var(--shell-bot) 100%);
+      border: 3px solid var(--shell-edge);
+      border-radius: 22px;
+      padding: 16px 34px 18px;
+      box-shadow:
+        0 26px 52px -18px rgba(0, 0, 0, 0.4),
+        0 6px 0 #181818,
+        inset 0 2px 1px rgba(255, 255, 255, 0.14),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .side-grips {
+      position: absolute;
+      top: 96px;
+      bottom: 86px;
+      width: 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .side-grips.left { left: 10px; }
+    .side-grips.right { right: 10px; }
+
+    .side-grips span {
+      display: block;
+      width: 100%;
+      height: 44px;
+      border-radius: 6px;
+      background: #232323;
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.85),
+        0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .cart-header {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .vent-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .vent-lines span {
+      display: block;
+      height: 4px;
+      border-radius: 99px;
+      background: #1B1B1B;
+      box-shadow:
+        inset 0 1px 2px rgba(0, 0, 0, 0.9),
+        0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .nameplate {
+      padding: 6px 26px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #3A3A3A 0%, #2C2C2C 100%);
+      border: 2px solid #202020;
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.4),
+        0 1px 0 rgba(255, 255, 255, 0.12);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 1.05rem;
+      letter-spacing: 0.16em;
+      color: #161616;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.16);
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    .label-frame {
+      border: 3px solid #161616;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--screen-deep);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+        0 2px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .cart-stage {
+      position: relative;
+      min-height: 350px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse at 70% 28%, var(--screen-soft) 0%, var(--screen-mid) 46%, var(--screen-deep) 88%),
+        var(--screen-deep);
       overflow: hidden;
     }
 
-    .screen::before {
+    .cart-stage > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .bottom-strip {
+      background: linear-gradient(180deg, #DCE8FC 0%, var(--strip) 100%);
+      border-top: 2px solid #181D33;
+      color: var(--strip-text);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .cart-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 2px 0;
+    }
+
+    .screw {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #9B9B9B, #4A4A4A 70%, #242424);
+      border: 1.5px solid #181818;
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.35),
+        0 1px 0 rgba(255, 255, 255, 0.14);
+      position: relative;
+    }
+
+    .screw::before,
+    .screw::after {
       content: "";
       position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 5px;
-      background: linear-gradient(90deg, var(--purple), var(--sky), var(--yellow), var(--mint), var(--coral));
+      background: #232323;
+      border-radius: 1px;
+      top: 50%;
+      left: 50%;
+    }
+
+    .screw::before {
+      width: 9px;
+      height: 2px;
+      transform: translate(-50%, -50%) rotate(-32deg);
+    }
+
+    .screw::after {
+      width: 2px;
+      height: 9px;
+      transform: translate(-50%, -50%) rotate(-32deg);
+    }
+
+    .speaker-slits {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .speaker-slits span {
+      display: block;
+      width: 4px;
+      height: 20px;
+      border-radius: 99px;
+      background: #171717;
+      box-shadow:
+        inset 0 1px 3px rgba(0, 0, 0, 0.9),
+        1px 0 0 rgba(255, 255, 255, 0.1);
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      width: 100%;
     }
 
     .screen.active {
       display: block;
-      animation: screenIn 0.35s var(--ease) forwards;
+      animation: screenIn 0.28s var(--ease) forwards;
     }
 
     @keyframes screenIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .text-center { text-align: center; }
@@ -99,131 +280,135 @@
     /* Welcome Screen */
     .brand-tag {
       display: inline-block;
-      background: var(--purple-soft);
-      color: var(--purple);
-      font-size: 0.74rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
       font-weight: 800;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      padding: 6px 14px;
+      color: var(--strip);
+      background: rgba(12, 16, 31, 0.56);
+      border: 1px solid rgba(198, 215, 245, 0.34);
+      padding: 5px 12px;
       border-radius: 99px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .hero-title {
-      font-size: clamp(2.2rem, 8vw, 3.1rem);
+      font-size: clamp(2.1rem, 8vw, 3.05rem);
       font-weight: 900;
       letter-spacing: 0.04em;
-      line-height: 1.05;
-      background: linear-gradient(125deg, var(--purple) 15%, var(--sky) 85%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 6px;
-    }
-
-    .hero-subtitle {
-      font-size: 1.06rem;
-      font-weight: 800;
-      color: var(--text);
+      line-height: 1.02;
+      color: var(--cream);
+      text-transform: uppercase;
       margin-bottom: 4px;
     }
 
+    .hero-subtitle {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--cream-soft);
+      margin-bottom: 2px;
+    }
+
     .hero-question {
-      font-size: 0.95rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
       font-weight: 700;
-      color: var(--purple);
-      margin-bottom: 16px;
+      color: var(--strip);
+      margin-bottom: 12px;
     }
 
     /* Mini Preview Board on Welcome */
     .preview-board {
-      width: 212px;
-      height: 212px;
-      margin: 0 auto 16px;
-      background: #F3F6FF;
-      border: 2px solid #DCE3F6;
-      border-radius: 20px;
-      padding: 10px;
+      width: 176px;
+      height: 176px;
+      margin: 0 auto 12px;
+      background: rgba(12, 16, 31, 0.58);
+      border: 1.5px solid rgba(198, 215, 245, 0.32);
+      border-radius: 12px;
+      padding: 8px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-      box-shadow: var(--shadow-sm);
+      gap: 5px;
     }
 
     .preview-tile {
-      border-radius: 10px;
+      border-radius: 7px;
       display: grid;
       place-items: center;
+      font-family: Georgia, 'Times New Roman', serif;
       font-weight: 900;
-      font-size: 0.95rem;
-      box-shadow: 0 3px 6px rgba(36, 36, 58, 0.08);
+      font-size: 0.86rem;
     }
 
     .preview-empty {
-      border-radius: 10px;
-      background: #E5EBF9;
-      border: 1.5px dashed #C7D1EC;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(198, 215, 245, 0.22);
     }
 
     .rules-list {
       text-align: left;
-      background: #F6F8FF;
-      border: 1.5px solid #E1E7F8;
-      border-radius: 18px;
-      padding: 14px 16px 14px 30px;
-      margin-bottom: 20px;
-      font-size: 0.88rem;
-      color: var(--text);
+      background: rgba(12, 16, 31, 0.55);
+      border: 1px solid rgba(198, 215, 245, 0.28);
+      border-radius: 10px;
+      padding: 11px 14px 11px 28px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      color: var(--cream-soft);
     }
 
     .rules-list li {
-      margin-bottom: 6px;
-      font-weight: 500;
+      margin-bottom: 5px;
     }
 
-    .rules-list li:last-child { margin-bottom: 0; }
+    .rules-list strong {
+      color: var(--cream);
+    }
 
-    /* Buttons */
+    /* Tactile Cartridge Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      border: none;
-      border-radius: 15px;
-      padding: 13px 18px;
-      min-height: 48px;
-      font-family: inherit;
-      font-size: 0.96rem;
-      font-weight: 800;
+      border-radius: 10px;
+      padding: 11px 14px;
+      min-height: 44px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       cursor: pointer;
-      transition: transform 0.14s var(--ease), box-shadow 0.16s ease, background-color 0.16s ease, opacity 0.16s ease;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.15s ease;
       touch-action: manipulation;
       user-select: none;
     }
 
-    .btn:hover:not(:disabled) { transform: translateY(-2px); }
-    .btn:active:not(:disabled) { transform: translateY(1px) scale(0.97); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+    .btn:active:not(:disabled) { transform: translateY(3px); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
     .btn-block { width: 100%; }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--purple) 0%, #8A69EB 100%);
-      color: #FFFFFF;
-      box-shadow: 0 10px 22px rgba(118, 84, 214, 0.3);
+      background: linear-gradient(180deg, #EBF2FE 0%, var(--strip) 100%);
+      color: var(--screen-deep);
+      border: 2px solid var(--screen-deep);
+      box-shadow: 0 4px 0 #0B0F1D;
     }
 
     .btn-secondary {
-      background: #F1F4FF;
-      color: var(--purple-dark);
-      border: 1.5px solid #D6DCF7;
+      background: rgba(12, 16, 31, 0.62);
+      color: var(--cream);
+      border: 2px solid rgba(198, 215, 245, 0.42);
+      box-shadow: 0 4px 0 #0B0F1D;
     }
 
     .btn-mint {
-      background: linear-gradient(135deg, #4DC090, var(--mint));
-      color: #FFFFFF;
-      box-shadow: 0 8px 18px rgba(101, 203, 160, 0.35);
+      background: linear-gradient(180deg, #B5F0D6 0%, var(--mint) 100%);
+      color: #0E2B1E;
+      border: 2px solid #0E2B1E;
+      box-shadow: 0 4px 0 #091C13;
     }
 
     /* Game Header & HUD */
@@ -232,87 +417,89 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
       flex-wrap: wrap;
     }
 
     .game-brand {
-      font-size: 1.45rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.96rem;
       font-weight: 900;
-      letter-spacing: 0.04em;
-      background: linear-gradient(125deg, var(--purple), var(--sky));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--strip);
     }
 
     .remaining-pill {
-      background: var(--purple-soft);
-      color: var(--purple-dark);
-      border: 1.5px solid #D6C9FA;
+      background: rgba(12, 16, 31, 0.6);
+      color: var(--mint);
+      border: 1.5px solid rgba(124, 224, 181, 0.45);
       border-radius: 99px;
-      padding: 5px 13px;
-      font-size: 0.82rem;
+      padding: 4px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
       font-weight: 900;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.06em;
     }
 
     .metrics-row {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 7px;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .metric-box {
-      background: #F5F7FF;
-      border: 1.5px solid #E1E7F8;
-      border-radius: 14px;
-      padding: 8px 6px;
+      background: rgba(12, 16, 31, 0.56);
+      border: 1px solid rgba(198, 215, 245, 0.28);
+      border-radius: 8px;
+      padding: 7px 6px;
       text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     .metric-label {
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
+      letter-spacing: 0.06em;
+      color: var(--strip);
     }
 
     .metric-val {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 900;
-      color: var(--text);
+      color: var(--cream);
       margin-top: 1px;
     }
 
     /* Progress Bar */
     .progress-track {
       width: 100%;
-      height: 8px;
-      background: #E9EEF9;
+      height: 7px;
+      background: rgba(12, 16, 31, 0.65);
+      border: 1px solid rgba(198, 215, 245, 0.24);
       border-radius: 99px;
       overflow: hidden;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--mint), var(--sky), var(--purple));
+      background: var(--mint);
       border-radius: 99px;
       transition: width 0.3s var(--ease);
     }
 
     /* 4x4 Puzzle Board */
     .board-frame {
-      background: #F2F5FE;
-      border: 2px solid #DCE3F6;
-      border-radius: 22px;
-      padding: 11px;
-      margin: 0 auto 12px;
-      max-width: 460px;
+      background: rgba(12, 16, 31, 0.62);
+      border: 2px solid rgba(198, 215, 245, 0.32);
+      border-radius: 14px;
+      padding: 9px;
+      margin: 0 auto 10px;
+      max-width: 390px;
       aspect-ratio: 1 / 1;
       touch-action: none;
       position: relative;
@@ -324,18 +511,18 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       grid-template-rows: repeat(4, 1fr);
-      gap: 9px;
+      gap: 7px;
     }
 
     .cell {
-      border-radius: 16px;
-      background: var(--empty-cell);
-      border: 2px dashed var(--empty-border);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px dashed rgba(198, 215, 245, 0.24);
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.16s var(--ease);
+      transition: transform 0.14s var(--ease);
     }
 
     .cell.has-tile {
@@ -350,7 +537,7 @@
     }
 
     .cell.hint-source {
-      outline: 3px solid var(--purple);
+      outline: 3px solid var(--gold);
       outline-offset: 1px;
       animation: hintPulse 0.9s ease-in-out infinite alternate;
     }
@@ -363,39 +550,40 @@
 
     @keyframes hintPulse {
       from { transform: scale(1); }
-      to { transform: scale(1.05); }
+      to { transform: scale(1.04); }
     }
 
     .tile {
       width: 100%;
       height: 100%;
-      border-radius: 16px;
+      border-radius: 10px;
       display: grid;
       place-items: center;
+      font-family: Georgia, 'Times New Roman', serif;
       font-weight: 900;
-      font-size: clamp(1.25rem, 5vw, 1.95rem);
+      font-size: clamp(1.15rem, 4.6vw, 1.75rem);
       cursor: grab;
       user-select: none;
       touch-action: none;
-      box-shadow: 0 6px 14px rgba(36, 36, 58, 0.1), inset 0 2px 3px rgba(255, 255, 255, 0.55);
-      transition: transform 0.16s var(--ease), box-shadow 0.16s ease, opacity 0.18s ease;
+      box-shadow: -2px 3px 0 #0C101F;
+      transition: transform 0.14s var(--ease);
     }
 
     .tile:active { cursor: grabbing; }
 
     .tile.selected {
-      transform: scale(1.07);
-      box-shadow: 0 12px 24px rgba(118, 84, 214, 0.34), 0 0 0 3px var(--purple);
+      transform: scale(1.06);
+      box-shadow: 0 0 0 3px var(--gold), -2px 4px 0 #0C101F;
       z-index: 2;
     }
 
     .tile.merged-pop {
-      animation: mergePop 0.32s var(--ease);
+      animation: mergePop 0.3s var(--ease);
     }
 
     @keyframes mergePop {
       0% { transform: scale(0.78); }
-      55% { transform: scale(1.13); }
+      55% { transform: scale(1.12); }
       100% { transform: scale(1); }
     }
 
@@ -404,28 +592,29 @@
       position: fixed;
       pointer-events: none;
       z-index: 999;
-      border-radius: 16px;
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 1.75rem;
-      box-shadow: 0 18px 34px rgba(36, 36, 58, 0.24), inset 0 2px 4px rgba(255, 255, 255, 0.6);
-      transform: translate(-50%, -50%) scale(1.08);
-      opacity: 0.95;
+      border-radius: 10px;
       display: none;
+      place-items: center;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: 900;
+      font-size: 1.6rem;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+      transform: translate(-50%, -50%) scale(1.08);
+      opacity: 0.96;
     }
 
     /* Status / Hint Banner */
     .status-banner {
-      min-height: 44px;
-      background: #F5F7FF;
-      border: 1.5px solid #DFE6F8;
-      border-radius: 14px;
-      padding: 9px 14px;
-      font-size: 0.85rem;
+      min-height: 38px;
+      background: rgba(12, 16, 31, 0.58);
+      border: 1px solid rgba(198, 215, 245, 0.3);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
       font-weight: 700;
-      color: var(--text);
-      margin-bottom: 12px;
+      color: var(--cream-soft);
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -433,129 +622,113 @@
     }
 
     .status-banner.hint-active {
-      background: #F2EEFF;
-      border-color: #C7B7F5;
-      color: var(--purple-dark);
+      background: rgba(255, 212, 92, 0.14);
+      border-color: var(--gold);
+      color: #FFE699;
     }
 
     .status-banner.warn-active {
-      background: #FFF4F5;
-      border-color: #FBC5CC;
-      color: #A83040;
+      background: rgba(240, 138, 149, 0.16);
+      border-color: var(--coral);
+      color: #FFB5BD;
     }
 
     /* Action Buttons Row */
     .controls-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
+      gap: 8px;
     }
 
     /* Victory Screen */
     .victory-badge {
       display: inline-block;
-      background: #E7F9F0;
-      border: 1.5px solid #9EE3C4;
-      color: #1A744E;
-      font-size: 0.78rem;
-      font-weight: 900;
-      letter-spacing: 0.08em;
+      background: rgba(124, 224, 181, 0.16);
+      border: 1.5px solid var(--mint);
+      color: var(--mint);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      padding: 6px 14px;
+      padding: 5px 14px;
       border-radius: 99px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .victory-title {
-      font-size: clamp(1.85rem, 7vw, 2.5rem);
+      font-size: clamp(1.6rem, 6vw, 2.2rem);
       font-weight: 900;
-      color: var(--text);
-      margin-bottom: 12px;
-      animation: vicPop 0.45s var(--ease);
-    }
-
-    @keyframes vicPop {
-      0% { transform: scale(0.8); opacity: 0; }
-      65% { transform: scale(1.06); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
+      color: var(--cream);
+      text-transform: uppercase;
+      margin-bottom: 10px;
     }
 
     .final-tile-showcase {
-      width: 126px;
-      height: 126px;
-      margin: 0 auto 18px;
-      border-radius: 28px;
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 14px;
+      border-radius: 20px;
       display: grid;
       place-items: center;
-      font-size: 2.5rem;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 2.3rem;
       font-weight: 900;
-      box-shadow: 0 16px 32px rgba(118, 84, 214, 0.25);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
       animation: floatVic 2.8s ease-in-out infinite;
     }
 
     @keyframes floatVic {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
+      50% { transform: translateY(-5px); }
     }
 
     .victory-stats {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 20px;
+      gap: 8px;
+      margin-bottom: 14px;
       text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     .v-stat {
-      background: #F6F8FF;
-      border: 1.5px solid #E2E7F8;
-      border-radius: 16px;
-      padding: 12px 14px;
+      background: rgba(12, 16, 31, 0.56);
+      border: 1px solid rgba(198, 215, 245, 0.28);
+      border-radius: 8px;
+      padding: 10px 12px;
     }
 
     .v-stat-label {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
+      letter-spacing: 0.06em;
+      color: var(--strip);
     }
 
     .v-stat-val {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 900;
-      color: var(--text);
+      color: var(--cream);
       margin-top: 2px;
     }
 
     .victory-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 9px;
     }
 
-    @media (max-width: 440px) {
-      .screen {
-        padding: 18px 13px;
-        border-radius: 22px;
-      }
-      .metrics-row {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 6px;
-      }
-      .board-grid {
-        gap: 7px;
-      }
-      .cell, .tile {
-        border-radius: 13px;
-      }
-      .btn {
-        font-size: 0.88rem;
-        padding: 12px 10px;
-      }
-      .victory-actions {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 480px) {
+      .cartridge { padding: 14px 18px 14px; border-radius: 18px; }
+      .side-grips { display: none; }
+      .nameplate { padding: 5px 16px; font-size: 0.9rem; }
+      .cart-stage { min-height: 310px; padding: 16px 12px; }
+      .bottom-strip { padding: 8px 12px; font-size: 0.74rem; }
+      .board-grid { gap: 5px; }
+      .btn { font-size: 0.76rem; padding: 10px 8px; }
+      .victory-actions { grid-template-columns: 1fr; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -566,105 +739,143 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="shared/cartridge/game-shell.css" />
+  <script defer src="shared/cartridge/audio.js"></script>
+  <script defer src="shared/cartridge/game-shell.js" data-num="05" data-cat="Number Strategy"></script>
 </head>
+
 <body>
   <main class="app-shell">
-    <!-- WELCOME SCREEN -->
-    <section id="screen-welcome" class="screen active text-center" aria-label="Welcome Screen">
-      <div class="brand-tag">Number Merging Puzzle</div>
-      <h1 class="hero-title">NUMERGE</h1>
-      <p class="hero-subtitle">Merge Your Way to Victory!</p>
-      <p class="hero-question">Can you merge all the numbers into one?</p>
+    <div class="cartridge">
+      <!-- Side Grip Notches -->
+      <div class="side-grips left" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="side-grips right" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
-      <div class="preview-board" id="welcomePreviewBoard" aria-hidden="true"></div>
+      <!-- Embossed Header Nameplate -->
+      <header class="cart-header">
+        <div class="vent-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="nameplate">NUMERGE</div>
+        <div class="vent-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+      </header>
 
-      <ul class="rules-list">
-        <li><strong>Drag or tap</strong> a tile onto an <strong>identical horizontal or vertical neighbour</strong> to double it into the destination cell.</li>
-        <li>The source cell becomes <strong>empty permanently</strong>—tiles never slide, fall, or spawn.</li>
-        <li>Plan your merge order carefully until <strong>only 1 tile remains</strong>!</li>
-      </ul>
+      <!-- Recessed Screen Label Frame -->
+      <div class="label-frame">
+        <div class="cart-stage">
+          <!-- WELCOME SCREEN -->
+          <section id="screen-welcome" class="screen active text-center" aria-label="Welcome Screen">
+            <div class="brand-tag">Number Merging Puzzle</div>
+            <h1 class="hero-title">NUMERGE</h1>
+            <p class="hero-subtitle">Merge Your Way to Victory!</p>
+            <p class="hero-question">Can you merge all the numbers into one?</p>
 
-      <button type="button" class="btn btn-primary btn-block" id="btnPlayNow">
-        PLAY NOW
-      </button>
-    </section>
+            <div class="preview-board" id="welcomePreviewBoard" aria-hidden="true"></div>
 
-    <!-- MAIN GAME SCREEN -->
-    <section id="screen-game" class="screen" aria-label="Game Board">
-      <div class="game-top">
-        <div class="game-brand">NUMERGE</div>
-        <div class="remaining-pill" id="remainingBadge">16 TILES LEFT</div>
+            <ul class="rules-list">
+              <li><strong>Drag or tap</strong> a tile onto an <strong>identical horizontal or vertical neighbour</strong> to double it into the destination cell.</li>
+              <li>The source cell becomes <strong>empty permanently</strong>—tiles never slide, fall, or spawn.</li>
+              <li>Plan your merge order carefully until <strong>only 1 tile remains</strong>!</li>
+            </ul>
+
+            <button type="button" class="btn btn-primary btn-block" id="btnPlayNow">
+              PLAY NOW
+            </button>
+          </section>
+
+          <!-- MAIN GAME SCREEN -->
+          <section id="screen-game" class="screen" aria-label="Game Board">
+            <div class="game-top">
+              <div class="game-brand">NUMERGE</div>
+              <div class="remaining-pill" id="remainingBadge">16 TILES LEFT</div>
+            </div>
+
+            <div class="metrics-row">
+              <div class="metric-box">
+                <div class="metric-label">Remaining</div>
+                <div class="metric-val" id="metricRemaining">16</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Moves</div>
+                <div class="metric-val" id="metricMoves">0</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Time</div>
+                <div class="metric-val" id="metricTime">00:00</div>
+              </div>
+            </div>
+
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="board-frame" id="boardFrame">
+              <div class="board-grid" id="boardGrid" role="grid" aria-label="4 by 4 Number Board"></div>
+            </div>
+
+            <div class="status-banner" id="statusBanner">
+              Drag a matching neighbour onto an equal number, or tap two adjacent identical tiles.
+            </div>
+
+            <div class="controls-row">
+              <button type="button" class="btn btn-secondary" id="btnUndo" disabled>UNDO</button>
+              <button type="button" class="btn btn-secondary" id="btnHint">HINT</button>
+              <button type="button" class="btn btn-mint" id="btnNewGame">NEW GAME</button>
+            </div>
+          </section>
+
+          <!-- VICTORY SCREEN -->
+          <section id="screen-victory" class="screen text-center" aria-label="Victory Screen">
+            <div class="victory-badge">All Tiles Merged</div>
+            <h2 class="victory-title">PUZZLE COMPLETE!</h2>
+
+            <div class="final-tile-showcase" id="victoryFinalTile">128</div>
+
+            <div class="victory-stats">
+              <div class="v-stat">
+                <div class="v-stat-label">Final Number</div>
+                <div class="v-stat-val" id="vicFinalValue">0</div>
+              </div>
+              <div class="v-stat">
+                <div class="v-stat-label">Total Moves</div>
+                <div class="v-stat-val" id="vicMoves">0</div>
+              </div>
+              <div class="v-stat">
+                <div class="v-stat-label">Completion Time</div>
+                <div class="v-stat-val" id="vicTime">00:00</div>
+              </div>
+              <div class="v-stat">
+                <div class="v-stat-label">Merges Made</div>
+                <div class="v-stat-val" id="vicMerges">0</div>
+              </div>
+              <div class="v-stat" style="grid-column: span 2;">
+                <div class="v-stat-label">Best Time</div>
+                <div class="v-stat-val" id="vicBestTime">--:--</div>
+              </div>
+            </div>
+
+            <div class="victory-actions">
+              <button type="button" class="btn btn-secondary" id="btnReplaySame">PLAY AGAIN</button>
+              <button type="button" class="btn btn-primary" id="btnNewPuzzle">NEW PUZZLE</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Ice-Blue Bottom Cartridge Strip -->
+        <div class="bottom-strip">
+          <span>Nº 05</span>
+          <span>NUMBER STRATEGY</span>
+        </div>
       </div>
 
-      <div class="metrics-row">
-        <div class="metric-box">
-          <div class="metric-label">Remaining</div>
-          <div class="metric-val" id="metricRemaining">16</div>
+      <!-- Bottom Screws & Speaker Slits -->
+      <footer class="cart-footer" aria-hidden="true">
+        <span class="screw"></span>
+        <div class="speaker-slits">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
-        <div class="metric-box">
-          <div class="metric-label">Moves</div>
-          <div class="metric-val" id="metricMoves">0</div>
-        </div>
-        <div class="metric-box">
-          <div class="metric-label">Time</div>
-          <div class="metric-val" id="metricTime">00:00</div>
-        </div>
-      </div>
-
-      <div class="progress-track" aria-hidden="true">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-
-      <div class="board-frame" id="boardFrame">
-        <div class="board-grid" id="boardGrid" role="grid" aria-label="4 by 4 Number Board"></div>
-      </div>
-
-      <div class="status-banner" id="statusBanner">
-        Drag a matching neighbour onto an equal number, or tap two adjacent identical tiles.
-      </div>
-
-      <div class="controls-row">
-        <button type="button" class="btn btn-secondary" id="btnUndo" disabled>UNDO</button>
-        <button type="button" class="btn btn-secondary" id="btnHint">HINT</button>
-        <button type="button" class="btn btn-mint" id="btnNewGame">NEW GAME</button>
-      </div>
-    </section>
-
-    <!-- VICTORY SCREEN -->
-    <section id="screen-victory" class="screen text-center" aria-label="Victory Screen">
-      <div class="victory-badge">All Tiles Merged</div>
-      <h2 class="victory-title">PUZZLE COMPLETE!</h2>
-
-      <div class="final-tile-showcase" id="victoryFinalTile">128</div>
-
-      <div class="victory-stats">
-        <div class="v-stat">
-          <div class="v-stat-label">Final Number</div>
-          <div class="v-stat-val" id="vicFinalValue">0</div>
-        </div>
-        <div class="v-stat">
-          <div class="v-stat-label">Total Moves</div>
-          <div class="v-stat-val" id="vicMoves">0</div>
-        </div>
-        <div class="v-stat">
-          <div class="v-stat-label">Completion Time</div>
-          <div class="v-stat-val" id="vicTime">00:00</div>
-        </div>
-        <div class="v-stat">
-          <div class="v-stat-label">Merges Made</div>
-          <div class="v-stat-val" id="vicMerges">0</div>
-        </div>
-        <div class="v-stat" style="grid-column: span 2;">
-          <div class="v-stat-label">Best Time</div>
-          <div class="v-stat-val" id="vicBestTime">--:--</div>
-        </div>
-      </div>
-
-      <div class="victory-actions">
-        <button type="button" class="btn btn-secondary" id="btnReplaySame">PLAY AGAIN</button>
-        <button type="button" class="btn btn-primary" id="btnNewPuzzle">NEW PUZZLE</button>
-      </div>
-    </section>
+        <span class="screw"></span>
+      </footer>
+    </div>
   </main>
 
   <div id="dragGhost" class="drag-ghost" aria-hidden="true"></div>
@@ -725,17 +936,9 @@
         return list;
       }
 
-      /**
-       * Generates a guaranteed solvable 4x4 board of 16 power-of-two tiles.
-       * Starts with one tile at a random cell and performs 15 reverse splits:
-       * picks an existing tile with value >= 2, splits v -> (v/2, v/2),
-       * and places the second half into an adjacent empty cell.
-       * Forward merges (v/2 + v/2 -> v) are therefore guaranteed solvable.
-       */
       function generateSolvableBoard() {
         for (let attempt = 0; attempt < 25; attempt++) {
           const grid = new Array(TOTAL_CELLS).fill(null);
-          // Pick root value so most tiles stay in readable power-of-2 ranges (e.g. 64 or 128)
           const rootChoices = [64, 128];
           const rootVal = rootChoices[Math.floor(Math.random() * rootChoices.length)];
           const startCell = Math.floor(Math.random() * TOTAL_CELLS);
@@ -760,7 +963,6 @@
               break;
             }
 
-            // Prefer splitting larger values early so all 15 splits succeed cleanly
             splittable.sort((a, b) => b.val - a.val);
             const poolSize = Math.max(1, Math.min(splittable.length, 3));
             const chosen = splittable[Math.floor(Math.random() * poolSize)];
@@ -777,7 +979,6 @@
           }
         }
 
-        // Deterministic fallback guaranteed solvable board (sum = 64)
         return [
           4, 4, 2, 2,
           8, 4, 2, 4,
@@ -814,7 +1015,7 @@
       function canSolveFrom(grid, memo, nodeBudget) {
         const count = grid.reduce((acc, v) => acc + (v !== null ? 1 : 0), 0);
         if (count === 1) return true;
-        if (nodeBudget.used > 3500) return true; // Avoid blocking UI on huge search trees
+        if (nodeBudget.used > 3500) return true;
 
         const key = grid.map(v => (v === null ? '.' : v)).join(',');
         if (memo.has(key)) return memo.get(key);
@@ -891,7 +1092,6 @@
         isGameActive: false
       };
 
-      // Drag state
       const dragState = {
         active: false,
         sourceCell: null,
@@ -909,7 +1109,6 @@
       };
 
       const boardGridEl = document.getElementById('boardGrid');
-      const boardFrameEl = document.getElementById('boardFrame');
       const dragGhostEl = document.getElementById('dragGhost');
       const statusBannerEl = document.getElementById('statusBanner');
 
@@ -1028,8 +1227,6 @@
 
             tile.addEventListener('pointerdown', (e) => onTilePointerDown(e, i));
             cell.appendChild(tile);
-          } else {
-            cell.addEventListener('click', () => onEmptyCellClick(i));
           }
 
           cell.addEventListener('click', () => onCellClick(i));
@@ -1055,7 +1252,6 @@
       function executeMerge(src, dst) {
         if (!canMerge(src, dst)) return false;
 
-        // Push snapshot onto undo history before mutating
         state.history.push({
           board: state.board.slice(),
           moves: state.moves,
@@ -1177,7 +1373,6 @@
           return;
         }
 
-        // If user taps another numbered tile, switch selection to it
         if (clickedVal !== null) {
           state.selectedCell = cellIdx;
           renderBoard();
@@ -1187,10 +1382,6 @@
           renderBoard();
           setStatus('Empty cells cannot receive or merge tiles.', 'warn');
         }
-      }
-
-      function onEmptyCellClick() {
-        // Handled cleanly in onCellClick
       }
 
       function findCellIndexFromPoint(clientX, clientY) {
@@ -1343,4 +1534,5 @@
     })();
   </script>
 </body>
+
 </html>
