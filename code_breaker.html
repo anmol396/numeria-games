@@ -106,8 +106,13 @@
       pointer-events: none;
     }
 
-    .side-grips.left { left: 10px; }
-    .side-grips.right { right: 10px; }
+    .side-grips.left {
+      left: 10px;
+    }
+
+    .side-grips.right {
+      right: 10px;
+    }
 
     .side-grips span {
       display: block;
@@ -185,7 +190,7 @@
       overflow: hidden;
     }
 
-    .cart-stage > * {
+    .cart-stage>* {
       position: relative;
       z-index: 1;
     }
@@ -275,11 +280,20 @@
     }
 
     @keyframes screenIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    .text-center { text-align: center; }
+    .text-center {
+      text-align: center;
+    }
 
     /* Typography */
     .eyebrow {
@@ -331,8 +345,13 @@
     }
 
     @keyframes vaultSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     .intro-story {
@@ -364,9 +383,18 @@
       user-select: none;
     }
 
-    .btn:active:not(:disabled) { transform: translateY(3px); }
-    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
-    .btn-block { width: 100%; }
+    .btn:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
 
     .btn-primary {
       background: linear-gradient(180deg, #F6F1FF 0%, var(--strip) 100%);
@@ -474,11 +502,27 @@
     }
 
     @keyframes vaultShake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-8px); }
-      40% { transform: translateX(8px); }
-      60% { transform: translateX(-6px); }
-      80% { transform: translateX(6px); }
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      20% {
+        transform: translateX(-8px);
+      }
+
+      40% {
+        transform: translateX(8px);
+      }
+
+      60% {
+        transform: translateX(-6px);
+      }
+
+      80% {
+        transform: translateX(6px);
+      }
     }
 
     .chamber-header-row {
@@ -678,10 +722,27 @@
       text-align: center;
     }
 
-    .message-banner.hidden { display: none; }
-    .message-banner.denied { background: rgba(240, 138, 149, 0.16); border-color: var(--danger); color: #FFB5BD; }
-    .message-banner.hint {background: rgba(164, 75, 184, 0.13); border-color: #92764C; color: #D9BD7A;}
-    .message-banner.unlocked-msg { background: rgba(124, 224, 181, 0.16); border-color: var(--mint); color: var(--mint); }
+    .message-banner.hidden {
+      display: none;
+    }
+
+    .message-banner.denied {
+      background: rgba(240, 138, 149, 0.16);
+      border-color: var(--danger);
+      color: #FFB5BD;
+    }
+
+    .message-banner.hint {
+      background: rgba(164, 75, 184, 0.13);
+      border-color: #92764C;
+      color: #D9BD7A;
+    }
+
+    .message-banner.unlocked-msg {
+      background: rgba(124, 224, 181, 0.16);
+      border-color: var(--mint);
+      color: var(--mint);
+    }
 
     .action-row {
       display: grid;
@@ -751,16 +812,41 @@
     }
 
     @media (max-width: 480px) {
-      .cartridge { padding: 14px 18px 14px; border-radius: 18px; }
-      .side-grips { display: none; }
-      .nameplate { padding: 5px 16px; font-size: 0.9rem; }
-      .cart-stage { min-height: 310px; padding: 18px 14px; }
-      .bottom-strip { padding: 8px 12px; font-size: 0.74rem; }
-      .lock-slot { font-size: 0.58rem; padding: 6px 2px; }
+      .cartridge {
+        padding: 14px 18px 14px;
+        border-radius: 18px;
+      }
+
+      .side-grips {
+        display: none;
+      }
+
+      .nameplate {
+        padding: 5px 16px;
+        font-size: 0.9rem;
+      }
+
+      .cart-stage {
+        min-height: 310px;
+        padding: 18px 14px;
+      }
+
+      .bottom-strip {
+        padding: 8px 12px;
+        font-size: 0.74rem;
+      }
+
+      .lock-slot {
+        font-size: 0.58rem;
+        padding: 6px 2px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+
+      *,
+      *::before,
+      *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
@@ -798,7 +884,8 @@
             <div class="vault-hero-stage" aria-hidden="true">
               <svg class="vault-door-svg" viewBox="0 0 156 156">
                 <circle cx="78" cy="78" r="70" fill="#251B42" stroke="#D7CCF2" stroke-width="4" />
-                <circle cx="78" cy="78" r="56" fill="#1D1633" stroke="#B8A6E8" stroke-width="2" stroke-dasharray="6 5" />
+                <circle cx="78" cy="78" r="56" fill="#1D1633" stroke="#B8A6E8" stroke-width="2"
+                  stroke-dasharray="6 5" />
                 <g class="vault-wheel-spin">
                   <circle cx="78" cy="78" r="34" fill="#332559" stroke="#FFD45C" stroke-width="3" />
                   <line x1="78" y1="44" x2="78" y2="112" stroke="#FAF3EC" stroke-width="3.5" stroke-linecap="round" />
@@ -814,7 +901,8 @@
             </div>
 
             <p class="intro-story">
-              An ancient vault has been sealed behind a series of mathematical mysteries. Only the sharpest minds can crack the codes and discover what lies inside.
+              An ancient vault has been sealed behind a series of mathematical mysteries. Only the sharpest minds can
+              crack the codes and discover what lies inside.
             </p>
 
             <button type="button" class="btn btn-primary btn-block" id="btnEnterVault">
@@ -851,7 +939,8 @@
               <div class="puzzle-display-box" id="puzzleDisplayBox"></div>
 
               <div class="code-readout">
-                <span style="font-family: ui-monospace, monospace; font-size: 0.72rem; font-weight: 800; color: var(--strip); text-transform: uppercase;">Code</span>
+                <span
+                  style="font-family: ui-monospace, monospace; font-size: 0.72rem; font-weight: 800; color: var(--strip); text-transform: uppercase;">Code</span>
                 <span class="code-digits" id="codeDigitsDisplay">—</span>
               </div>
 
@@ -980,7 +1069,7 @@
         if (!list.includes(key)) list.push(key);
         try {
           localStorage.setItem(STORAGE_KEYS.historyIds, JSON.stringify(list.slice(-120)));
-        } catch (e) {}
+        } catch (e) { }
       }
 
       function getBestTimeSec() {
@@ -997,7 +1086,7 @@
         if (prev === null || sec < prev) {
           try {
             localStorage.setItem(STORAGE_KEYS.bestTimeSec, sec.toFixed(1));
-          } catch (e) {}
+          } catch (e) { }
         }
       }
 
@@ -1012,7 +1101,7 @@
       function incrementCompletedRuns() {
         try {
           localStorage.setItem(STORAGE_KEYS.completedRuns, String(getCompletedRuns() + 1));
-        } catch (e) {}
+        } catch (e) { }
       }
 
       /* =====================================================================
@@ -1325,7 +1414,8 @@
         // Future age multiple riddle: in Y years, age will be 3x current age (wait 2Y/2)
         for (let age = 7; age <= 16; age++) {
           const offset = randInt(2, 5);
-          const futureYears = age * 2 + offset * 3;
+          const futureYears = age * 2 - offset * 3;
+          if (futureYears < 4) continue;
           const ans = age;
           templates.push({
             sig: `c4:age3:${ans}:${offset}`,
