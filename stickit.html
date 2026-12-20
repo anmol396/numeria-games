@@ -6,6 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#F2ECEC" />
   <title>StickIt — One Line Draw</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       /* Page Backdrop (matches cartridge series) */
@@ -453,11 +456,10 @@
     }
 
     .score-row {
-      display: grid;
-      grid-template-columns: 1fr auto auto;
-      gap: 10px;
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      padding: 9px 12px;
+      padding: 9px 16px;
       border-radius: 8px;
       background: rgba(10, 20, 18, 0.56);
       border: 1px solid rgba(207, 224, 213, 0.25);
@@ -606,7 +608,7 @@
           <section class="screen center" id="screenSummary">
             <div class="eyebrow">Session Complete</div>
             <h1 style="font-size:2rem;">SCORECARD</h1>
-            <p class="lead">All 5 levels cleared — stars &amp; scores summary.</p>
+            <p class="lead">All 5 levels cleared</p>
             <div class="scorecard" id="summaryRows"></div>
             <div class="score-total">
               <span>STARS: <span id="summaryStars" class="score-stars">0 / 15</span></span>
@@ -766,7 +768,7 @@
           totalScore += r.score;
           const row = document.createElement("div");
           row.className = "score-row";
-          row.innerHTML = `<span>${lvl.name} <small style="opacity:.7">(${lvl.diff})</small></span><span class="score-stars">${"★".repeat(r.stars)}${"☆".repeat(3 - r.stars)}</span><span class="score-pts">${r.score} pts</span>`;
+          row.innerHTML = `<span>Level ${idx + 1}</span><span class="score-pts">${r.score} pts</span>`;
           summaryRows.appendChild(row);
         });
         summaryStars.textContent = `${totalStars} / 15 ★`;
