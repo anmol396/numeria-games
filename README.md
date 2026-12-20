@@ -24,3 +24,5 @@ A collection of 9 standalone HTML math, logic, and spatial puzzle games, playabl
 - **Per-Game QR:** Select any cartridge in `index.html` and click **QR**.
 
 > **Note:** Editing any of the game HTML files does not require regenerating the QR codes, as they point to the live GitHub Pages URLs (`https://anmol396.github.io/numeria-games/`).
+>
+> **Cache Tip:** If your browser shows an older version after an update, press `Ctrl + Shift + R` (hard refresh) or open `https://anmol396.github.io/numeria-games/?v=2`.
