@@ -1092,207 +1092,165 @@ dialog#panel .close {
   letter-spacing: 0.04em !important;
 }
 
-/* Category name */
-#welcome .sky-cart .mini-strip > span:last-child {
-  display: block !important;
-  flex: 1 1 auto !important;
-  min-width: 0 !important;
+/* ============================================
+   QED CREW - DEFINITIVE MOBILE WIDTH FIX
+   ============================================ */
 
-  text-align: right !important;
-  white-space: nowrap !important;
+@media screen and (max-width: 720px) {
 
-  color: #131616 !important;
-  font-size: 0.58rem !important;
-  font-weight: 900 !important;
-  letter-spacing: 0.04em !important;
-}
-
-/* MAIN CAROUSEL CARTRIDGES */
-.cart-strip {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 8px !important;
-
-  background: #ffffff !important;
-  color: #131616 !important;
-  padding: 5px 8px !important;
-}
-
-/* Main number badge */
-.cart-strip > span:first-child {
-  flex: 0 0 auto !important;
-  white-space: nowrap !important;
-
-  background: #262929 !important;
-  color: #ffffff !important;
-
-  padding: 4px 7px !important;
-  border-radius: 3px !important;
-}
-
-/* Main category */
-.cart-strip > span:last-child {
-  flex: 1 1 auto !important;
-  min-width: 0 !important;
-
-  text-align: right !important;
-  white-space: nowrap !important;
-  color: #131616 !important;
-  font-weight: 900 !important;
-}
-
-/* =========================================
-   Q.E.D CREW — MOBILE OVERFLOW FIX
-   ========================================= */
-
-@media (max-width: 720px) {
-
-  /* Prevent horizontal scrolling */
+  /* Stop viewport-level horizontal overflow */
   html,
   body {
     width: 100%;
     max-width: 100%;
-    overflow-x: clip;
+    overflow-x: hidden !important;
   }
 
+  /* Welcome screen */
   #welcome {
     width: 100%;
     max-width: 100%;
+    left: 0;
+    right: 0;
     overflow: hidden;
     box-sizing: border-box;
   }
 
-  /* HEADER FIX */
-  .splash-top {
-    left: 4%;
-    right: 4%;
-    width: auto;
-    gap: 6px;
+  /* HEADER: critical fix is width:auto */
+  #welcome .splash-top {
+    position: absolute;
+    left: 5% !important;
+    right: 5% !important;
+    top: 3%;
+    width: auto !important;
+    max-width: none;
     display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
-  }
-
-  .splash-event {
-    width: auto;
-    flex: 1 1 0;
-    min-width: 0;
-    font-size: clamp(0.52rem, 2.2vw, 0.75rem);
-    letter-spacing: 0.02em;
-    overflow-wrap: break-word;
-  }
-
-  #splashSoundBtn {
-    flex-shrink: 1;
-    min-width: 0;
-    max-width: 42%;
-    padding: 7px 8px;
-    font-size: clamp(0.62rem, 2.3vw, 0.8rem);
-    white-space: nowrap;
-  }
-
-  /* CARTRIDGE FIX */
-  .sky-cart {
-    width: clamp(100px, 29vw, 150px);
-    max-width: 40%;
+    gap: 8px;
     box-sizing: border-box;
   }
 
-  .sky-cart.c1 {
-    left: 7%;
-    right: auto;
+  #welcome .splash-event {
+    width: auto !important;
+    max-width: none;
+    min-width: 0;
+    flex: 1 1 0;
+    font-size: clamp(9px, 2.2vw, 12px);
+    letter-spacing: 0.02em;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
-  .sky-cart.c2 {
-    right: 7%;
-    left: auto;
+  #welcome #splashSoundBtn {
+    width: auto;
+    max-width: 43%;
+    min-width: 0;
+    flex: 0 1 auto;
+    flex-shrink: 1;
+    padding: 7px 8px;
+    font-size: clamp(10px, 2.5vw, 13px);
+    white-space: nowrap;
+    box-sizing: border-box;
   }
 
-  .sky-cart.c3 {
-    left: 7%;
-    right: auto;
+  /* CARTRIDGES */
+  #welcome .sky-cart {
+    box-sizing: border-box;
+    width: min(29vw, 156px);
+    max-width: calc(50vw - 22px);
   }
 
-  .sky-cart.c4 {
-    right: 7%;
-    left: auto;
+  #welcome .sky-cart.c1 {
+    left: 5%;
+  }
+
+  #welcome .sky-cart.c2 {
+    right: 5%;
+  }
+
+  #welcome .sky-cart.c3 {
+    left: 5%;
+  }
+
+  #welcome .sky-cart.c4 {
+    right: 5%;
   }
 
   /* CENTER LOGO */
-  .splash-center {
+  #welcome .splash-center {
     width: 88%;
     max-width: 100%;
+    box-sizing: border-box;
   }
 
-  .splash-title {
+  #welcome .splash-title {
     max-width: 100%;
-    font-size: clamp(3rem, 15vw, 6rem);
+    font-size: clamp(48px, 15vw, 90px);
+    white-space: nowrap;
   }
 
-  .orange-rule {
-    max-width: 88%;
-  }
-
-  #startBtn {
-    width: min(85%, 410px);
+  #welcome .orange-rule {
+    width: 82%;
     max-width: 100%;
   }
 
-  /* FOOTER FIX */
-  .splash-foot {
-    left: 5%;
-    right: 5%;
-    width: auto;
-    max-width: 90%;
-    gap: 6px;
-    white-space: normal;
-    font-size: clamp(0.5rem, 2vw, 0.7rem);
+  #welcome #startBtn {
+    width: min(100%, 410px);
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  /* FOOTER: critical fix is width:auto */
+  #welcome .splash-foot {
+    position: absolute;
+    left: 5% !important;
+    right: 5% !important;
+    bottom: calc(3% + env(safe-area-inset-bottom));
+    width: auto !important;
+    max-width: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    white-space: normal !important;
+    flex-wrap: nowrap;
+    box-sizing: border-box;
+    font-size: clamp(8px, 2.1vw, 12px);
     letter-spacing: 0.02em;
   }
 
-  .splash-foot span {
-    flex: 1 1 0;
+  #welcome .splash-foot span {
     min-width: 0;
+    flex: 1 1 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
-  .splash-foot span:last-child {
+  #welcome .splash-foot span:last-child {
     text-align: right;
   }
 }
 
-/* EXTRA SMALL PHONES */
-@media (max-width: 380px) {
+/* Very narrow devices */
+@media screen and (max-width: 360px) {
 
-  .splash-top {
-    left: 3%;
-    right: 3%;
+  #welcome .splash-event {
+    font-size: 8px;
   }
 
-  .splash-event {
-    font-size: 0.52rem;
-  }
-
-  #splashSoundBtn {
+  #welcome #splashSoundBtn {
+    font-size: 9px;
     padding: 6px;
-    font-size: 0.62rem;
   }
 
-  .sky-cart {
+  #welcome .sky-cart {
     width: 28vw;
   }
 
-  .sky-cart.c1,
-  .sky-cart.c3 {
-    left: 7%;
-  }
-
-  .sky-cart.c2,
-  .sky-cart.c4 {
-    right: 7%;
-  }
-
-  .splash-foot {
-    font-size: 0.48rem;
+  #welcome .splash-foot {
+    font-size: 8px;
   }
 }
