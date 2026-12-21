@@ -334,6 +334,198 @@ dialog#panel .close {
   .sky-cart .mini-strip { font-size: 0.58rem; margin: 6px -8px 0; padding: 3px 6px; }
 }
 
+/* =========================================
+   NUMERIA MOBILE RESPONSIVE FIX
+   Desktop design remains unchanged
+========================================= */
+
+@media (max-width: 768px) {
+
+  /* Main welcome screen */
+  #welcome {
+    min-height: 100vh;
+    min-height: 100svh;
+    height: auto;
+    padding: 18px 16px 20px;
+    gap: 24px;
+    justify-content: flex-start;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  /* Header */
+  .splash-top {
+    order: 1;
+    width: 100%;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .splash-event {
+    font-size: clamp(0.58rem, 2.5vw, 0.75rem);
+    letter-spacing: 0.04em;
+    white-space: normal;
+    flex: 1;
+    min-width: 0;
+  }
+
+  #splashSoundBtn {
+    font-size: 0.75rem;
+    padding: 7px 10px;
+  }
+
+  /* LOGO AND START BUTTON FIRST */
+  .splash-center {
+    order: 2;
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    max-width: 100%;
+    margin: 12px auto 0;
+    padding: 10px 0;
+  }
+
+  .splash-title {
+    font-size: clamp(3.5rem, 16vw, 5rem);
+  }
+
+  .orange-rule {
+    width: 170px;
+    margin: 12px auto 10px;
+  }
+
+  .splash-crew {
+    margin-bottom: 22px;
+    font-size: 0.85rem;
+  }
+
+  .splash-center .key.primary {
+    padding: 13px 28px;
+    font-size: 1rem;
+  }
+
+  /* GAME CARTRIDGES AFTER THE LOGO */
+  .universe {
+    order: 3;
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    max-width: 430px;
+    margin: 4px auto 0;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  /* Remove orbital decorations */
+  .universe .paths,
+  .universe .glyphs {
+    display: none;
+  }
+
+  /* Individual cartridges */
+  .sky-cart {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    min-height: 115px;
+    aspect-ratio: 1.3 / 1;
+    padding: 8px;
+    border-radius: 12px;
+  }
+
+  .sky-cart.c1 {
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    transform: rotate(-2deg);
+  }
+
+  .sky-cart.c2 {
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    transform: rotate(2deg);
+  }
+
+  .sky-cart.c3 {
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    transform: rotate(-2deg);
+  }
+
+  .sky-cart.c4 {
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    transform: rotate(2deg);
+  }
+
+  .sky-cart .mini-screen {
+    font-size: 0.72rem;
+    padding: 9px 8px 0;
+  }
+
+  .sky-cart .mini-strip {
+    font-size: 0.52rem;
+    margin: 6px -8px 0;
+    padding: 3px 5px;
+  }
+
+  /* Footer */
+  .splash-foot {
+    order: 4;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    white-space: normal;
+    gap: 8px;
+    font-size: 0.62rem;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+
+}
+
+/* EXTRA SMALL PHONES */
+@media (max-width: 380px) {
+
+  #welcome {
+    padding: 14px 12px 18px;
+    gap: 18px;
+  }
+
+  .splash-event {
+    font-size: 0.57rem;
+  }
+
+  .sky-cart {
+    min-height: 100px;
+    padding: 6px;
+  }
+
+  .sky-cart .sky-plate {
+    font-size: 7px;
+  }
+
+  .sky-cart .mini-screen {
+    font-size: 0.65rem;
+  }
+
+  .splash-foot {
+    font-size: 0.55rem;
+  }
+
+}
+
 
 /* =========================================
    MOBILE WELCOME SCREEN — Q.E.D. CREW
