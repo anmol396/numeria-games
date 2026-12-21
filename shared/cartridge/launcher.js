@@ -80,6 +80,12 @@
     if (currentCatEl) currentCatEl.textContent = cur.cat;
     currentTitleEl.textContent = cur.title;
     launchEl.href = cur.file;
+
+    const lipEl = document.querySelector('.lip');
+    if (lipEl && GAMES.length > 1) {
+      const pct = 5 + (activeIdx / (GAMES.length - 1)) * 90;
+      lipEl.style.setProperty('--dot-pos', `${pct}%`);
+    }
   }
 
   let touchStartX = 0;

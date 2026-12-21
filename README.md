@@ -1,28 +1,48 @@
-# Q.E.D Crew — National Mathematics Day 2026 (`numeria-games`)
+# Q.E.D Crew — Numeria Games (National Mathematics Day 2026)
 
-**Live Hub:** [https://anmol396.github.io/numeria-games/](https://anmol396.github.io/numeria-games/)
+A collection of 9 retro cartridge-style math and logic mini-games built for **National Mathematics Day 2026**. Designed to run smoothly on both laptops and mobile phones with tactile sound effects, QR quick-launch support, and a clean cartridge carousel hub.
 
-A collection of 9 standalone HTML math, logic, and spatial puzzle games, playable on both mobile phones and laptops.
+## Live Demo
+- **Hub:** https://anmol396.github.io/numeria-games/
 
-## Games Included
+## Featured Games (09 Cartridges)
 
-| # | Game | Live Link | QR Code |
-|---|------|-----------|---------|
-| 01 | **Code Breaker** | [code_breaker.html](https://anmol396.github.io/numeria-games/code_breaker.html) | [qr/code_breaker.png](qr/code_breaker.png) |
-| 02 | **Crack the Code** | [crack_the_code.html](https://anmol396.github.io/numeria-games/crack_the_code.html) | [qr/crack_the_code.png](qr/crack_the_code.png) |
-| 03 | **Mathemagician** | [mathemagician.html](https://anmol396.github.io/numeria-games/mathemagician.html) | [qr/mathemagician.png](qr/mathemagician.png) |
-| 04 | **Memorix** | [memorix.html](https://anmol396.github.io/numeria-games/memorix.html) | [qr/memorix.png](qr/memorix.png) |
-| 05 | **Numerge** | [numerge.html](https://anmol396.github.io/numeria-games/numerge.html) | [qr/numerge.png](qr/numerge.png) |
-| 06 | **RouteRush** | [routerush.html](https://anmol396.github.io/numeria-games/routerush.html) | [qr/routerush.png](qr/routerush.png) |
-| 07 | **Snap Symmetry** | [snap_symmetry.html](https://anmol396.github.io/numeria-games/snap_symmetry.html) | [qr/snap_symmetry.png](qr/snap_symmetry.png) |
-| 08 | **StickIt** | [stickit.html](https://anmol396.github.io/numeria-games/stickit.html) | [qr/stickit.png](qr/stickit.png) |
-| 09 | **Tangram Takeover** | [tangram_takeover.html](https://anmol396.github.io/numeria-games/tangram_takeover.html) | [qr/tangram_takeover.png](qr/tangram_takeover.png) |
+| Nº | Game | Category | File |
+|---|---|---|---|
+| 01 | **Code Breaker** | Logic | `code_breaker.html` |
+| 02 | **Crack the Code** | Deduction | `crack_the_code.html` |
+| 03 | **Mathemagician** | Arithmetic | `mathemagician.html` |
+| 04 | **Memorix** | Memory | `memorix.html` |
+| 05 | **Numerge** | Numbers | `numerge.html` |
+| 06 | **RouteRush** | Paths | `routerush.html` |
+| 07 | **Snap Symmetry** | Geometry | `snap_symmetry.html` |
+| 08 | **StickIt** | Spatial | `stickit.html` |
+| 09 | **Tangram Takeover** | Shapes | `tangram_takeover.html` |
 
-## Share / QR Code
+## Key Features
+- **Hero Splash Screen:** Clean Q.E.D Crew landing screen with orbital math symbols and floating mini-cartridges.
+- **Interactive Cartridge Carousel:** Smooth left/right navigation, keyboard arrow support (`←` / `→`), direct `01–09` number pills, and a live sliding indicator bar.
+- **Responsive Design:** Tailored layouts for both desktop and mobile screens.
+- **Web Audio API SFX:** Tactile retro sound effects with a persistent `Sound on / Sound off` toggle (`localStorage`).
+- **QR Code Sharing:** Built-in QR modal for scanning and launching either the hub or any individual game directly on mobile.
 
-- **Master Hub QR:** [qr/numeria-games-qr.png](qr/numeria-games-qr.png) (or use the **QR** button in `index.html`).
-- **Per-Game QR:** Select any cartridge in `index.html` and click **QR**.
+## Project Structure
+```text
+numeria-games/
+├── index.html                  # Splash screen & cartridge carousel hub
+├── shared/
+│   └── cartridge/
+│       ├── cartridge.css       # Shared retro hardware styles & responsive layout
+│       ├── catalog.js          # Game catalog metadata (numbers, titles, accents, links)
+│       ├── audio.js            # Shared Web Audio API sound effects & mute state
+│       └── launcher.js         # Carousel rendering, navigation, boot & QR modal logic
+├── qr/                         # Generated PNG QR codes for hub & games
+└── *.html                      # Individual standalone game cartridges (01–09)
+```
 
-> **Note:** Editing any of the game HTML files does not require regenerating the QR codes, as they point to the live GitHub Pages URLs (`https://anmol396.github.io/numeria-games/`).
->
-> **Cache Tip:** If your browser shows an older version after an update, press `Ctrl + Shift + R` (hard refresh) or open `https://anmol396.github.io/numeria-games/?v=2`.
+## Running Locally
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/anmol396/numeria-games.git
+   ```
+2. Open `index.html` in any modern browser (or use a local server such as `python -m http.server 8000`).

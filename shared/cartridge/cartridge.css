@@ -137,8 +137,16 @@ main { padding: 24px 0 48px; }
   box-shadow: inset 0 3px 6px rgba(0,0,0,0.7); position: relative;
 }
 .lip::after {
-  content: ""; position: absolute; right: 10px; top: 5px;
-  width: 6px; height: 6px; border-radius: 50%; background: var(--orange);
+  content: "";
+  position: absolute;
+  left: var(--dot-pos, 5%);
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+  transform: translate(-50%, -50%);
+  transition: left 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .controls { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
@@ -246,12 +254,12 @@ dialog#panel .close {
   .cartridge.right { transform: scale(0.84) rotateY(-12deg); }
   .cartridge.far { display: none; }
   .cartridge.active { width: 245px; margin: 0 4px; opacity: 1; transform: scale(1) rotateY(0deg); }
-  .controls { display: grid; grid-template-columns: 48px 1fr 48px; gap: 10px; align-items: center; }
+  .controls { display: grid; grid-template-columns: 48px 1fr 48px; gap: 10px 8px; align-items: center; width: 100%; }
   .ctrl-left, .ctrl-right { display: contents; }
   .numbers { grid-column: 1 / -1; grid-row: 1; justify-content: center; }
-  .current-meta { grid-column: 1 / -1; grid-row: 2; text-align: center; margin: 4px 0; }
+  .current-meta { grid-column: 1 / -1; grid-row: 2; text-align: center; margin: 2px 0 4px; }
   #prevBtn { grid-column: 1; grid-row: 3; width: 48px; height: 48px; }
-  #launch { grid-column: 2; grid-row: 3; width: 100%; height: 48px; }
+  #launch { grid-column: 2; grid-row: 3; width: 100%; height: 48px; padding: 0 12px; }
   #nextBtn { grid-column: 3; grid-row: 3; width: 48px; height: 48px; }
   #activeQrBtn { display: none; }
   .sky-cart { display: none; }
