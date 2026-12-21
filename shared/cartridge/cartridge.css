@@ -903,3 +903,8 @@ dialog#panel .close {
     margin-bottom: 24px;
   }
 }
+
+/* Remove cartridge footer on homepage */
+#rack .cart-foot-row {
+  display: none;
+}
