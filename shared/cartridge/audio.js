@@ -91,7 +91,7 @@ window.NumeriaSound = (() => {
     const injectBack = () => {
       if (document.getElementById('rack') || document.querySelector('.back-hub')) return;
       const style = document.createElement('style');
-      style.textContent = `.back-hub{position:fixed;top:12px;left:14px;z-index:9999;display:inline-flex;align-items:center;gap:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.78rem;font-weight:800;color:#131616;text-decoration:none;background:rgba(255,255,255,0.88);border:1.5px solid #c8cac4;border-radius:99px;padding:6px 12px;backdrop-filter:blur(6px);box-shadow:0 2px 6px rgba(0,0,0,0.08);}`;
+      style.textContent = `body{padding-top:max(56px,calc(env(safe-area-inset-top) + 48px)) !important;}.back-hub{position:fixed;top:max(10px,env(safe-area-inset-top));left:14px;z-index:9999;display:inline-flex;align-items:center;gap:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.78rem;font-weight:800;color:#131616;text-decoration:none;background:rgba(255,255,255,0.92);border:1.5px solid #c8cac4;border-radius:99px;padding:6px 14px;box-shadow:0 2px 8px rgba(0,0,0,0.08);backdrop-filter:blur(6px);}`;
       document.head.appendChild(style);
       const a = document.createElement('a');
       a.className = 'back-hub';
