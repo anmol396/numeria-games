@@ -246,15 +246,14 @@ dialog#panel .close {
   .cartridge.right { transform: scale(0.84) rotateY(-12deg); }
   .cartridge.far { display: none; }
   .cartridge.active { width: 245px; margin: 0 4px; opacity: 1; transform: scale(1) rotateY(0deg); }
-  .controls { flex-direction: column; align-items: stretch; gap: 12px; }
-  .ctrl-left { display: contents; }
-  .numbers { order: 1; justify-content: center; }
-  .current-meta { order: 2; text-align: center; margin-left: 0; }
-  .ctrl-right { order: 3; display: grid; grid-template-columns: 44px 1fr 44px; gap: 10px; align-items: center; }
-  .key.prev { grid-column: 1; }
-  .key.primary { grid-column: 2; width: 100%; }
-  .key.next { grid-column: 3; }
-  .key.qr-btn { display: none; }
+  .controls { display: grid; grid-template-columns: 48px 1fr 48px; gap: 10px; align-items: center; }
+  .ctrl-left, .ctrl-right { display: contents; }
+  .numbers { grid-column: 1 / -1; grid-row: 1; justify-content: center; }
+  .current-meta { grid-column: 1 / -1; grid-row: 2; text-align: center; margin: 4px 0; }
+  #prevBtn { grid-column: 1; grid-row: 3; width: 48px; height: 48px; }
+  #launch { grid-column: 2; grid-row: 3; width: 100%; height: 48px; }
+  #nextBtn { grid-column: 3; grid-row: 3; width: 48px; height: 48px; }
+  #activeQrBtn { display: none; }
   .sky-cart { display: none; }
 }
 
