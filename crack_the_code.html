@@ -999,6 +999,23 @@
       'use strict';
 
       /* =====================================================================
+       * AUDIO HELPER (window.NumeriaSound)
+       * =================================================================== */
+      const sfx = {
+        play(fnName) {
+          const snd = window.NumeriaSound;
+          if (!snd || typeof snd[fnName] !== 'function') return;
+          if (typeof snd.unlock === 'function' && snd.isUnlocked && !snd.isUnlocked()) {
+            snd.unlock().then(() => {
+              try { snd[fnName](); } catch (_) {}
+            });
+            return;
+          }
+          try { snd[fnName](); } catch (_) {}
+        }
+      };
+
+      /* =====================================================================
        * 1. EXACT RATIONAL ARITHMETIC & PRECEDENCE EVALUATOR (NO EVAL)
        * =================================================================== */
       function gcdBig(a, b) {
@@ -1487,10 +1504,12 @@
 
         const lastTok = state.exprTokens[state.exprTokens.length - 1];
         if (state.exprTokens.length > 0 && (!lastTok || lastTok.type !== 'op')) {
+          sfx.play('error');
           setFeedback('Select an operator (+, −, ×, ÷) next.', 'error');
           return;
         }
 
+        sfx.play('key');
         state.selectedTileIdx = tileIdx;
         state.usedTileIndices.push(tileIdx);
         state.exprTokens.push({ type: 'num', value: numVal, tileIdx });
@@ -1502,10 +1521,12 @@
         if (state.isAdvancing) return;
         const lastTok = state.exprTokens[state.exprTokens.length - 1];
         if (!lastTok || lastTok.type !== 'num' || state.usedTileIndices.length >= 4) {
+          sfx.play('error');
           setFeedback('Choose an available number first.', 'error');
           return;
         }
 
+        sfx.play('tap');
         state.selectedTileIdx = null;
         state.exprTokens.push({ type: 'op', op: opChar });
         renderPuzzleBoard();
@@ -1513,6 +1534,7 @@
 
       function handleUndo() {
         if (state.isAdvancing || state.exprTokens.length === 0) return;
+        sfx.play('delete');
         const popped = state.exprTokens.pop();
         if (popped && popped.type === 'num') {
           const idxPos = state.usedTileIndices.lastIndexOf(popped.tileIdx);
@@ -1525,6 +1547,7 @@
 
       function handleClear() {
         if (state.isAdvancing || state.exprTokens.length === 0) return;
+        sfx.play('delete');
         state.exprTokens = [];
         state.usedTileIndices = [];
         state.selectedTileIdx = null;
@@ -1549,6 +1572,7 @@
 
         const uniqueTiles = new Set(state.usedTileIndices);
         if (state.exprTokens.length !== 7 || uniqueTiles.size !== 4) {
+          sfx.play('error');
           setFeedback('Use all 4 given numbers once with 3 operators before submitting.', 'error');
           return;
         }
@@ -1556,6 +1580,7 @@
         state.attemptsCount++;
         const ev = evaluateTokens(state.exprTokens);
         if (!ev.ok) {
+          sfx.play('error');
           state.streak = 0;
           updateHudAndCircles();
           setFeedback(ev.reason, 'error');
@@ -1563,6 +1588,7 @@
         }
 
         if (isExactIntegerEqual(ev.value, puz.target)) {
+          sfx.play('success');
           clearAdvanceTimer();
           state.isAdvancing = true;
 
@@ -1601,6 +1627,7 @@
             }
           }, 1300);
         } else {
+          sfx.play('error');
           state.streak = 0;
           updateHudAndCircles();
           const actualText = ev.value.d === 1n
@@ -1615,6 +1642,7 @@
         const puz = state.roundPuzzles[state.questionIndex];
         if (!puz) return;
 
+        sfx.play('hint');
         if (state.hintStage < 3) {
           state.hintStage++;
           state.hintsUsed++;
@@ -1690,6 +1718,7 @@
       }
 
       function showRoundCompletion() {
+        sfx.play('victory');
         document.getElementById('roundCorrectVal').textContent = state.roundCorrect;
         document.getElementById('roundHintsVal').textContent = state.roundHintsUsed;
         document.getElementById('roundAccuracyVal').textContent = `${getAccuracy()}%`;
@@ -1715,23 +1744,45 @@
         document.getElementById('resAccuracy').textContent = `${getAccuracy()}%`;
         document.getElementById('resBest').textContent = state.bestScore;
 
+        sfx.play('victory');
         showScreen('results');
       }
 
       /* =====================================================================
        * 8. EVENT LISTENERS & INITIALIZATION
        * =================================================================== */
-      document.getElementById('btnPlayNow').addEventListener('click', startNewSession);
-      document.getElementById('btnRestartSession').addEventListener('click', startNewSession);
-      document.getElementById('btnPlayAgain').addEventListener('click', startNewSession);
-      document.getElementById('btnFinishGame').addEventListener('click', showResultsScreen);
-      document.getElementById('btnFinishFromRound').addEventListener('click', showResultsScreen);
+      document.getElementById('btnPlayNow').addEventListener('click', () => {
+        sfx.play('launch');
+        startNewSession();
+      });
+
+      document.getElementById('btnRestartSession').addEventListener('click', () => {
+        sfx.play('playStart');
+        startNewSession();
+      });
+
+      document.getElementById('btnPlayAgain').addEventListener('click', () => {
+        sfx.play('launch');
+        startNewSession();
+      });
+
+      document.getElementById('btnFinishGame').addEventListener('click', () => {
+        sfx.play('click');
+        showResultsScreen();
+      });
+
+      document.getElementById('btnFinishFromRound').addEventListener('click', () => {
+        sfx.play('click');
+        showResultsScreen();
+      });
 
       document.getElementById('btnContinueRound').addEventListener('click', () => {
+        sfx.play('playStart');
         startRound(state.roundNumber + 1);
       });
 
       document.getElementById('btnBackHome').addEventListener('click', () => {
+        sfx.play('playSlide');
         clearAdvanceTimer();
         showScreen('welcome');
       });
