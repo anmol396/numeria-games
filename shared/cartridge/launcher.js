@@ -34,18 +34,15 @@
   const panelBody = document.getElementById('panelBody');
   const hubUrl = 'https://anmol396.github.io/numeria-games/';
 
-  function render(dir = 0) {
-    if (dir !== 0) {
-      rack.style.transition = 'none';
-      rack.style.transform = `translateX(${dir * 70}px)`;
-    }
+  const cards = [];
+  const pills = [];
+
+  function initCarousel() {
     rack.innerHTML = '';
     numbersEl.innerHTML = '';
-    [-2, -1, 0, 1, 2].forEach((offset) => {
-      const idx = (activeIdx + offset + GAMES.length) % GAMES.length;
-      const g = GAMES[idx];
+    GAMES.forEach((g, idx) => {
       const card = document.createElement('div');
-      card.className = 'cartridge' + (offset === 0 ? ' active' : Math.abs(offset) === 2 ? ' far' : '') + (offset > 0 ? ' right' : '');
+      card.className = 'cartridge';
       card.style.setProperty('--accent', g.accent);
       card.innerHTML = `
         <div class="cart-head-row">
@@ -64,25 +61,65 @@
         </div>
       `;
       card.addEventListener('click', () => {
-        if (offset === 0) { bootGame(g); }
-        else { Sound.playSlide(); activeIdx = idx; render(offset > 0 ? 1 : -1); }
+        if (idx === activeIdx) { bootGame(g); }
+        else { Sound.playSlide(); activeIdx = idx; render(); }
       });
       rack.appendChild(card);
-    });
+      cards.push(card);
 
-    GAMES.forEach((g, i) => {
       const pill = document.createElement('button');
       pill.type = 'button';
-      pill.className = 'num-pill' + (i === activeIdx ? ' active' : '');
+      pill.className = 'num-pill';
       pill.textContent = g.num;
       pill.addEventListener('click', () => {
-        const dir = i === activeIdx ? 0 : (i > activeIdx ? 1 : -1);
         Sound.playSlide();
-        activeIdx = i;
-        render(dir);
+        activeIdx = idx;
+        render();
       });
       numbersEl.appendChild(pill);
+      pills.push(pill);
     });
+  }
+
+  function render() {
+    const n = GAMES.length;
+    const half = Math.floor(n / 2);
+    cards.forEach((card, idx) => {
+      let diff = (idx - activeIdx + n) % n;
+      if (diff > half) diff -= n;
+
+      card.classList.toggle('active', diff === 0);
+      if (diff === 0) {
+        card.style.transform = 'translateX(0) scale(1) rotateY(0deg)';
+        card.style.opacity = '1';
+        card.style.zIndex = '5';
+        card.style.pointerEvents = 'auto';
+      } else if (diff === -1) {
+        card.style.transform = 'translateX(calc(-1 * var(--step))) scale(0.84) rotateY(14deg)';
+        card.style.opacity = '0.72';
+        card.style.zIndex = '3';
+        card.style.pointerEvents = 'auto';
+      } else if (diff === 1) {
+        card.style.transform = 'translateX(var(--step)) scale(0.84) rotateY(-14deg)';
+        card.style.opacity = '0.72';
+        card.style.zIndex = '3';
+        card.style.pointerEvents = 'auto';
+      } else if (Math.abs(diff) === 2) {
+        const sign = diff > 0 ? 1 : -1;
+        card.style.transform = `translateX(calc(var(--step) * 1.85 * ${sign})) scale(0.72)`;
+        card.style.opacity = '0.4';
+        card.style.zIndex = '1';
+        card.style.pointerEvents = 'auto';
+      } else {
+        const sign = diff > 0 ? 1 : -1;
+        card.style.transform = `translateX(calc(var(--step) * 2.8 * ${sign})) scale(0.6)`;
+        card.style.opacity = '0';
+        card.style.zIndex = '0';
+        card.style.pointerEvents = 'none';
+      }
+    });
+
+    pills.forEach((pill, i) => pill.classList.toggle('active', i === activeIdx));
 
     const cur = GAMES[activeIdx];
     numEl.textContent = cur.num;
@@ -91,16 +128,13 @@
     launchEl.href = cur.file;
 
     const lipEl = document.querySelector('.lip');
-    if (lipEl && GAMES.length > 1) {
-      const pct = 5 + (activeIdx / (GAMES.length - 1)) * 90;
+    if (lipEl && n > 1) {
+      const pct = 5 + (activeIdx / (n - 1)) * 90;
       lipEl.style.setProperty('--dot-pos', `${pct}%`);
     }
-    if (dir !== 0) {
-      void rack.offsetWidth;
-      rack.style.transition = 'transform 0.36s cubic-bezier(0.22, 1, 0.36, 1)';
-      rack.style.transform = 'translateX(0)';
-    }
   }
+
+  initCarousel();
 
   let touchStartX = 0;
   const stageEl = document.getElementById('stage');
