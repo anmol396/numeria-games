@@ -979,6 +979,23 @@
 
   <script>
     /**
+     * AUDIO HELPER (window.NumeriaSound)
+     */
+    const sfx = {
+      play(fnName) {
+        const snd = window.NumeriaSound;
+        if (!snd || typeof snd[fnName] !== 'function') return;
+        if (typeof snd.unlock === 'function' && snd.isUnlocked && !snd.isUnlocked()) {
+          snd.unlock().then(() => {
+            try { snd[fnName](); } catch (_) {}
+          });
+          return;
+        }
+        try { snd[fnName](); } catch (_) {}
+      }
+    };
+
+    /**
      * MATHEMAGICIAN – BINARY LOGIC
      * Every integer from 1 to 100 can be represented in 7 bits:
      * 2^0 = 1, 2^1 = 2, 2^2 = 4, 2^3 = 8, 2^4 = 16, 2^5 = 32, 2^6 = 64.
@@ -1024,6 +1041,7 @@
      * Screen 1 -> Screen 2: Animated 3-to-1 countdown
      */
     function goToThinkScreen() {
+      sfx.play('launch');
       showScreen('screen-think');
       const display = document.getElementById('countdown-display');
       const status = document.getElementById('countdown-status');
@@ -1041,15 +1059,18 @@
         display.style.animation = 'popScale 0.6s cubic-bezier(0.22, 1, 0.36, 1)';
       }
 
+      sfx.play('tap');
       updateNumber(count);
       status.textContent = 'Ready? Picture your number clearly...';
 
       countdownTimer = setInterval(() => {
         count--;
         if (count > 0) {
+          sfx.play('tap');
           updateNumber(count);
         } else {
           clearInterval(countdownTimer);
+          sfx.play('playStart');
           updateNumber('✓');
           status.textContent = 'Great! Your secret number is locked in.';
           continueBtn.disabled = false;
@@ -1062,6 +1083,7 @@
      */
     function startQuestions() {
       if (countdownTimer) clearInterval(countdownTimer);
+      sfx.play('playStart');
       currentQuestionIndex = 0;
       totalSecretSum = 0;
       yesValues = [];
@@ -1119,13 +1141,17 @@
 
       const currentBitValue = PLACE_VALUES[currentQuestionIndex];
       if (isYes) {
+        sfx.play('key');
         totalSecretSum += currentBitValue;
         yesValues.push(currentBitValue);
+      } else {
+        sfx.play('delete');
       }
 
       setTimeout(() => {
         currentQuestionIndex++;
         if (currentQuestionIndex < PLACE_VALUES.length) {
+          sfx.play('playSlide');
           renderQuestion();
         } else {
           startRevealSequence();
@@ -1162,9 +1188,11 @@
         secretDisplay.style.animation = 'revealPop 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards';
 
         if (totalSecretSum >= 1 && totalSecretSum <= MAX_NUMBER) {
+          sfx.play('victory');
           secretDisplay.textContent = totalSecretSum;
           successMsg.textContent = `Pure Mathematics! I knew it was ${totalSecretSum}!`;
         } else {
+          sfx.play('error');
           secretDisplay.textContent = totalSecretSum;
           successMsg.textContent =
             totalSecretSum === 0
@@ -1200,6 +1228,7 @@
      * Screen 5: Displays binary explanation and player's own calculation
      */
     function showExplanation() {
+      sfx.play('hint');
       const breakdown = document.getElementById('player-breakdown');
       if (yesValues.length > 0) {
         const binaryStr = totalSecretSum.toString(2).padStart(7, '0');
@@ -1217,6 +1246,7 @@
      */
     function restartGame() {
       if (countdownTimer) clearInterval(countdownTimer);
+      sfx.play('playSlide');
       currentQuestionIndex = 0;
       totalSecretSum = 0;
       yesValues = [];
@@ -1227,4 +1257,3 @@
 </body>
 
 </html>
-```[cite: 45]
