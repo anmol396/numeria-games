@@ -24,6 +24,7 @@ A collection of 9 retro cartridge-style math and logic mini-games built for **Na
 - **Interactive Cartridge Carousel:** Smooth left/right navigation, keyboard arrow support (`←` / `→`), direct `01–09` number pills, and a live sliding indicator bar.
 - **Responsive Design:** Tailored layouts for both desktop and mobile screens.
 - **Web Audio API SFX:** Tactile retro sound effects with a persistent `Sound on / Sound off` toggle (`localStorage`).
+- **Quick Hub Return:** Every game includes a `← All games` button (`index.html#games`) that skips the splash screen and returns straight to the cartridge carousel.
 - **QR Code Sharing:** Built-in QR modal for scanning and launching either the hub or any individual game directly on mobile.
 
 ## Project Structure

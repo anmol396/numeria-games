@@ -27,7 +27,7 @@
     segs.forEach((seg, i) => {
       setTimeout(() => seg.classList.add('on'), Math.round((i / 18) * 600));
     });
-    setTimeout(() => { window.location.href = g.file; }, 650);
+    setTimeout(() => { window.location.href = g.file; }, 700);
   }
   const panel = document.getElementById('panel');
   const panelTitle = document.getElementById('panelTitle');
@@ -135,6 +135,9 @@
 
   const startBtn = document.getElementById('startBtn');
   const welcome = document.getElementById('welcome');
+  if (welcome && (location.hash === '#games' || location.search.includes('skipIntro=1'))) {
+    welcome.style.display = 'none';
+  }
   if (startBtn && welcome) {
     startBtn.addEventListener('click', () => {
       Sound.playStart();
