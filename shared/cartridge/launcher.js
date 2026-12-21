@@ -34,7 +34,11 @@
   const panelBody = document.getElementById('panelBody');
   const hubUrl = 'https://anmol396.github.io/numeria-games/';
 
-  function render() {
+  function render(dir = 0) {
+    if (dir !== 0) {
+      rack.style.transition = 'none';
+      rack.style.transform = `translateX(${dir * 70}px)`;
+    }
     rack.innerHTML = '';
     numbersEl.innerHTML = '';
     [-2, -1, 0, 1, 2].forEach((offset) => {
@@ -61,7 +65,7 @@
       `;
       card.addEventListener('click', () => {
         if (offset === 0) { bootGame(g); }
-        else { Sound.playSlide(); activeIdx = idx; render(); }
+        else { Sound.playSlide(); activeIdx = idx; render(offset > 0 ? 1 : -1); }
       });
       rack.appendChild(card);
     });
@@ -71,7 +75,12 @@
       pill.type = 'button';
       pill.className = 'num-pill' + (i === activeIdx ? ' active' : '');
       pill.textContent = g.num;
-      pill.addEventListener('click', () => { Sound.click(); activeIdx = i; render(); });
+      pill.addEventListener('click', () => {
+        const dir = i === activeIdx ? 0 : (i > activeIdx ? 1 : -1);
+        Sound.playSlide();
+        activeIdx = i;
+        render(dir);
+      });
       numbersEl.appendChild(pill);
     });
 
@@ -86,6 +95,11 @@
       const pct = 5 + (activeIdx / (GAMES.length - 1)) * 90;
       lipEl.style.setProperty('--dot-pos', `${pct}%`);
     }
+    if (dir !== 0) {
+      void rack.offsetWidth;
+      rack.style.transition = 'transform 0.36s cubic-bezier(0.22, 1, 0.36, 1)';
+      rack.style.transform = 'translateX(0)';
+    }
   }
 
   let touchStartX = 0;
@@ -95,19 +109,20 @@
     stageEl.addEventListener('touchend', (e) => {
       const dx = e.changedTouches[0].clientX - touchStartX;
       if (Math.abs(dx) > 40) {
+        const dir = dx < 0 ? 1 : -1;
         Sound.playSlide();
-        activeIdx = (activeIdx + (dx < 0 ? 1 : -1) + GAMES.length) % GAMES.length;
-        render();
+        activeIdx = (activeIdx + dir + GAMES.length) % GAMES.length;
+        render(dir);
       }
     }, { passive: true });
   }
 
-  document.getElementById('prevBtn').addEventListener('click', () => { Sound.playSlide(); activeIdx = (activeIdx - 1 + GAMES.length) % GAMES.length; render(); });
-  document.getElementById('nextBtn').addEventListener('click', () => { Sound.playSlide(); activeIdx = (activeIdx + 1) % GAMES.length; render(); });
+  document.getElementById('prevBtn').addEventListener('click', () => { Sound.playSlide(); activeIdx = (activeIdx - 1 + GAMES.length) % GAMES.length; render(-1); });
+  document.getElementById('nextBtn').addEventListener('click', () => { Sound.playSlide(); activeIdx = (activeIdx + 1) % GAMES.length; render(1); });
   document.addEventListener('keydown', (e) => {
     if (panel.open) return;
-    if (e.key === 'ArrowLeft') { Sound.playSlide(); activeIdx = (activeIdx - 1 + GAMES.length) % GAMES.length; render(); }
-    if (e.key === 'ArrowRight') { Sound.playSlide(); activeIdx = (activeIdx + 1) % GAMES.length; render(); }
+    if (e.key === 'ArrowLeft') { Sound.playSlide(); activeIdx = (activeIdx - 1 + GAMES.length) % GAMES.length; render(-1); }
+    if (e.key === 'ArrowRight') { Sound.playSlide(); activeIdx = (activeIdx + 1) % GAMES.length; render(1); }
   });
   launchEl.addEventListener('click', (e) => {
     e.preventDefault();

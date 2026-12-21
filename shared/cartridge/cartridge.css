@@ -13,7 +13,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Rajdhani', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--bg);
   background-image: radial-gradient(rgba(19, 22, 22, 0.06) 1px, transparent 0);
   background-size: 20px 20px;
@@ -65,7 +65,7 @@ main { padding: 24px 0 48px; }
 .count { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.5rem; font-weight: 900; color: var(--ink-muted); }
 .count b { color: var(--ink); }
 
-#stage { position: relative; display: flex; flex-direction: column; align-items: center; padding: 14px 0 22px; }
+#stage { position: relative; display: flex; flex-direction: column; align-items: center; padding: 14px 0 22px; overflow: hidden; }
 .bay {
   width: 0; height: 0;
   border-left: 8px solid transparent; border-right: 8px solid transparent;
@@ -73,14 +73,14 @@ main { padding: 24px 0 48px; }
 }
 #rack {
   display: flex; align-items: center; justify-content: center;
-  width: 100%; overflow: hidden; padding: 14px 0 22px; perspective: 1100px;
+  width: 100%; overflow: visible; padding: 14px 0 22px; perspective: 1100px;
 }
 .cartridge {
   background: linear-gradient(180deg, var(--shell-top) 0%, var(--shell) 100%);
   border: 2.5px solid var(--ink); border-radius: 16px;
   padding: 10px 14px 12px; color: #f4f4f1;
   width: 245px; flex-shrink: 0; cursor: pointer; margin: 0 -18px;
-  transition: transform 0.28s var(--ease), opacity 0.28s var(--ease), box-shadow 0.28s var(--ease);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.36s var(--ease);
   box-shadow: 0 6px 0 #131616, 0 14px 24px -10px rgba(0, 0, 0, 0.35);
   opacity: 0.72; transform: scale(0.86) rotateY(14deg); z-index: 2;
 }
