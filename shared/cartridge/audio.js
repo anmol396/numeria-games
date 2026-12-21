@@ -58,8 +58,20 @@ window.NumeriaSound = (() => {
   }
 
   // Browser audio unlock events
-  window.addEventListener('pointerdown', unlock);
-  window.addEventListener('keydown', unlock);
+  window.addEventListener('pointerdown', unlock, { passive: true });
+  window.addEventListener('click', unlock, { passive: true });
+  window.addEventListener('keydown', unlock, { passive: true });
+
+  function whenReady(fn) {
+    if (!enabled) return;
+    const c = ensureAudio();
+    if (!c) return;
+    if (c.state === 'suspended') {
+      c.resume().then(() => fn(c)).catch(() => {});
+    } else {
+      fn(c);
+    }
+  }
 
   // Master sound control
   function updateVolume() {
@@ -199,15 +211,19 @@ window.NumeriaSound = (() => {
   }
 
   function playStart() {
-    playTone(523.25, 523.25, 0.08, 'square', 0.15, 0);
-    playTone(659.25, 659.25, 0.08, 'square', 0.15, 0.075);
-    playTone(783.99, 783.99, 0.16, 'square', 0.18, 0.15);
+    whenReady(() => {
+      playTone(523.25, 523.25, 0.08, 'square', 0.15, 0);
+      playTone(659.25, 659.25, 0.08, 'square', 0.15, 0.075);
+      playTone(783.99, 783.99, 0.16, 'square', 0.18, 0.15);
+    });
   }
 
   function playInsert() {
-    playTone(180, 95, 0.07, 'triangle', 0.22);
-    playTone(587.33, 587.33, 0.08, 'triangle', 0.18, 0.06);
-    playTone(880, 880, 0.15, 'triangle', 0.20, 0.13);
+    whenReady(() => {
+      playTone(180, 95, 0.07, 'triangle', 0.22);
+      playTone(587.33, 587.33, 0.08, 'triangle', 0.18, 0.06);
+      playTone(880, 880, 0.15, 'triangle', 0.20, 0.13);
+    });
   }
 
   // GAME FEEDBACK
