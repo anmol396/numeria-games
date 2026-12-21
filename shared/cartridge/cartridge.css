@@ -206,6 +206,8 @@ dialog#panel .close {
   position: fixed;
   inset: 0;
   z-index: 100;
+  max-width: 100%;
+  box-sizing: border-box;
   background-color: var(--bg);
   background-image: radial-gradient(rgba(19, 22, 22, 0.07) 1px, transparent 0);
   background-size: 20px 20px;
@@ -217,7 +219,7 @@ dialog#panel .close {
 }
 #welcome.hide { opacity: 0; transform: scale(1.03); pointer-events: none; }
 
-.splash-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; z-index: 2; }
+.splash-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; z-index: 2; max-width: 100%; box-sizing: border-box; }
 .splash-event {
   display: inline-flex; align-items: center; gap: 8px;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -264,19 +266,19 @@ dialog#panel .close {
 }
 
 .sky-cart {
-  position: absolute; width: 195px; aspect-ratio: 1.15 / 1;
+  position: absolute; width: 195px; height: auto; overflow: hidden;
   background: linear-gradient(180deg, var(--shell-top), var(--shell));
-  border: 2px solid var(--ink); border-radius: 14px; padding: 10px;
+  border: 2px solid var(--ink); border-radius: 14px; padding: 8px 8px 7px;
   box-shadow: 0 12px 24px rgba(0,0,0,0.22); opacity: 0.94;
-  display: flex; flex-direction: column; justify-content: space-between;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 5px;
 }
 .sky-cart .sky-plate {
   text-align: center; font-size: 9px; font-weight: 900; font-style: italic;
   letter-spacing: 0.14em; color: #8b9090; background: #1d2020;
-  border-radius: 99px; padding: 3px 10px; width: fit-content; margin: 0 auto 6px;
+  border-radius: 99px; padding: 3px 10px; width: fit-content; margin: 0 auto 2px;
 }
 .sky-cart .mini-screen {
-  flex: 1;
+  flex: 1; min-height: 74px;
   background: linear-gradient(135deg, var(--accent, var(--orange)), var(--accent-deep, #171919));
   border: 1.5px solid #131616; border-radius: 8px; padding: 12px 10px 0; color: #fff;
   display: flex; flex-direction: column; justify-content: space-between;
@@ -358,6 +360,7 @@ dialog#panel .close {
 
 .splash-foot {
   z-index: 2; display: flex; justify-content: space-between; gap: 10px;
+  max-width: 100%; box-sizing: border-box;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: clamp(0.65rem, 2.5vw, 0.8rem); font-weight: 700; color: var(--ink-muted);
   letter-spacing: 0.06em; white-space: nowrap;
@@ -368,6 +371,9 @@ dialog#panel .close {
     display: flex; flex-direction: column; align-items: stretch;
     justify-content: space-between; gap: 18px; padding: 16px; overflow-y: auto;
   }
+  .splash-event { font-size: 0.58rem; letter-spacing: 0.04em; min-width: 0; flex-shrink: 1; }
+  #splashSoundBtn { padding: 5px 10px; font-size: 0.72rem; }
+  .splash-foot { font-size: 0.58rem; letter-spacing: 0.03em; }
   .universe {
     position: static; display: grid; grid-template-columns: 1fr 1fr;
     gap: 10px; width: 100%; max-width: 360px; margin: 0 auto; overflow: visible; order: 2;
@@ -377,13 +383,13 @@ dialog#panel .close {
   .splash-center { order: 3; z-index: 5; padding: 8px 0; }
   .splash-foot { order: 4; }
   .sky-cart {
-    position: static; width: 100%; aspect-ratio: 1.15 / 1; padding: 8px;
+    position: static; width: 100%; height: auto; padding: 8px 8px 7px;
   }
   .sky-cart.c1 { transform: rotate(-3deg); }
   .sky-cart.c2 { transform: rotate(3deg); }
   .sky-cart.c3 { transform: rotate(-3deg); }
   .sky-cart.c4 { transform: rotate(3deg); }
-  .sky-cart .mini-screen { font-size: 0.72rem; padding: 10px 8px 0; }
+  .sky-cart .mini-screen { min-height: 64px; font-size: 0.72rem; padding: 10px 8px 0; }
   .sky-cart .mini-strip { font-size: 0.58rem; margin: 6px -8px 0; padding: 3px 6px; }
 }
 
