@@ -21,28 +21,28 @@
       --shell-bot: #262626;
       --shell-edge: #1B1B1B;
 
-      /* Default SnapSymmetry Palette: Deep Plum / Amethyst + Bright Amber Gold */
-      --screen-deep: #1D1229;
-      --screen-mid: #2E1B42;
-      --screen-soft: #432661;
+      /* Active Violet Theme (from screenshot) */
+      --screen-deep: #140A24;
+      --screen-mid: #23123D;
+      --screen-soft: #361C5E;
 
-      --cream: #FBF8FF;
-      --cream-soft: #E0D3EE;
-      --strip: #F4C44E;
-      --strip-top: #FFD978;
-      --strip-text: #1D1229;
+      --cream: #F8F5FF;
+      --cream-soft: #DDD0F5;
+      --strip: #A855F7;
+      --strip-top: #C084FC;
+      --strip-text: #140A24;
 
       /* Tactile Accents */
-      --accent: #F4C44E;
-      --accent-alt: #C9A7F5;
-      --gold: #FFD978;
-      --rose: #F27B88;
+      --accent: #C084FC;
+      --accent-alt: #FDE047;
+      --gold: #FDE047;
+      --rose: #FB7185;
 
       --tile-bg: #FFFFFF;
-      --tile-border: #E0D3EE;
-      --tile-ink: #1D1229;
-      --tile-correct-bg: #FFF6DC;
-      --tile-wrong-bg: #FDECEF;
+      --tile-border: #D8C9F2;
+      --tile-ink: #140A24;
+      --tile-correct-bg: #F3E8FF;
+      --tile-wrong-bg: #FFE4E6;
 
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -190,7 +190,6 @@
         radial-gradient(ellipse at 70% 28%, var(--screen-soft) 0%, var(--screen-mid) 46%, var(--screen-deep) 88%),
         var(--screen-deep);
       overflow: hidden;
-      transition: background 0.25s ease;
     }
 
     .cart-stage>* {
@@ -211,7 +210,6 @@
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      transition: background 0.25s ease, color 0.25s ease;
     }
 
     .cart-footer {
@@ -422,61 +420,6 @@
       color: var(--cream);
       border: 2px solid var(--accent);
       box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
-    }
-
-    /* 7-Theme Live Preview Strip */
-    .theme-preview-bar {
-      margin-top: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .theme-preview-label {
-      width: 100%;
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--cream-soft);
-      opacity: 0.85;
-      margin-bottom: 2px;
-    }
-
-    .swatch-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 9px;
-      border-radius: 99px;
-      border: 1.5px solid rgba(255, 255, 255, 0.25);
-      background: rgba(0, 0, 0, 0.32);
-      color: var(--cream);
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.12s ease;
-    }
-
-    .swatch-btn:hover {
-      transform: translateY(-1px);
-      border-color: var(--cream);
-    }
-
-    .swatch-btn.active {
-      border-color: var(--strip);
-      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
-    }
-
-    .swatch-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      flex-shrink: 0;
     }
 
     /* HUD */
@@ -895,11 +838,6 @@
               <div class="btn-row">
                 <button type="button" class="btn btn-primary" id="btnStart">START GAME</button>
               </div>
-
-              <!-- 7 Live Theme Preview Options -->
-              <div class="theme-preview-bar" id="themePreviewBar" aria-label="Preview color themes">
-                <div class="theme-preview-label">Preview Color Theme (7 Options)</div>
-              </div>
             </div>
           </section>
 
@@ -991,181 +929,7 @@
     (function () {
       "use strict";
 
-      /* 7 Curated Theme Previews (Click any chip on Welcome screen to test live) */
-      const THEMES = {
-        amber: {
-          name: "Amber",
-          swatch: "#F4C44E",
-          vars: {
-            "--screen-deep": "#1D1229",
-            "--screen-mid": "#2E1B42",
-            "--screen-soft": "#432661",
-            "--cream": "#FBF8FF",
-            "--cream-soft": "#E0D3EE",
-            "--strip": "#F4C44E",
-            "--strip-top": "#FFD978",
-            "--strip-text": "#1D1229",
-            "--accent": "#F4C44E",
-            "--accent-alt": "#C9A7F5",
-            "--gold": "#FFD978",
-            "--rose": "#F27B88",
-            "--tile-bg": "#FFFFFF",
-            "--tile-border": "#E0D3EE",
-            "--tile-ink": "#1D1229",
-            "--tile-correct-bg": "#FFF6DC",
-            "--tile-wrong-bg": "#FDECEF"
-          },
-          colors: ["#6D28D9", "#9333EA", "#4C1D95", "#D97706", "#B45309", "#3B2654"]
-        },
-        lilac: {
-          name: "Lilac",
-          swatch: "#E2D4F5",
-          vars: {
-            "--screen-deep": "#1D1229",
-            "--screen-mid": "#2E1B42",
-            "--screen-soft": "#432661",
-            "--cream": "#F7F3FC",
-            "--cream-soft": "#DCCDF0",
-            "--strip": "#E2D4F5",
-            "--strip-top": "#EFE7FA",
-            "--strip-text": "#1D1229",
-            "--accent": "#C9A7F5",
-            "--accent-alt": "#E2D4F5",
-            "--gold": "#F4C44E",
-            "--rose": "#F27B88",
-            "--tile-bg": "#FFFFFF",
-            "--tile-border": "#D6C8EC",
-            "--tile-ink": "#1D1229",
-            "--tile-correct-bg": "#F4EEFC",
-            "--tile-wrong-bg": "#FDECEF"
-          },
-          colors: ["#6D28D9", "#9333EA", "#4C1D95", "#7E22CE", "#A855F7", "#3B2654"]
-        },
-        silver: {
-          name: "Silver",
-          swatch: "#F5F5F7",
-          vars: {
-            "--screen-deep": "#1D1229",
-            "--screen-mid": "#2E1B42",
-            "--screen-soft": "#432661",
-            "--cream": "#FFFFFF",
-            "--cream-soft": "#DFDDE6",
-            "--strip": "#F5F5F7",
-            "--strip-top": "#FFFFFF",
-            "--strip-text": "#1D1229",
-            "--accent": "#D8B4FE",
-            "--accent-alt": "#F5F5F7",
-            "--gold": "#F5F5F7",
-            "--rose": "#F27B88",
-            "--tile-bg": "#FFFFFF",
-            "--tile-border": "#DCDCE2",
-            "--tile-ink": "#1D1229",
-            "--tile-correct-bg": "#F2F0F7",
-            "--tile-wrong-bg": "#FDECEF"
-          },
-          colors: ["#5B21B6", "#374151", "#7E22CE", "#111827", "#6B7280", "#4C1D95"]
-        },
-        crimson: {
-          name: "Crimson",
-          swatch: "#C81E2B",
-          vars: {
-            "--screen-deep": "#E3D9C3",
-            "--screen-mid": "#EFE8D8",
-            "--screen-soft": "#FAF7F0",
-            "--cream": "#1A1614",
-            "--cream-soft": "#4A423B",
-            "--strip": "#C81E2B",
-            "--strip-top": "#DC2634",
-            "--strip-text": "#FFFFFF",
-            "--accent": "#C81E2B",
-            "--accent-alt": "#1A1614",
-            "--gold": "#9A3412",
-            "--rose": "#991B1B",
-            "--tile-bg": "#FFFFFF",
-            "--tile-border": "#D6CBB4",
-            "--tile-ink": "#1A1614",
-            "--tile-correct-bg": "#FEE2E2",
-            "--tile-wrong-bg": "#FCE7E7"
-          },
-          colors: ["#C81E2B", "#1F1A17", "#B45309", "#7C2D12", "#D97706", "#57534E"]
-        },
-        wine: {
-          name: "Wine",
-          swatch: "#E5A95C",
-          vars: {
-            "--screen-deep": "#2A1118",
-            "--screen-mid": "#3D1822",
-            "--screen-soft": "#54212F",
-            "--cream": "#FBF5F0",
-            "--cream-soft": "#EAD8CE",
-            "--strip": "#E5A95C",
-            "--strip-top": "#F4C27D",
-            "--strip-text": "#2A1118",
-            "--accent": "#E5A95C",
-            "--accent-alt": "#FBF5F0",
-            "--gold": "#F4C27D",
-            "--rose": "#F87171",
-            "--tile-bg": "#FFFDFB",
-            "--tile-border": "#E8D5C8",
-            "--tile-ink": "#2A1118",
-            "--tile-correct-bg": "#FEF3E2",
-            "--tile-wrong-bg": "#FDECEF"
-          },
-          colors: ["#9F1239", "#B45309", "#881337", "#D97706", "#4A1B27", "#7C2D12"]
-        },
-        safety: {
-          name: "Safety",
-          swatch: "#FF5A1F",
-          vars: {
-            "--screen-deep": "#0B0B0C",
-            "--screen-mid": "#141416",
-            "--screen-soft": "#1F1D21",
-            "--cream": "#F7F6F2",
-            "--cream-soft": "#D6D3CD",
-            "--strip": "#FF5A1F",
-            "--strip-top": "#FF7D4D",
-            "--strip-text": "#0B0B0C",
-            "--accent": "#FF5A1F",
-            "--accent-alt": "#F7F6F2",
-            "--gold": "#FFFFFF",
-            "--rose": "#E62E2D",
-            "--tile-bg": "#FFFFFF",
-            "--tile-border": "#D6D3CD",
-            "--tile-ink": "#0B0B0C",
-            "--tile-correct-bg": "#FFF1EB",
-            "--tile-wrong-bg": "#FEE2E2"
-          },
-          colors: ["#FF5A1F", "#18181B", "#DC2626", "#52525B", "#A16207", "#EA580C"]
-        },
-        violet: {
-          name: "Violet",
-          swatch: "#A855F7",
-          vars: {
-            "--screen-deep": "#140A24",
-            "--screen-mid": "#23123D",
-            "--screen-soft": "#361C5E",
-            "--cream": "#F8F5FF",
-            "--cream-soft": "#DDD0F5",
-            "--strip": "#A855F7",
-            "--strip-top": "#C084FC",
-            "--strip-text": "#140A24",
-            "--accent": "#C084FC",
-            "--accent-alt": "#FDE047",
-            "--gold": "#FDE047",
-            "--rose": "#FB7185",
-            "--tile-bg": "#FFFFFF",
-            "--tile-border": "#D8C9F2",
-            "--tile-ink": "#140A24",
-            "--tile-correct-bg": "#F3E8FF",
-            "--tile-wrong-bg": "#FFE4E6"
-          },
-          colors: ["#7E22CE", "#A855F7", "#4C1D95", "#CA8A04", "#6B21A8", "#1E1B4B"]
-        }
-      };
-
-      let activeThemeKey = "amber";
-      let COLORS = [...THEMES.amber.colors];
-
+      const COLORS = ["#7E22CE", "#A855F7", "#4C1D95", "#CA8A04", "#6B21A8", "#1E1B4B"];
       const ROUND_TIME = 15;
       const SHIFT_INTERVAL = 10;
 
@@ -1191,7 +955,6 @@
           over: document.getElementById("screenOver")
         },
         btnPauseTop: document.getElementById("btnPauseTop"),
-        themePreviewBar: document.getElementById("themePreviewBar"),
         hudScore: document.getElementById("hudScore"),
         hudLevel: document.getElementById("hudLevel"),
         hudTime: document.getElementById("hudTime"),
@@ -1208,36 +971,6 @@
         statScore: document.getElementById("statScore"),
         toast: document.getElementById("toast")
       };
-
-      function applyTheme(key) {
-        const theme = THEMES[key];
-        if (!theme) return;
-        activeThemeKey = key;
-        const root = document.documentElement;
-        Object.entries(theme.vars).forEach(([prop, val]) => {
-          root.style.setProperty(prop, val);
-        });
-        COLORS = [...theme.colors];
-
-        els.themePreviewBar.querySelectorAll(".swatch-btn").forEach(btn => {
-          btn.classList.toggle("active", btn.dataset.theme === key);
-        });
-      }
-
-      function initThemePreviewBar() {
-        Object.entries(THEMES).forEach(([key, theme]) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "swatch-btn" + (key === activeThemeKey ? " active" : "");
-          btn.dataset.theme = key;
-          btn.innerHTML = `<span class="swatch-dot" style="background:${theme.swatch};"></span><span>${theme.name}</span>`;
-          btn.addEventListener("click", () => {
-            applyTheme(key);
-            showToast(`Theme: ${theme.name}`);
-          });
-          els.themePreviewBar.appendChild(btn);
-        });
-      }
 
       function showScreen(name) {
         Object.values(els.screens).forEach(s => s.classList.remove("active"));
@@ -1629,8 +1362,6 @@
           if (btn && !btn.disabled) btn.click();
         }
       });
-
-      initThemePreviewBar();
     })();
   </script>
 </body>
