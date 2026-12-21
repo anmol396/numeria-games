@@ -1,123 +1,258 @@
+
 window.NumeriaSound = (() => {
+  'use strict';
+
   const KEY = 'qed_sound_on';
+
   let ctx = null;
   let master = null;
+  let compressor = null;
   let enabled = true;
+  let unlocked = false;
+
   try {
     const saved = localStorage.getItem(KEY);
     if (saved !== null) enabled = saved === 'true';
-  } catch {}
+  } catch (_) {}
 
+  // Initialize audio engine
   function ensureAudio() {
     const AC = window.AudioContext || window.webkitAudioContext;
+
     if (!AC) return null;
+
     if (!ctx) {
       ctx = new AC();
-      const comp = ctx.createDynamicsCompressor();
-      comp.threshold.setValueAtTime(-12, ctx.currentTime);
-      comp.ratio.setValueAtTime(6, ctx.currentTime);
+
+      compressor = ctx.createDynamicsCompressor();
+      compressor.threshold.value = -18;
+      compressor.knee.value = 12;
+      compressor.ratio.value = 6;
+      compressor.attack.value = 0.003;
+      compressor.release.value = 0.15;
+
       master = ctx.createGain();
-      master.gain.setValueAtTime(enabled ? 0.85 : 0, ctx.currentTime);
-      comp.connect(master);
+      master.gain.value = enabled ? 0.55 : 0;
+
+      compressor.connect(master);
       master.connect(ctx.destination);
-      ctx._comp = comp;
     }
-    if (ctx.state === 'suspended') ctx.resume();
-    if (master) master.gain.setValueAtTime(enabled ? 0.85 : 0, ctx.currentTime);
+
     return ctx;
   }
 
-  function tone(freq, dur = 0.05, type = 'square', vol = 0.5, delay = 0, endFreq = null) {
-    if (!enabled) return;
+  // Unlock audio after a user interaction
+  async function unlock() {
     const c = ensureAudio();
     if (!c) return;
-    const t0 = c.currentTime + delay;
+
+    try {
+      if (c.state !== 'running') {
+        await c.resume();
+      }
+
+      unlocked = c.state === 'running';
+    } catch (err) {
+      console.warn('Audio unlock failed:', err);
+    }
+  }
+
+  // Browser audio unlock events
+  window.addEventListener('pointerdown', unlock);
+  window.addEventListener('keydown', unlock);
+
+  // Master sound control
+  function updateVolume() {
+    if (!master || !ctx) return;
+
+    const target = enabled ? 0.55 : 0;
+
+    master.gain.setTargetAtTime(
+      target,
+      ctx.currentTime,
+      0.015
+    );
+  }
+
+  // Universal sound generator
+  function playTone(
+    freq,
+    endFreq,
+    duration,
+    type = 'square',
+    volume = 0.15,
+    delay = 0
+  ) {
+    if (!enabled) return;
+
+    const c = ensureAudio();
+    if (!c) return;
+
+    if (c.state !== 'running') {
+      // Do not attempt to bypass browser autoplay restrictions.
+      return;
+    }
+
+    const start = c.currentTime + delay;
+    const end = start + duration;
+
     const osc = c.createOscillator();
-    const g = c.createGain();
+    const gain = c.createGain();
+
     osc.type = type;
-    osc.frequency.setValueAtTime(freq, t0);
-    if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, t0 + dur);
-    g.gain.setValueAtTime(vol, t0);
-    g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
-    osc.connect(g);
-    g.connect(c._comp);
-    osc.start(t0);
-    osc.stop(t0 + dur);
+
+    osc.frequency.setValueAtTime(freq, start);
+
+    if (endFreq !== freq && endFreq > 0 && freq > 0) {
+      osc.frequency.exponentialRampToValueAtTime(
+        endFreq,
+        end
+      );
+    }
+
+    gain.gain.setValueAtTime(0.001, start);
+    gain.gain.linearRampToValueAtTime(volume, start + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.001, end);
+
+    osc.connect(gain);
+    gain.connect(compressor);
+
+    osc.start(start);
+    osc.stop(end + 0.01);
+
+    osc.onended = () => {
+      osc.disconnect();
+      gain.disconnect();
+    };
   }
 
+  // BUTTON SOUNDS
   function playClick() {
-    tone(680, 0.045, 'square', 0.28, 0, 920);
-    tone(680, 0.045, 'triangle', 0.32, 0, 920);
+  if (!enabled) return;
+
+  const c = ensureAudio();
+  if (!c || c.state !== 'running') return;
+
+  const now = c.currentTime;
+
+  // Soft, rounded tap
+  const osc = c.createOscillator();
+  const gain = c.createGain();
+
+  osc.type = 'sine';
+
+  osc.frequency.setValueAtTime(620, now);
+  osc.frequency.exponentialRampToValueAtTime(360, now + 0.055);
+
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.exponentialRampToValueAtTime(0.12, now + 0.004);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+
+  osc.connect(gain);
+  gain.connect(compressor);
+
+  osc.start(now);
+  osc.stop(now + 0.07);
+
+  osc.onended = () => {
+    osc.disconnect();
+    gain.disconnect();
+  };
+}
+
+  function playTap() {
+    playTone(880, 640, 0.045, 'square', 0.12);
+    playTone(880, 640, 0.045, 'square', 0.12);
   }
 
+  // KEYPAD
+  function playKey() {
+    playTone(660, 880, 0.055, 'square', 0.13);
+  }
+
+  function playDelete() {
+    playTone(480, 580, 0.091, 'square', 0.15);
+  }
+
+  // INTERFACE
   function playSlide() {
-    tone(420, 0.055, 'triangle', 0.5, 0, 540);
+    playTone(480, 560, 0.035, 'sine', 0.12);
   }
 
   function playStart() {
-    [523, 659, 784, 1046].forEach((f, i) => {
-      tone(f, 0.065, 'square', 0.35, i * 0.065);
-    });
+    playTone(523.25, 523.25, 0.08, 'square', 0.15, 0);
+    playTone(659.25, 659.25, 0.08, 'square', 0.15, 0.075);
+    playTone(783.99, 783.99, 0.16, 'square', 0.18, 0.15);
   }
 
   function playInsert() {
-    tone(110, 0.09, 'triangle', 0.65, 0, 40);
-    tone(987.77, 0.09, 'square', 0.35, 0.16);
-    tone(1318.51, 0.26, 'square', 0.4, 0.25);
+    playTone(180, 95, 0.07, 'triangle', 0.22);
+    playTone(587.33, 587.33, 0.08, 'triangle', 0.18, 0.06);
+    playTone(880, 880, 0.15, 'triangle', 0.20, 0.13);
   }
 
-  function playWin() {
-    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-      tone(f, 0.11, 'triangle', 0.45, i * 0.08);
+  // GAME FEEDBACK
+  function playError() {
+    playTone(392, 392, 0.07, 'square', 0.12);
+    playTone(294, 294, 0.07, 'square', 0.12, 0.09);
+    playTone(196, 196, 0.13, 'square', 0.14, 0.18);
+  }
+
+  function playSuccess() {
+    playTone(523.25, 523.25, 0.12, 'square', 0.15, 0);
+    playTone(659.25, 659.25, 0.12, 'square', 0.15, 0.12);
+    playTone(783.99, 783.99, 0.20, 'square', 0.17, 0.24);
+  }
+
+  function playVictory() {
+    [523, 659, 784, 1047].forEach((freq, i) => {
+      playTone(freq, freq, 0.22, 'square', 0.16, i * 0.13);
     });
   }
 
-  function playError() {
-    tone(190, 0.16, 'sawtooth', 0.35, 0, 110);
+  function playHint() {
+    playTone(440, 330, 0.09, 'triangle', 0.13);
+    playTone(330, 220, 0.12, 'triangle', 0.11, 0.10);
   }
 
-  window.addEventListener('pointerdown', (e) => {
+  // SETTINGS
+  function toggle() {
+    enabled = !enabled;
+
+    try {
+      localStorage.setItem(KEY, String(enabled));
+    } catch (_) {}
+
     ensureAudio();
-    const btn = e.target && e.target.closest ? e.target.closest('button, .key') : null;
-    if (btn && !btn.hasAttribute('data-sfx')) {
-      playClick();
+    updateVolume();
+
+    if (enabled) {
+      unlock().then(() => playClick());
     }
-  }, { passive: true });
 
-  window.addEventListener('keydown', () => { ensureAudio(); }, { once: true, passive: true });
-
-  // Inject "← All games" top bar on individual game pages
-  if (!document.getElementById('rack') && !document.querySelector('.hub-top-bar')) {
-    const injectBack = () => {
-      if (document.getElementById('rack') || document.querySelector('.hub-top-bar')) return;
-      const style = document.createElement('style');
-      style.textContent = `body{font-family:'Rajdhani',system-ui,sans-serif !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:flex-start !important;padding-top:max(8px,env(safe-area-inset-top)) !important;}.hub-top-bar{width:100%;max-width:640px;display:flex;align-items:center;justify-content:flex-start;padding:10px 14px 8px;box-sizing:border-box;flex-shrink:0;position:relative;z-index:50;}.back-hub{display:inline-flex;align-items:center;gap:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.78rem;font-weight:800;color:#131616;text-decoration:none;background:rgba(255,255,255,0.92);border:1.5px solid #c8cac4;border-radius:99px;padding:6px 14px;box-shadow:0 2px 6px rgba(0,0,0,0.08);}`;
-      document.head.appendChild(style);
-      const bar = document.createElement('div');
-      bar.className = 'hub-top-bar';
-      bar.innerHTML = `<a class="back-hub" href="index.html#games">← All games</a>`;
-      document.body.prepend(bar);
-    };
-    if (document.body) injectBack();
-    else window.addEventListener('DOMContentLoaded', injectBack, { once: true });
+    return enabled;
   }
 
   return {
     isEnabled: () => enabled,
-    toggle: () => {
-      enabled = !enabled;
-      try { localStorage.setItem(KEY, String(enabled)); } catch {}
-      ensureAudio();
-      if (enabled) playClick();
-      return enabled;
-    },
+    isUnlocked: () => unlocked,
+    unlock,
+    toggle,
+
     playClick,
     playSlide,
     playStart,
     playInsert,
-    playWin,
-    playError,
+
     click: playClick,
-    launch: playInsert
+    launch: playInsert,
+
+    tap: playTap,
+    key: playKey,
+    delete: playDelete,
+    error: playError,
+    success: playSuccess,
+    victory: playVictory,
+    hint: playHint
   };
 })();
