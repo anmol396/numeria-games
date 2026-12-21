@@ -283,12 +283,65 @@ dialog#panel .close {
   font-size: 0.82rem; font-weight: 900; text-transform: uppercase; line-height: 1.1;
   overflow: hidden;
 }
+
+/* QED welcome cartridge footer redesign */
 .sky-cart .mini-strip {
-  background: var(--strip, rgba(255,255,255,0.92)); color: #131616;
-  margin: 8px -10px 0; padding: 4px 8px;
-  display: flex; justify-content: space-between; align-items: center;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.58rem; font-weight: 800;
+  background: var(--strip, #ffffff);
+  color: #131616;
+
+  margin: 8px -10px 0;
+  padding: 5px 7px;
+
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.58rem;
+  font-weight: 800;
 }
+
+/* Separate cartridge number badge */
+.sky-cart .mini-strip span:first-child {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  background: #262929;
+  color: #ffffff;
+
+  padding: 4px 7px;
+  border-radius: 3px;
+
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+
+/* Category name */
+.sky-cart .mini-strip span:last-child {
+  flex: 1;
+  min-width: 0;
+
+  text-align: right;
+  white-space: nowrap;
+
+  color: #131616;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+/* Mobile adjustment */
+@media (max-width: 720px) {
+  .sky-cart .mini-strip {
+    gap: 5px;
+    padding: 4px 6px;
+    font-size: 0.52rem;
+  }
+}
+
 .sky-cart .sky-slits { display: flex; justify-content: center; gap: 3px; margin-top: 5px; }
 .sky-cart .sky-slits span { width: 2px; height: 6px; border-radius: 99px; background: #141616; }
 .sky-cart.c1 { top: 14%; left: 6%; transform: rotate(-12deg); }
