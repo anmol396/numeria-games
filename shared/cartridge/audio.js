@@ -176,7 +176,26 @@ window.NumeriaSound = (() => {
 
   // INTERFACE
   function playSlide() {
-    playTone(480, 560, 0.035, 'sine', 0.12);
+    if (!enabled) return;
+    const c = ensureAudio();
+    if (!c) return;
+    const t0 = c.currentTime;
+    const osc = c.createOscillator();
+    const lp = c.createBiquadFilter();
+    const g = c.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(340, t0);
+    osc.frequency.exponentialRampToValueAtTime(240, t0 + 0.08);
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(1100, t0);
+    g.gain.setValueAtTime(0.001, t0);
+    g.gain.linearRampToValueAtTime(0.38, t0 + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.08);
+    osc.connect(lp);
+    lp.connect(g);
+    g.connect(c._comp || c.destination);
+    osc.start(t0);
+    osc.stop(t0 + 0.085);
   }
 
   function playStart() {
