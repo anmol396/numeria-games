@@ -626,7 +626,9 @@
       .bottom-strip { padding: 8px 12px; font-size: 0.74rem; }
     }
   </style>
+  <link rel="stylesheet" href="shared/cartridge/game-shell.css" />
   <script defer src="shared/cartridge/audio.js"></script>
+  <script defer src="shared/cartridge/game-shell.js" data-num="09" data-cat="Geometry &amp; Shapes"></script>
 </head>
 
 <body>
@@ -731,26 +733,27 @@
 
           <!-- SCREEN 3: WIN -->
           <section id="screen-win" class="screen text-center" aria-label="Puzzle Complete">
-  <h2 class="game-title" id="winTitle" style="font-size:2rem;">
-    PERFECT FIT!
-  </h2>
+            <h2 class="game-title" id="winTitle" style="font-size:2rem;">
+              PERFECT FIT!
+            </h2>
 
-  <div class="stars-big" id="winStars">★★★</div>
+            <div class="stars-big" id="winStars">★★★</div>
 
-  <p class="game-subtitle" id="winMsg">
-    You placed all 7 tangram pieces cleanly.
-  </p>
+            <p class="game-subtitle" id="winMsg">
+              You placed all 7 tangram pieces cleanly.
+            </p>
 
-  <div class="btn-row">
-    <button type="button" class="btn btn-mint" id="btnNext">
-      NEXT PUZZLE
-    </button>
+            <div class="btn-row">
+              <button type="button" class="btn btn-mint" id="btnNext">
+                NEXT PUZZLE
+              </button>
 
-    <button type="button" class="btn btn-secondary" id="btnReplay">
-      REPLAY
-    </button>
-  </div>
-</section>
+              <button type="button" class="btn btn-secondary" id="btnReplay">
+                REPLAY
+              </button>
+            </div>
+          </section>
+        </div>
 
         <div class="bottom-strip">
           <span id="stripLeft">Nº 09</span>
@@ -774,6 +777,23 @@
   <script>
     (function () {
       'use strict';
+
+      /* =====================================================================
+       * AUDIO HELPER (window.NumeriaSound)
+       * =================================================================== */
+      const sfx = {
+        play(fnName) {
+          const snd = window.NumeriaSound;
+          if (!snd || typeof snd[fnName] !== "function") return;
+          if (typeof snd.unlock === "function" && snd.isUnlocked && !snd.isUnlocked()) {
+            snd.unlock().then(() => {
+              try { snd[fnName](); } catch (_) {}
+            });
+            return;
+          }
+          try { snd[fnName](); } catch (_) {}
+        }
+      };
 
       const STORAGE_KEY = 'tangram_cartridge_stars_v1';
       const PIECE_DEFS = [
@@ -1034,6 +1054,7 @@
         const id = e.currentTarget.dataset.id;
         const wasSelected = state.selectedId === id;
         state.selectedId = id;
+        sfx.play('tap');
         const pt = svgCoords(e);
         const p = state.pieces[id];
         const liftY = e.pointerType === 'touch' ? 24 : 0;
@@ -1078,8 +1099,10 @@
         if (!drag.moved && drag.wasSelected) {
           p.r = normAngle(p.r + 45);
           p.snapped = false;
+          sfx.play('key');
         }
-        trySnap(id);
+        const justSnapped = trySnap(id);
+        if (justSnapped) sfx.play('success');
         drag = null;
         window.removeEventListener('pointermove', onPieceMove);
         window.removeEventListener('pointerup', onPieceUp);
@@ -1102,26 +1125,38 @@
           p.r = t.r;
           p.f = t.f;
           p.snapped = true;
+          return true;
         } else {
           p.snapped = false;
+          return false;
         }
       }
 
       function rotateSelected() {
-        if (!state.selectedId) { showToast('Tap a piece first.'); return; }
+        if (!state.selectedId) {
+          sfx.play('error');
+          showToast('Tap a piece first.');
+          return;
+        }
+        sfx.play('key');
         const p = state.pieces[state.selectedId];
         p.r = normAngle(p.r + 45);
-        trySnap(state.selectedId);
+        if (trySnap(state.selectedId)) sfx.play('success');
         renderBoard();
         updateHud();
         checkWin();
       }
 
       function flipSelected() {
-        if (!state.selectedId) { showToast('Tap a piece first.'); return; }
+        if (!state.selectedId) {
+          sfx.play('error');
+          showToast('Tap a piece first.');
+          return;
+        }
+        sfx.play('playSlide');
         const p = state.pieces[state.selectedId];
         p.f = p.f === 1 ? -1 : 1;
-        trySnap(state.selectedId);
+        if (trySnap(state.selectedId)) sfx.play('success');
         renderBoard();
         updateHud();
         checkWin();
@@ -1131,6 +1166,7 @@
         const lvl = LEVELS[state.levelIndex];
         const unsnapped = PIECE_DEFS.find(d => !state.pieces[d.id].snapped);
         if (!unsnapped) return;
+        sfx.play('success');
         const t = lvl.targets[unsnapped.id];
         state.pieces[unsnapped.id] = { x: t.x, y: t.y, r: t.r, f: t.f, snapped: true };
         state.selectedId = unsnapped.id;
@@ -1141,40 +1177,41 @@
         checkWin();
       }
 
+      function checkWin() {
+        const allDone = PIECE_DEFS.every(d => state.pieces[d.id].snapped);
+        if (!allDone) return;
+        const stars = state.hintsUsed === 0 ? 3 :
+                      state.hintsUsed <= 2 ? 2 : 1;
+        if (stars > saveData.stars[state.levelIndex]) {
+          saveData.stars[state.levelIndex] = stars;
+          save();
+        }
+        els.winStars.textContent =
+          '★'.repeat(stars) + '☆'.repeat(3 - stars);
 
-    function checkWin() {
-      const allDone = PIECE_DEFS.every(d => state.pieces[d.id].snapped);
-      if (!allDone) return;
-      const stars = state.hintsUsed === 0 ? 3 :
-                    state.hintsUsed <= 2 ? 2 : 1;
-      if (stars > saveData.stars[state.levelIndex]) {
-        saveData.stars[state.levelIndex] = stars;
-        save();
+        const isFinalLevel = state.levelIndex === LEVELS.length - 1;
+
+        if (isFinalLevel) {
+          sfx.play('victory');
+          els.winTitle.textContent = 'ALL PUZZLES COMPLETED!';
+          els.winMsg.textContent =
+            'Congratulations! You successfully completed all 6 Tangram puzzles!';
+
+          document.getElementById('btnNext').style.display = 'none';
+          document.getElementById('btnReplay').textContent = 'PLAY AGAIN';
+        } else {
+          sfx.play('levelUp');
+          els.winTitle.textContent = 'PERFECT FIT!';
+          els.winMsg.textContent =
+            `Level ${state.levelIndex + 1} solved using ${state.hintsUsed} hint${state.hintsUsed === 1 ? '' : 's'}!`;
+
+          document.getElementById('btnNext').style.display = 'inline-flex';
+          document.getElementById('btnReplay').textContent = 'REPLAY';
+        }
+
+        setTimeout(() => showScreen('win'), 320);
       }
-      els.winStars.textContent =
-        '★'.repeat(stars) + '☆'.repeat(3 - stars);
 
-      const isFinalLevel = state.levelIndex === LEVELS.length - 1;
-
-      if (isFinalLevel) {
-        els.winTitle.textContent = 'ALL PUZZLES COMPLETED!';
-        els.winMsg.textContent =
-          'Congratulations! You successfully completed all 6 Tangram puzzles!';
-
-        document.getElementById('btnNext').style.display = 'none';
-        document.getElementById('btnReplay').textContent = 'PLAY AGAIN';
-
-      } else {
-        els.winTitle.textContent = 'PERFECT FIT!';
-        els.winMsg.textContent =
-          `Level ${state.levelIndex + 1} solved using ${state.hintsUsed} hint${state.hintsUsed === 1 ? '' : 's'}!`;
-
-        document.getElementById('btnNext').style.display = 'inline-flex';
-        document.getElementById('btnReplay').textContent = 'REPLAY';
-      }
-
-      setTimeout(() => showScreen('win'), 320);
-    }
       function pickRandomPuzzleIndex(excludeIdx = -1) {
         if (LEVELS.length <= 1) return 0;
         let next = Math.floor(Math.random() * LEVELS.length);
@@ -1184,13 +1221,31 @@
         return next;
       }
 
-      document.getElementById('btnStart').addEventListener('click', () => {loadLevel(0);});
+      document.getElementById('btnStart').addEventListener('click', () => {
+        sfx.play('launch');
+        loadLevel(0);
+      });
       document.getElementById('btnRotate').addEventListener('click', rotateSelected);
       document.getElementById('btnFlip').addEventListener('click', flipSelected);
       document.getElementById('btnHint').addEventListener('click', giveHint);
-      document.getElementById('btnReset').addEventListener('click', () => loadLevel(state.levelIndex));
-      document.getElementById('btnNext').addEventListener('click', () => {if (state.levelIndex < LEVELS.length - 1) {loadLevel(state.levelIndex + 1);}});
-      document.getElementById('btnReplay').addEventListener('click', () => {if (state.levelIndex === LEVELS.length - 1) {loadLevel(0);} else {loadLevel(state.levelIndex);}});
+      document.getElementById('btnReset').addEventListener('click', () => {
+        sfx.play('delete');
+        loadLevel(state.levelIndex);
+      });
+      document.getElementById('btnNext').addEventListener('click', () => {
+        if (state.levelIndex < LEVELS.length - 1) {
+          sfx.play('playSlide');
+          loadLevel(state.levelIndex + 1);
+        }
+      });
+      document.getElementById('btnReplay').addEventListener('click', () => {
+        sfx.play('playStart');
+        if (state.levelIndex === LEVELS.length - 1) {
+          loadLevel(0);
+        } else {
+          loadLevel(state.levelIndex);
+        }
+      });
     })();
   </script>
 </body>
