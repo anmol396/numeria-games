@@ -801,3 +801,105 @@ dialog#panel .close {
     font-size: 0.55rem;
   }
 }
+
+
+/* MOBILE: CARTRIDGES SURROUND THE CENTER LOGO */
+
+@media (max-width: 720px) {
+
+  /* Keep the logo and Start button in the center */
+  .splash-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 88%;
+    max-width: 520px;
+    margin: 0;
+    z-index: 3;
+    text-align: center;
+  }
+
+  /* Upper cartridges */
+  .sky-cart.c1,
+  .sky-cart.c2 {
+    top: 20%;
+    bottom: auto;
+  }
+
+  /* Lower cartridges */
+  .sky-cart.c3,
+  .sky-cart.c4 {
+    top: auto;
+    bottom: 16%;
+  }
+
+  /* Keep cartridges away from the central logo */
+  .sky-cart.c1 {
+    left: 4%;
+    transform: rotate(-10deg);
+  }
+
+  .sky-cart.c2 {
+    right: 4%;
+    transform: rotate(10deg);
+  }
+
+  .sky-cart.c3 {
+    left: 4%;
+    transform: rotate(9deg);
+  }
+
+  .sky-cart.c4 {
+    right: 4%;
+    transform: rotate(-9deg);
+  }
+
+  /* Slightly reduce the center content height */
+  .splash-title {
+    font-size: clamp(3.5rem, 15vw, 6rem);
+  }
+
+  .orange-rule {
+    margin: 12px auto;
+  }
+
+  .splash-crew {
+    margin-bottom: 28px;
+  }
+}
+
+/* Smaller phones */
+@media (max-width: 390px) {
+
+  .sky-cart {
+    width: 29vw;
+  }
+
+  .sky-cart .mini-screen {
+    min-height: 60px;
+    font-size: 0.58rem;
+  }
+
+  .sky-cart.c1,
+  .sky-cart.c2 {
+    top: 19%;
+  }
+
+  .sky-cart.c3,
+  .sky-cart.c4 {
+    bottom: 15%;
+  }
+
+  .splash-center {
+    width: 90%;
+  }
+
+  .splash-title {
+    font-size: 15vw;
+  }
+
+  .splash-crew {
+    margin-bottom: 24px;
+  }
+}
