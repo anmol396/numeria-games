@@ -60,22 +60,39 @@
     launchEl.href = cur.file;
   }
 
-  document.getElementById('prevBtn').addEventListener('click', () => { Sound.click(); activeIdx = (activeIdx - 1 + GAMES.length) % GAMES.length; render(); });
-  document.getElementById('nextBtn').addEventListener('click', () => { Sound.click(); activeIdx = (activeIdx + 1) % GAMES.length; render(); });
+  document.getElementById('prevBtn').addEventListener('click', () => { Sound.playSlide(); activeIdx = (activeIdx - 1 + GAMES.length) % GAMES.length; render(); });
+  document.getElementById('nextBtn').addEventListener('click', () => { Sound.playSlide(); activeIdx = (activeIdx + 1) % GAMES.length; render(); });
   document.addEventListener('keydown', (e) => {
     if (panel.open) return;
-    if (e.key === 'ArrowLeft') { Sound.click(); activeIdx = (activeIdx - 1 + GAMES.length) % GAMES.length; render(); }
-    if (e.key === 'ArrowRight') { Sound.click(); activeIdx = (activeIdx + 1) % GAMES.length; render(); }
+    if (e.key === 'ArrowLeft') { Sound.playSlide(); activeIdx = (activeIdx - 1 + GAMES.length) % GAMES.length; render(); }
+    if (e.key === 'ArrowRight') { Sound.playSlide(); activeIdx = (activeIdx + 1) % GAMES.length; render(); }
   });
-  launchEl.addEventListener('click', () => Sound.launch());
+  launchEl.addEventListener('click', () => Sound.playInsert());
 
   const soundBtn = document.getElementById('soundBtn');
+  const splashSoundBtn = document.getElementById('splashSoundBtn');
   function syncSound(on) {
-    soundBtn.textContent = on ? '🔊 Sound on' : '🔇 Sound off';
+    const txt = on ? '🔊 Sound on' : '🔇 Sound off';
+    soundBtn.textContent = txt;
     soundBtn.classList.toggle('sound-on', on);
+    if (splashSoundBtn) {
+      splashSoundBtn.textContent = txt;
+      splashSoundBtn.classList.toggle('sound-on', on);
+    }
   }
   syncSound(Sound.isEnabled());
   soundBtn.addEventListener('click', () => syncSound(Sound.toggle()));
+  if (splashSoundBtn) splashSoundBtn.addEventListener('click', () => syncSound(Sound.toggle()));
+
+  const startBtn = document.getElementById('startBtn');
+  const welcome = document.getElementById('welcome');
+  if (startBtn && welcome) {
+    startBtn.addEventListener('click', () => {
+      Sound.playStart();
+      welcome.classList.add('hide');
+      setTimeout(() => { welcome.style.display = 'none'; }, 400);
+    });
+  }
 
   document.getElementById('allBtn').addEventListener('click', () => {
     Sound.click();
