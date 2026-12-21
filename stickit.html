@@ -548,9 +548,6 @@
   <link rel="stylesheet" href="shared/cartridge/game-shell.css" />
   <script defer src="shared/cartridge/audio.js"></script>
   <script defer src="shared/cartridge/game-shell.js" data-num="08" data-cat="Spatial Reasoning"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -651,6 +648,23 @@
   <script>
     (function () {
       "use strict";
+
+      /* =====================================================================
+       * AUDIO HELPER (window.NumeriaSound)
+       * =================================================================== */
+      const sfx = {
+        play(fnName) {
+          const snd = window.NumeriaSound;
+          if (!snd || typeof snd[fnName] !== "function") return;
+          if (typeof snd.unlock === "function" && snd.isUnlocked && !snd.isUnlocked()) {
+            snd.unlock().then(() => {
+              try { snd[fnName](); } catch (_) {}
+            });
+            return;
+          }
+          try { snd[fnName](); } catch (_) {}
+        }
+      };
 
       const MAX_HINTS = 3;
 
@@ -838,8 +852,14 @@
       function advanceAfterPopup() {
         const isLast = state.levelIdx >= LEVELS.length - 1;
         clearAutoAdvance();
-        if (isLast) { renderSummary(); showScreen(screenSummary); }
-        else { loadLevel(state.levelIdx + 1); }
+        if (isLast) {
+          sfx.play("victory");
+          renderSummary();
+          showScreen(screenSummary);
+        } else {
+          sfx.play("levelUp");
+          loadLevel(state.levelIdx + 1);
+        }
       }
 
       function showClearPopupAndAdvance() {
@@ -849,6 +869,7 @@
         state.results[state.levelIdx] = { stars, score };
         updateHud();
 
+        sfx.play(isLast ? "victory" : "success");
         starsRow.textContent = "★".repeat(stars) + "☆".repeat(3 - stars);
         clearBadge.textContent = `Level ${state.levelIdx + 1} Cleared • +${score} pts`;
         clearTitle.textContent = isLast ? "Level 5 Cleared!" : "Awesome!";
@@ -882,6 +903,7 @@
       function tryStepTo(targetIdx) {
         const lvl = LEVELS[state.levelIdx];
         if (state.path.length === 0) {
+          sfx.play("playStart");
           state.path.push(targetIdx);
           updateActiveDotStatus();
           draw();
@@ -890,7 +912,11 @@
         const cur = state.path[state.path.length - 1];
         if (cur === targetIdx || !hasEdge(lvl, cur, targetIdx)) return;
         const key = edgeKey(cur, targetIdx);
-        if (state.usedEdges.has(key)) return;
+        if (state.usedEdges.has(key)) {
+          sfx.play("error");
+          return;
+        }
+        sfx.play("key");
         state.usedEdges.add(key);
         state.path.push(targetIdx);
         if (state.hintEdge && edgeKey(state.hintEdge[0], state.hintEdge[1]) === key) state.hintEdge = null;
@@ -997,13 +1023,22 @@
 
       setInterval(() => { if (state.hintEdge) { state.pulsePhase = (state.pulsePhase + 2) % 48; draw(); } }, 60);
 
-      const startRun = () => { state.results = Array.from({ length: LEVELS.length }, () => null); showScreen(screenGame); loadLevel(0); };
+      const startRun = () => {
+        sfx.play("launch");
+        state.results = Array.from({ length: LEVELS.length }, () => null);
+        showScreen(screenGame);
+        loadLevel(0);
+      };
       btnPlay.addEventListener("click", startRun);
       btnPlayAgain.addEventListener("click", startRun);
-      btnRestart.addEventListener("click", () => loadLevel(state.levelIdx));
+      btnRestart.addEventListener("click", () => {
+        sfx.play("playSlide");
+        loadLevel(state.levelIdx);
+      });
 
       btnUndo.addEventListener("click", () => {
         clearAutoAdvance();
+        sfx.play("delete");
         if (state.path.length <= 1) { loadLevel(state.levelIdx); return; }
         const last = state.path.pop(), prev = state.path[state.path.length - 1];
         state.usedEdges.delete(edgeKey(prev, last));
@@ -1018,7 +1053,13 @@
       btnHint.addEventListener("click", () => {
         if (state.hintsUsed >= MAX_HINTS) return;
         const edge = findNextHintEdge();
-        if (!edge) { statusBar.className = "status-bar err"; statusBar.textContent = "Dead end! Tap Undo or Restart."; return; }
+        if (!edge) {
+          sfx.play("error");
+          statusBar.className = "status-bar err";
+          statusBar.textContent = "Dead end! Tap Undo or Restart.";
+          return;
+        }
+        sfx.play("tap");
         state.hintEdge = edge;
         state.hintsUsed += 1;
         updateHintButton();
@@ -1027,9 +1068,17 @@
         draw();
       });
 
-      btnClear.addEventListener("click", () => loadLevel(state.levelIdx));
+      btnClear.addEventListener("click", () => {
+        sfx.play("delete");
+        loadLevel(state.levelIdx);
+      });
       btnSkipNow.addEventListener("click", advanceAfterPopup);
-      btnNext.addEventListener("click", () => { if (state.levelIdx < LEVELS.length - 1) loadLevel(state.levelIdx + 1); });
+      btnNext.addEventListener("click", () => {
+        if (state.levelIdx < LEVELS.length - 1) {
+          sfx.play("playSlide");
+          loadLevel(state.levelIdx + 1);
+        }
+      });
 
       draw();
     })();
