@@ -1061,6 +1061,23 @@
   (function () {
     "use strict";
 
+    /* =====================================================================
+     * AUDIO HELPER (window.NumeriaSound)
+     * =================================================================== */
+    const sfx = {
+      play(fnName) {
+        const snd = window.NumeriaSound;
+        if (!snd || typeof snd[fnName] !== "function") return;
+        if (typeof snd.unlock === "function" && snd.isUnlocked && !snd.isUnlocked()) {
+          snd.unlock().then(() => {
+            try { snd[fnName](); } catch (_) {}
+          });
+          return;
+        }
+        try { snd[fnName](); } catch (_) {}
+      }
+    };
+
     const LABELS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"];
     let N = 10;
     const SVG_W = 600;
@@ -1582,22 +1599,30 @@
       if (route.length === N + 1) return;
 
       if (route.length === 0) {
+        sfx.play("playStart");
         route.push(idx);
         renderGameMap();
         return;
       }
 
       if (route.length < N) {
-        if (route.includes(idx)) return;
+        if (route.includes(idx)) {
+          sfx.play("error");
+          return;
+        }
+        sfx.play("key");
         route.push(idx);
         renderGameMap();
         return;
       }
 
       if (route.length === N && idx === route[0]) {
+        sfx.play("success");
         route.push(idx);
         renderGameMap();
         finishTour();
+      } else {
+        sfx.play("error");
       }
     }
 
@@ -1686,12 +1711,15 @@
       if (diff <= 0.1) {
         banner.classList.add("win");
         banner.textContent = "INCREDIBLE! YOU TIED THE OPTIMAL ALGORITHM!";
+        sfx.play("victory");
       } else if (eff >= 95.0) {
         banner.classList.add("close");
         banner.textContent = "SO CLOSE! ALGORITHM WINS BY JUST " + diff.toFixed(1) + " KM (" + eff.toFixed(1) + "% EFFICIENCY)!";
+        sfx.play("success");
       } else {
         banner.classList.add("algo");
         banner.textContent = "ALGORITHM WINS! THE SHORTEST PATH SAVED " + diff.toFixed(1) + " KM.";
+        sfx.play("click");
       }
 
       setCompareToggle("both");
@@ -1728,39 +1756,79 @@
       renderGameMap();
     }
 
-    els.btnHomeBrand.addEventListener("click", () => showScreen("welcome"));
+    if (els.btnHomeBrand) {
+      els.btnHomeBrand.addEventListener("click", () => {
+        sfx.play("playSlide");
+        showScreen("welcome");
+      });
+    }
+
     els.btnTopFormula.addEventListener("click", () => {
+      sfx.play("click");
       const active = Object.entries(screens).find(([, el]) => el.classList.contains("active"));
       state.lastScreenBeforeFormula = active ? active[0] : "welcome";
       showScreen("formula");
     });
 
-    els.btnStartChallenge.addEventListener("click", startNewMap);
+    els.btnStartChallenge.addEventListener("click", () => {
+      sfx.play("launch");
+      startNewMap();
+    });
+
     els.btnUndo.addEventListener("click", () => {
       if (state.playerRoute.length > 0 && state.playerRoute.length <= N) {
+        sfx.play("delete");
         state.playerRoute.pop();
         renderGameMap();
       }
     });
-    els.btnResetRoute.addEventListener("click", resetCurrentRoute);
-    els.btnNewMap.addEventListener("click", startNewMap);
 
-    els.togPlayer.addEventListener("click", () => setCompareToggle("player"));
-    els.togOptimal.addEventListener("click", () => setCompareToggle("optimal"));
-    els.togBoth.addEventListener("click", () => setCompareToggle("both"));
+    els.btnResetRoute.addEventListener("click", () => {
+      sfx.play("delete");
+      resetCurrentRoute();
+    });
+
+    els.btnNewMap.addEventListener("click", () => {
+      sfx.play("playStart");
+      startNewMap();
+    });
+
+    els.togPlayer.addEventListener("click", () => {
+      sfx.play("tap");
+      setCompareToggle("player");
+    });
+
+    els.togOptimal.addEventListener("click", () => {
+      sfx.play("tap");
+      setCompareToggle("optimal");
+    });
+
+    els.togBoth.addEventListener("click", () => {
+      sfx.play("tap");
+      setCompareToggle("both");
+    });
 
     els.btnRetrySame.addEventListener("click", () => {
+      sfx.play("playStart");
       state.playerRoute = [];
       state.hoveredCity = null;
       renderGameMap();
       showScreen("game");
     });
-    els.btnPlayNewMap.addEventListener("click", startNewMap);
+
+    els.btnPlayNewMap.addEventListener("click", () => {
+      sfx.play("launch");
+      startNewMap();
+    });
+
     els.btnShowFormula.addEventListener("click", () => {
+      sfx.play("click");
       state.lastScreenBeforeFormula = "result";
       showScreen("formula");
     });
+
     els.btnBackToResults.addEventListener("click", () => {
+      sfx.play("playSlide");
       showScreen(state.lastScreenBeforeFormula === "result" ? "result" : "welcome");
     });
 
