@@ -888,6 +888,23 @@
       'use strict';
 
       /* -----------------------------------------------------------
+       * 0. AUDIO HELPER (window.NumeriaSound)
+       * --------------------------------------------------------- */
+      const sfx = {
+        play(fnName) {
+          const snd = window.NumeriaSound;
+          if (!snd || typeof snd[fnName] !== 'function') return;
+          if (typeof snd.unlock === 'function' && snd.isUnlocked && !snd.isUnlocked()) {
+            snd.unlock().then(() => {
+              try { snd[fnName](); } catch (_) {}
+            });
+            return;
+          }
+          try { snd[fnName](); } catch (_) {}
+        }
+      };
+
+      /* -----------------------------------------------------------
        * 1. CONSTANTS & TILE PALETTE
        * --------------------------------------------------------- */
       const GRID_SIZE = 4;
@@ -1274,12 +1291,15 @@
 
         const remaining = state.board.reduce((acc, v) => acc + (v !== null ? 1 : 0), 0);
         if (remaining === 1) {
+          sfx.play('victory');
           handleVictory(mergedVal);
           return true;
         }
 
+        sfx.play('success');
         const legalLeft = getLegalMerges(state.board);
         if (legalLeft.length === 0) {
+          sfx.play('error');
           setStatus('No orthogonal merges left from here—use UNDO or start a NEW GAME.', 'warn');
         } else {
           setStatus(`Merged into ${mergedVal}! ${remaining} tiles remaining.`);
@@ -1289,6 +1309,7 @@
 
       function handleUndo() {
         if (state.history.length === 0) return;
+        sfx.play('delete');
         const prev = state.history.pop();
         state.board = prev.board.slice();
         state.moves = prev.moves;
@@ -1304,9 +1325,11 @@
       function handleHint() {
         const hint = findBestHint(state.board);
         if (!hint) {
+          sfx.play('error');
           setStatus('No legal merges available—try UNDO or NEW GAME.', 'warn');
           return;
         }
+        sfx.play('hint');
         state.hint = hint;
         state.selectedCell = hint.src;
         renderBoard();
@@ -1357,6 +1380,7 @@
 
         if (state.selectedCell === null) {
           if (clickedVal !== null) {
+            sfx.play('key');
             state.selectedCell = cellIdx;
             renderBoard();
             setStatus(`Selected ${clickedVal}. Tap an adjacent ${clickedVal} to merge.`);
@@ -1365,6 +1389,7 @@
         }
 
         if (state.selectedCell === cellIdx) {
+          sfx.play('tap');
           state.selectedCell = null;
           renderBoard();
           setStatus('Selection cleared.');
@@ -1377,10 +1402,12 @@
         }
 
         if (clickedVal !== null) {
+          sfx.play('key');
           state.selectedCell = cellIdx;
           renderBoard();
           setStatus(`Selected ${clickedVal}. Tap an adjacent ${clickedVal} to merge.`);
         } else {
+          sfx.play('error');
           state.selectedCell = null;
           renderBoard();
           setStatus('Empty cells cannot receive or merge tiles.', 'warn');
@@ -1430,6 +1457,7 @@
         const dist = Math.hypot(dx, dy);
 
         if (!dragState.active && dist > 8) {
+          sfx.play('playSlide');
           dragState.active = true;
           dragState.wasDrag = true;
           state.selectedCell = dragState.sourceCell;
@@ -1475,11 +1503,13 @@
           if (canMerge(src, targetCell)) {
             executeMerge(src, targetCell);
           } else {
+            sfx.play('error');
             state.selectedCell = null;
             renderBoard();
             setStatus('Only identical horizontal or vertical neighbours can merge.', 'warn');
           }
         } else {
+          sfx.play('tap');
           state.selectedCell = null;
           renderBoard();
         }
@@ -1526,10 +1556,26 @@
         setStatus('Replaying puzzle from start—good luck!');
       }
 
-      document.getElementById('btnPlayNow').addEventListener('click', startNewPuzzle);
-      document.getElementById('btnNewGame').addEventListener('click', startNewPuzzle);
-      document.getElementById('btnNewPuzzle').addEventListener('click', startNewPuzzle);
-      document.getElementById('btnReplaySame').addEventListener('click', replayCurrentPuzzle);
+      document.getElementById('btnPlayNow').addEventListener('click', () => {
+        sfx.play('launch');
+        startNewPuzzle();
+      });
+
+      document.getElementById('btnNewGame').addEventListener('click', () => {
+        sfx.play('playStart');
+        startNewPuzzle();
+      });
+
+      document.getElementById('btnNewPuzzle').addEventListener('click', () => {
+        sfx.play('launch');
+        startNewPuzzle();
+      });
+
+      document.getElementById('btnReplaySame').addEventListener('click', () => {
+        sfx.play('playStart');
+        replayCurrentPuzzle();
+      });
+
       document.getElementById('btnUndo').addEventListener('click', handleUndo);
       document.getElementById('btnHint').addEventListener('click', handleHint);
 
