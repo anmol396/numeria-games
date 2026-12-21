@@ -274,4 +274,27 @@ window.NumeriaSound = (() => {
     victory: playVictory,
     hint: playHint
   };
+  // Auto-play win/error feedback on game status/modal state changes
+  if (!document.getElementById('rack') && typeof MutationObserver !== 'undefined') {
+    const watchFeedback = () => {
+      let lastWin = 0, lastErr = 0;
+      const obs = new MutationObserver((muts) => {
+        const now = Date.now();
+        for (const m of muts) {
+          const el = m.target;
+          if (!el || !el.classList) continue;
+          if ((el.classList.contains('win') || el.classList.contains('result-success') || (el.id === 'screenWin' && el.classList.contains('active')) || (el.id === 'clearModal' && el.classList.contains('open'))) && now - lastWin > 400) {
+            lastWin = now;
+            playWin();
+          } else if ((el.classList.contains('err') || el.classList.contains('result-fail')) && now - lastErr > 400) {
+            lastErr = now;
+            playError();
+          }
+        }
+      });
+      obs.observe(document.body, { attributes: true, attributeFilter: ['class'], subtree: true });
+    };
+    if (document.body) watchFeedback();
+    else window.addEventListener('DOMContentLoaded', watchFeedback, { once: true });
+  }
 })();

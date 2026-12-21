@@ -125,7 +125,12 @@
       }
     });
 
-    pills.forEach((pill, i) => pill.classList.toggle('active', i === activeIdx));
+    pills.forEach((pill, i) => {
+      const isAct = i === activeIdx;
+      pill.classList.toggle('active', isAct);
+      if (isAct) pill.setAttribute('aria-current', 'true');
+      else pill.removeAttribute('aria-current');
+    });
 
     const cur = GAMES[activeIdx];
     numEl.textContent = cur.num;
