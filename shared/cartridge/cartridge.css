@@ -588,3 +588,101 @@ dialog#panel .close {
   .splash-event { font-size: 0.52rem; }
   .splash-foot { font-size: 0.5rem; }
 }
+@media (max-width: 720px) {
+  #welcome {
+    display: block;
+    position: fixed;
+    inset: 0;
+    height: 100dvh;
+    overflow: hidden;
+    padding: calc(12px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));
+  }
+
+  .splash-top {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    padding-bottom: 8px;
+    background: linear-gradient(to bottom, var(--bg) 75%, transparent);
+  }
+
+  .splash-event {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #splashSoundBtn {
+    position: relative;
+    z-index: 21;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 6px 10px;
+    font-size: 0.72rem;
+  }
+
+  /* Push top cartridges below the header + sound button */
+  .sky-cart.c1 {
+    top: 76px;
+    bottom: auto;
+    left: 3%;
+    width: clamp(122px, 36vw, 158px);
+    transform: rotate(-8deg);
+    z-index: 2;
+  }
+
+  .sky-cart.c2 {
+    top: 76px;
+    bottom: auto;
+    right: 3%;
+    width: clamp(122px, 36vw, 158px);
+    transform: rotate(8deg);
+    z-index: 2;
+  }
+
+  .sky-cart.c3 {
+    top: auto;
+    bottom: 72px;
+    left: 3%;
+    width: clamp(122px, 36vw, 158px);
+    transform: rotate(7deg);
+    z-index: 2;
+  }
+
+  .sky-cart.c4 {
+    top: auto;
+    bottom: 72px;
+    right: 3%;
+    width: clamp(122px, 36vw, 158px);
+    transform: rotate(-7deg);
+    z-index: 2;
+  }
+
+  /* Keep center logo & button vertically centered without affecting flex flow */
+  .splash-center {
+    position: fixed;
+    top: 52%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 420px;
+    margin: 0;
+    z-index: 10;
+  }
+
+  .splash-foot {
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 20;
+  }
+}
