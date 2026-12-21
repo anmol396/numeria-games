@@ -86,18 +86,17 @@ window.NumeriaSound = (() => {
 
   window.addEventListener('keydown', () => { ensureAudio(); }, { once: true, passive: true });
 
-  // Inject "← All games" back button on individual game pages
-  if (!document.getElementById('rack') && !document.querySelector('.back-hub')) {
+  // Inject "← All games" top bar on individual game pages
+  if (!document.getElementById('rack') && !document.querySelector('.hub-top-bar')) {
     const injectBack = () => {
-      if (document.getElementById('rack') || document.querySelector('.back-hub')) return;
+      if (document.getElementById('rack') || document.querySelector('.hub-top-bar')) return;
       const style = document.createElement('style');
-      style.textContent = `body{padding-top:max(56px,calc(env(safe-area-inset-top) + 48px)) !important;}.back-hub{position:fixed;top:max(10px,env(safe-area-inset-top));left:14px;z-index:9999;display:inline-flex;align-items:center;gap:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.78rem;font-weight:800;color:#131616;text-decoration:none;background:rgba(255,255,255,0.92);border:1.5px solid #c8cac4;border-radius:99px;padding:6px 14px;box-shadow:0 2px 8px rgba(0,0,0,0.08);backdrop-filter:blur(6px);}`;
+      style.textContent = `body{display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:flex-start !important;padding-top:max(8px,env(safe-area-inset-top)) !important;}.hub-top-bar{width:100%;max-width:640px;display:flex;align-items:center;justify-content:flex-start;padding:10px 14px 8px;box-sizing:border-box;flex-shrink:0;position:relative;z-index:50;}.back-hub{display:inline-flex;align-items:center;gap:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.78rem;font-weight:800;color:#131616;text-decoration:none;background:rgba(255,255,255,0.92);border:1.5px solid #c8cac4;border-radius:99px;padding:6px 14px;box-shadow:0 2px 6px rgba(0,0,0,0.08);}`;
       document.head.appendChild(style);
-      const a = document.createElement('a');
-      a.className = 'back-hub';
-      a.href = 'index.html#games';
-      a.textContent = '← All games';
-      document.body.appendChild(a);
+      const bar = document.createElement('div');
+      bar.className = 'hub-top-bar';
+      bar.innerHTML = `<a class="back-hub" href="index.html#games">← All games</a>`;
+      document.body.prepend(bar);
     };
     if (document.body) injectBack();
     else window.addEventListener('DOMContentLoaded', injectBack, { once: true });
