@@ -33,7 +33,7 @@
       <h1 class="splash-title">Q.E.D</h1>
       <div class="orange-rule"></div>
       <div class="splash-crew">CREW</div>
-      <button class="key primary" id="startBtn" type="button">Press Start ▶</button>
+      <button class="key primary" id="startBtn" data-sfx="custom" type="button">Press Start ▶</button>
     </div>
 
     <div class="splash-foot">
@@ -75,14 +75,17 @@
 
       <div class="wrapper controls">
         <div class="ctrl-left">
-          <button type="button" class="key prev" id="prevBtn" aria-label="Previous game">←</button>
-          <button type="button" class="key next" id="nextBtn" aria-label="Next game">→</button>
+          <button type="button" class="key prev" id="prevBtn" data-sfx="custom" aria-label="Previous game">←</button>
+          <button type="button" class="key next" id="nextBtn" data-sfx="custom" aria-label="Next game">→</button>
           <div class="numbers" id="numbers" role="group" aria-label="Game number"></div>
-          <div class="current" id="currentTitle">Code Breaker</div>
+          <div class="current-meta">
+            <div class="current-cat" id="currentCat">LOGIC</div>
+            <div class="current" id="currentTitle">Code Breaker</div>
+          </div>
         </div>
         <div class="ctrl-right">
           <button type="button" class="key qr-btn" id="activeQrBtn">QR</button>
-          <a class="key primary" id="launch" href="code_breaker.html">Insert &amp; play ▶</a>
+          <a class="key primary" id="launch" data-sfx="custom" href="code_breaker.html">Insert &amp; play ▶</a>
         </div>
       </div>
     </section>
@@ -93,5 +96,14 @@
     <h2 id="panelTitle"></h2>
     <div id="panelBody"></div>
   </dialog>
+
+  <div id="bootOverlay" aria-hidden="true">
+    <div class="boot-card">
+      <div class="boot-mini-cart" id="bootMiniCart"></div>
+      <div class="boot-meta" id="bootMeta">Q.E.D CREW / Nº 01 · LOGIC</div>
+      <div class="boot-title" id="bootTitle">Code Breaker</div>
+      <div class="boot-bar" id="bootBar"></div>
+    </div>
+  </div>
 </body>
 </html>

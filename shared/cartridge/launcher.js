@@ -6,8 +6,29 @@
   const rack = document.getElementById('rack');
   const numbersEl = document.getElementById('numbers');
   const numEl = document.getElementById('num');
+  const currentCatEl = document.getElementById('currentCat');
   const currentTitleEl = document.getElementById('currentTitle');
   const launchEl = document.getElementById('launch');
+  const bootOverlay = document.getElementById('bootOverlay');
+  const bootMiniCart = document.getElementById('bootMiniCart');
+  const bootMeta = document.getElementById('bootMeta');
+  const bootTitle = document.getElementById('bootTitle');
+  const bootBar = document.getElementById('bootBar');
+
+  function bootGame(g) {
+    Sound.playInsert();
+    bootMiniCart.style.setProperty('--accent', g.accent);
+    bootMiniCart.innerHTML = `<div class="boot-mini-screen">${g.title}</div>`;
+    bootMeta.textContent = `Q.E.D CREW / Nº ${g.num} · ${g.cat}`;
+    bootTitle.textContent = g.title;
+    bootBar.innerHTML = Array.from({ length: 18 }, () => '<span class="boot-seg"></span>').join('');
+    bootOverlay.classList.add('active');
+    const segs = bootBar.querySelectorAll('.boot-seg');
+    segs.forEach((seg, i) => {
+      setTimeout(() => seg.classList.add('on'), Math.round((i / 18) * 600));
+    });
+    setTimeout(() => { window.location.href = g.file; }, 650);
+  }
   const panel = document.getElementById('panel');
   const panelTitle = document.getElementById('panelTitle');
   const panelBody = document.getElementById('panelBody');
@@ -39,8 +60,8 @@
         </div>
       `;
       card.addEventListener('click', () => {
-        if (offset === 0) { Sound.launch(); window.location.href = g.file; }
-        else { Sound.click(); activeIdx = idx; render(); }
+        if (offset === 0) { bootGame(g); }
+        else { Sound.playSlide(); activeIdx = idx; render(); }
       });
       rack.appendChild(card);
     });
@@ -56,8 +77,23 @@
 
     const cur = GAMES[activeIdx];
     numEl.textContent = cur.num;
+    if (currentCatEl) currentCatEl.textContent = cur.cat;
     currentTitleEl.textContent = cur.title;
     launchEl.href = cur.file;
+  }
+
+  let touchStartX = 0;
+  const stageEl = document.getElementById('stage');
+  if (stageEl) {
+    stageEl.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+    stageEl.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) {
+        Sound.playSlide();
+        activeIdx = (activeIdx + (dx < 0 ? 1 : -1) + GAMES.length) % GAMES.length;
+        render();
+      }
+    }, { passive: true });
   }
 
   document.getElementById('prevBtn').addEventListener('click', () => { Sound.playSlide(); activeIdx = (activeIdx - 1 + GAMES.length) % GAMES.length; render(); });
@@ -67,7 +103,10 @@
     if (e.key === 'ArrowLeft') { Sound.playSlide(); activeIdx = (activeIdx - 1 + GAMES.length) % GAMES.length; render(); }
     if (e.key === 'ArrowRight') { Sound.playSlide(); activeIdx = (activeIdx + 1) % GAMES.length; render(); }
   });
-  launchEl.addEventListener('click', () => Sound.playInsert());
+  launchEl.addEventListener('click', (e) => {
+    e.preventDefault();
+    bootGame(GAMES[activeIdx]);
+  });
 
   const soundBtn = document.getElementById('soundBtn');
   const splashSoundBtn = document.getElementById('splashSoundBtn');

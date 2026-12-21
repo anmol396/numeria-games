@@ -162,7 +162,53 @@ main { padding: 24px 0 48px; }
   font-size: 0.76rem; font-weight: 800; cursor: pointer;
 }
 .num-pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-.current { font-size: 1.15rem; font-weight: 900; margin-left: 6px; }
+.current-meta { display: flex; flex-direction: column; margin-left: 6px; }
+.current-cat {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem; font-weight: 800; letter-spacing: 0.14em;
+  color: var(--orange); text-transform: uppercase;
+}
+.current { font-size: 1.15rem; font-weight: 900; }
+
+/* Boot Curtain Overlay */
+#bootOverlay {
+  position: fixed; inset: 0; z-index: 300;
+  background-color: #161818;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px; color: #f4f4f1;
+  transform: translateY(100%); opacity: 0; pointer-events: none;
+  transition: transform 0.28s var(--ease), opacity 0.24s ease;
+}
+#bootOverlay.active { transform: translateY(0); opacity: 1; pointer-events: auto; }
+.boot-card { text-align: center; max-width: 340px; width: 100%; }
+.boot-mini-cart {
+  width: 120px; margin: 0 auto 16px;
+  background: linear-gradient(180deg, var(--shell-top), var(--shell));
+  border: 2px solid #0b0c0c; border-radius: 10px; padding: 8px;
+}
+.boot-mini-screen {
+  height: 64px; border-radius: 6px;
+  background: linear-gradient(135deg, var(--accent, var(--orange)), #171919);
+  display: grid; place-items: center; font-weight: 900; font-size: 0.72rem; text-transform: uppercase; padding: 6px;
+}
+.boot-meta {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem; font-weight: 800; letter-spacing: 0.1em; color: #9ea29d; margin-bottom: 6px;
+}
+.boot-title { font-size: 1.65rem; font-weight: 900; margin-bottom: 18px; }
+.boot-bar {
+  display: grid; grid-template-columns: repeat(18, 1fr); gap: 3px;
+  background: #0d0e0e; border: 1.5px solid #353939; border-radius: 6px; padding: 5px;
+}
+.boot-seg { height: 12px; border-radius: 2px; background: #262929; transition: background 0.05s linear; }
+.boot-seg.on { background: var(--orange); }
 .ctrl-right { display: flex; align-items: center; gap: 10px; }
 
 dialog#panel {
@@ -196,8 +242,19 @@ dialog#panel .close {
 
 @media (max-width: 720px) {
   .event { display: none; }
-  .cartridge:not(.active) { display: none; }
-  .controls { justify-content: center; }
+  .cartridge { width: 200px; margin: 0 -24px; opacity: 0.72; transform: scale(0.84) rotateY(12deg); transition: transform 0.32s var(--ease), opacity 0.32s var(--ease); }
+  .cartridge.right { transform: scale(0.84) rotateY(-12deg); }
+  .cartridge.far { display: none; }
+  .cartridge.active { width: 245px; margin: 0 4px; opacity: 1; transform: scale(1) rotateY(0deg); }
+  .controls { flex-direction: column; align-items: stretch; gap: 12px; }
+  .ctrl-left { display: contents; }
+  .numbers { order: 1; justify-content: center; }
+  .current-meta { order: 2; text-align: center; margin-left: 0; }
+  .ctrl-right { order: 3; display: grid; grid-template-columns: 44px 1fr 44px; gap: 10px; align-items: center; }
+  .key.prev { grid-column: 1; }
+  .key.primary { grid-column: 2; width: 100%; }
+  .key.next { grid-column: 3; }
+  .key.qr-btn { display: none; }
   .sky-cart { display: none; }
 }
 
