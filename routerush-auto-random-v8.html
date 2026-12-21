@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F2ECEC" />
+  <title>RouteRush – Travelling Salesman Problem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --page-bg: #F2ECEC;
+
+      /* Matte Charcoal Cartridge Shell */
+      --shell-top: #414141;
+      --shell-mid: #323232;
+      --shell-bot: #262626;
+      --shell-edge: #1B1B1B;
+
+      /* Unique RouteRush Palette: Warm Umber / Amber Screen */
+      --screen-deep: #261C14;
+      --screen-mid: #3D2D21;
+      --screen-soft: #594230;
+
+      /* Cream Text & Sand-Gold Bottom Strip */
+      --cream: #FAF3EC;
+      --cream-soft: #F0DFC8;
+      --strip: #EED4A6;
+      --strip-text: #261C14;
+
+      /* Accents */
+      --mint: #7CE0B5;
+      --coral: #F08A95;
+      --gold: #FFD45C;
+      --sky: #8FD4F5;
+
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--page-bg);
+      background-image:
+        radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 0),
+        radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 0);
+      background-size: 18px 18px;
+      background-position: 0 0, 9px 9px;
+      color: var(--cream);
+      font-family: 'Rajdhani', sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -28; }
+    }
+    .moving-path {
+      animation: dashFlow 1.1s linear infinite;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: max(14px, env(safe-area-inset-top)) 12px max(22px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .cartridge {
+      position: relative;
+      background: linear-gradient(180deg, var(--shell-top) 0%, var(--shell-mid) 45%, var(--shell-bot) 100%);
+      border: 3px solid var(--shell-edge);
+      border-radius: 22px;
+      padding: 16px 34px 18px;
+      box-shadow:
+        0 26px 52px -18px rgba(0, 0, 0, 0.4),
+        0 6px 0 #181818,
+        inset 0 2px 1px rgba(255, 255, 255, 0.14),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .side-grips {
+      position: absolute;
+      top: 96px;
+      bottom: 86px;
+      width: 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .side-grips.left { left: 10px; }
+    .side-grips.right { right: 10px; }
+
+    .side-grips span {
+      display: block;
+      width: 100%;
+      height: 44px;
+      border-radius: 6px;
+      background: #232323;
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.85),
+        0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .cart-header {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .vent-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .vent-lines span {
+      display: block;
+      height: 4px;
+      border-radius: 99px;
+      background: #1B1B1B;
+      box-shadow:
+        inset 0 1px 2px rgba(0, 0, 0, 0.9),
+        0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .nameplate {
+      padding: 6px 26px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #3A3A3A 0%, #2C2C2C 100%);
+      border: 2px solid #202020;
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.4),
+        0 1px 0 rgba(255, 255, 255, 0.12);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 1.05rem;
+      letter-spacing: 0.16em;
+      color: #161616;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.16);
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    .label-frame {
+      border: 3px solid #161616;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--screen-deep);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+        0 2px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .cart-stage {
+      position: relative;
+      min-height: 360px;
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(ellipse at 70% 28%, var(--screen-soft) 0%, var(--screen-mid) 46%, var(--screen-deep) 88%),
+        var(--screen-deep);
+      overflow: hidden;
+    }
+
+    .cart-stage > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .bottom-strip {
+      background: linear-gradient(180deg, #F5E2BF 0%, var(--strip) 100%);
+      border-top: 2px solid #261C14;
+      color: var(--strip-text);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .cart-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 2px 0;
+    }
+
+    .screw {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #9B9B9B, #4A4A4A 70%, #242424);
+      border: 1.5px solid #181818;
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.35),
+        0 1px 0 rgba(255, 255, 255, 0.14);
+      position: relative;
+    }
+
+    .screw::before,
+    .screw::after {
+      content: "";
+      position: absolute;
+      background: #232323;
+      border-radius: 1px;
+      top: 50%;
+      left: 50%;
+    }
+
+    .screw::before {
+      width: 9px;
+      height: 2px;
+      transform: translate(-50%, -50%) rotate(-32deg);
+    }
+
+    .screw::after {
+      width: 2px;
+      height: 9px;
+      transform: translate(-50%, -50%) rotate(-32deg);
+    }
+
+    .speaker-slits {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .speaker-slits span {
+      display: block;
+      width: 4px;
+      height: 20px;
+      border-radius: 99px;
+      background: #171717;
+      box-shadow:
+        inset 0 1px 3px rgba(0, 0, 0, 0.9),
+        1px 0 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(238, 212, 166, 0.24);
+    }
+
+    .brand-btn {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: none;
+      border: none;
+      padding: 2px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      color: var(--cream);
+    }
+
+    .brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--strip);
+      color: var(--screen-deep);
+      border: 2px solid #161616;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 900;
+      font-size: 0.95rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 0.98rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--strip);
+    }
+
+    .pill-btn {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(238, 212, 166, 0.45);
+      background: rgba(15, 11, 8, 0.56);
+      color: var(--strip);
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      animation: fadeIn 0.24s var(--ease);
+    }
+
+    .screen.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .center { text-align: center; }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--strip);
+      background: rgba(15, 11, 8, 0.56);
+      border: 1px solid rgba(238, 212, 166, 0.35);
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+
+    h1.hero-title,
+    h2.hero-title {
+      font-size: clamp(1.85rem, 6.5vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin: 0 0 6px;
+      color: var(--cream);
+    }
+
+    .hero-tagline-dark {
+      font-size: clamp(0.92rem, 3vw, 1.08rem);
+      font-weight: 800;
+      color: var(--strip);
+      margin: 0 0 14px;
+    }
+
+    .hero-preview-box {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto 14px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(238, 212, 166, 0.34);
+      background: rgba(15, 11, 8, 0.56);
+      padding: 10px;
+    }
+
+    .hero-preview-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .mission-text,
+    .lead {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--cream-soft);
+      max-width: 500px;
+      margin: 0 auto 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.14s ease;
+    }
+
+    .btn:active:not(:disabled) { transform: translateY(3px); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    .btn-primary,
+    .btn-start-journey {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #F8E8C8 0%, var(--strip) 100%);
+      color: var(--screen-deep);
+      border: 2px solid var(--screen-deep);
+      box-shadow: 0 4px 0 #120C08;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-mint {
+      background: linear-gradient(180deg, #B5F0D6 0%, var(--mint) 100%);
+      color: #0E2B1E;
+      border: 2px solid #0E2B1E;
+      box-shadow: 0 4px 0 #091C13;
+    }
+
+    .btn-secondary {
+      background: rgba(15, 11, 8, 0.62);
+      color: var(--cream);
+      border: 2px solid rgba(238, 212, 166, 0.42);
+      box-shadow: 0 4px 0 #120C08;
+    }
+
+    .btn-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 560px) {
+      .btn-stack.three-col { grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    .hud-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .hud-box {
+      background: rgba(15, 11, 8, 0.56);
+      border: 1px solid rgba(238, 212, 166, 0.3);
+      border-radius: 8px;
+      padding: 8px 10px;
+      text-align: center;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
+    }
+
+    .hud-label {
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--strip);
+      text-transform: uppercase;
+    }
+
+    .hud-value {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--cream);
+    }
+
+    .status-prompt {
+      background: rgba(15, 11, 8, 0.62);
+      border: 1.5px solid rgba(143, 212, 245, 0.55);
+      color: var(--sky);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .status-prompt.ready-close {
+      background: rgba(255, 212, 92, 0.16);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .map-card {
+      background: rgba(15, 11, 8, 0.52);
+      border: 1.5px solid rgba(238, 212, 166, 0.3);
+      border-radius: 10px;
+      padding: 9px;
+      margin-bottom: 10px;
+    }
+
+    .map-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      aspect-ratio: 4 / 3;
+      margin: 0 auto;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1.5px solid rgba(238, 212, 166, 0.35);
+      background: #FAF5EB;
+      touch-action: manipulation;
+    }
+
+    .map-wrap svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      user-select: none;
+    }
+
+    .city-node {
+      cursor: pointer;
+      transition: transform 0.14s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .city-node:active { transform: scale(0.92); }
+
+    .city-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 1.3s ease-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.85; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .controls-row .btn {
+      min-height: 42px;
+      padding: 8px 6px;
+      font-size: 0.72rem;
+    }
+
+    .route-strip {
+      margin-top: 8px;
+      background: rgba(15, 11, 8, 0.62);
+      border: 1px solid rgba(238, 212, 166, 0.25);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--cream-soft);
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .solving-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 15, 11, 0.84);
+      backdrop-filter: blur(4px);
+      z-index: 1200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .solving-overlay.active { display: flex; }
+
+    .solving-card {
+      background: var(--screen-mid);
+      border: 2px solid var(--strip);
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+      max-width: 360px;
+      width: 100%;
+      color: var(--cream);
+    }
+
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 5px solid rgba(238, 212, 166, 0.22);
+      border-top-color: var(--gold);
+      margin: 0 auto 12px;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .verdict-banner {
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      text-align: center;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
+      font-weight: 900;
+      font-size: 0.86rem;
+      border: 1.5px solid transparent;
+    }
+
+    .verdict-banner.win {
+      background: rgba(124, 224, 181, 0.16);
+      border-color: var(--mint);
+      color: var(--mint);
+    }
+
+    .verdict-banner.close {
+      background: rgba(255, 212, 92, 0.16);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .verdict-banner.algo {
+      background: rgba(238, 212, 166, 0.14);
+      border-color: var(--strip);
+      color: var(--cream);
+    }
+
+    .toggle-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .toggle-btn {
+      min-height: 38px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(238, 212, 166, 0.35);
+      background: rgba(15, 11, 8, 0.56);
+      color: var(--cream-soft);
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .toggle-btn.active {
+      background: var(--strip);
+      border-color: var(--strip);
+      color: var(--screen-deep);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--cream-soft);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-line {
+      display: inline-block;
+      width: 22px;
+      height: 4px;
+      border-radius: 2px;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .score-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .score-card {
+      background: rgba(15, 11, 8, 0.58);
+      border: 1.5px solid rgba(238, 212, 166, 0.3);
+      border-radius: 8px;
+      padding: 11px 12px;
+      text-align: left;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
+    }
+
+    .score-card.player { border-color: var(--coral); }
+    .score-card.optimal { border-color: var(--mint); }
+
+    .score-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--strip);
+    }
+
+    .score-dist {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--cream);
+      margin: 2px 0 4px;
+    }
+
+    .score-seq {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--cream-soft);
+      word-break: break-word;
+    }
+
+    .efficiency-bar-wrap {
+      background: rgba(15, 11, 8, 0.58);
+      border: 1px solid rgba(238, 212, 166, 0.3);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      text-align: center;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
+    }
+
+    .eff-num {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .eff-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .eff-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--gold), var(--mint));
+      transition: width 0.6s ease;
+    }
+
+    .formula-card {
+      background: rgba(15, 11, 8, 0.56);
+      border: 1px solid rgba(238, 212, 166, 0.28);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+
+    .formula-card h3 {
+      margin: 0 0 6px;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: var(--strip);
+      text-transform: uppercase;
+    }
+
+    .math-display {
+      background: var(--screen-deep);
+      border: 1px solid rgba(238, 212, 166, 0.28);
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin: 6px 0;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--cream);
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .formula-card p {
+      margin: 4px 0 0;
+      font-size: 0.82rem;
+      color: var(--cream-soft);
+    }
+
+    @media (max-width: 480px) {
+      .cartridge { padding: 14px 18px 14px; border-radius: 18px; }
+      .side-grips { display: none; }
+      .nameplate { padding: 5px 16px; font-size: 0.9rem; }
+      .cart-stage { min-height: 310px; padding: 14px 12px 16px; }
+      .bottom-strip { padding: 8px 12px; font-size: 0.74rem; }
+      .pill-btn { font-size: 0.65rem; padding: 5px 8px; }
+    }
+  </style>
+  <link rel="stylesheet" href="shared/cartridge/game-shell.css" />
+  <script defer src="shared/cartridge/audio.js"></script>
+  <script defer src="shared/cartridge/game-shell.js" data-num="06" data-cat="Path Optimization"></script>
+  <style>
+    body { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: flex-start !important; }
+    .hub-top-bar { width: 100%; max-width: 600px; display: flex; align-items: center; justify-content: flex-start; padding: 10px 4px 10px; box-sizing: border-box; flex-shrink: 0; }
+    .back-hub { display: inline-flex; align-items: center; gap: 6px; font-family: 'Rajdhani', system-ui, sans-serif; font-size: 0.92rem; font-weight: 700; color: #131616; text-decoration: none; background: rgba(255, 255, 255, 0.92); border: 1.5px solid #c8cac4; border-radius: 99px; padding: 5px 14px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); }
+  </style>
+</head>
+
+<body>
+  <div class="hub-top-bar"><a class="back-hub" href="index.html#games">← All games</a></div>
+
+  <div class="container">
+    <div class="cartridge">
+      <div class="side-grips left" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="side-grips right" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+      <header class="cart-header">
+        <div class="vent-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="nameplate">ROUTERUSH</div>
+        <div class="vent-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+      </header>
+
+      <div class="label-frame">
+        <div class="cart-stage">
+          <div class="top-bar">
+            <div></div>
+            <button type="button" class="pill-btn" id="btnTopFormula">MATH &amp; FORMULA</button>
+          </div>
+
+          <section class="screen active" id="screenWelcome" aria-labelledby="welcomeTitle">
+            <div class="center">
+              <h1 class="hero-title" id="welcomeTitle">ROUTE RUSH</h1>
+              <p class="hero-tagline-dark">Connect The Cities. Beat The Distance!</p>
+
+              <div class="hero-preview-box" aria-hidden="true">
+                <svg viewBox="0 0 600 200">
+                  <line x1="220" y1="60" x2="290" y2="148" stroke="#6E5947" stroke-width="2.5" stroke-linecap="round"/>
+                  <path id="heroLoopPath"
+                    d="M 135 132 L 220 60 L 348 50 L 478 120 L 290 148 Z"
+                    fill="none"
+                    stroke="#EED4A6"
+                    stroke-width="3.6"
+                    stroke-dasharray="9 9"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    class="moving-path" />
+                  <circle r="6" fill="#FFD45C" stroke="#261C14" stroke-width="2">
+                    <animateMotion dur="5.5s" repeatCount="indefinite">
+                      <mpath href="#heroLoopPath"/>
+                    </animateMotion>
+                  </circle>
+                  <circle cx="135" cy="132" r="14" fill="#65CBA0" stroke="#161616" stroke-width="2.6"/>
+                  <text x="135" y="137" text-anchor="middle" font-size="13" font-weight="900" fill="#161616">A</text>
+                  <circle cx="220" cy="60" r="12" fill="#48A9E8" stroke="#161616" stroke-width="2"/>
+                  <text x="220" y="64.5" text-anchor="middle" font-size="12" font-weight="900" fill="#FFFFFF">B</text>
+                  <circle cx="348" cy="50" r="13" fill="#FFD45C" stroke="#161616" stroke-width="2.6"/>
+                  <circle cx="348" cy="50" r="5.5" fill="#261C14"/>
+                  <circle cx="478" cy="120" r="12" fill="#FF8290" stroke="#161616" stroke-width="2"/>
+                  <text x="478" y="124.5" text-anchor="middle" font-size="12" font-weight="900" fill="#FFFFFF">D</text>
+                  <circle cx="290" cy="148" r="12.5" fill="#EED4A6" stroke="#161616" stroke-width="2.4"/>
+                  <text x="290" y="152.5" text-anchor="middle" font-size="12" font-weight="900" fill="#261C14">E</text>
+                </svg>
+              </div>
+
+              <p class="mission-text">
+                Your mission is simple: visit every city, return to where you started and discover whether you can find the shortest possible route!
+              </p>
+
+              <button type="button" class="btn-start-journey" id="btnStartChallenge">START JOURNEY</button>
+            </div>
+          </section>
+
+          <section class="screen" id="screenGame" aria-label="Interactive Route Builder">
+            <div class="hud-bar">
+              <div class="hud-box">
+                <div class="hud-label">CHALLENGE</div>
+                <div class="hud-value" id="hudCities">0 / 10</div>
+              </div>
+              <div class="hud-box">
+                <div class="hud-label">Your Distance</div>
+                <div class="hud-value" id="hudDistance">0.0 km</div>
+              </div>
+            </div>
+
+            <div class="status-prompt" id="statusPrompt">Tap any city A–J to start</div>
+
+            <div class="map-card">
+              <div class="map-wrap">
+                <svg id="gameSvg" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Interactive map with cities"></svg>
+              </div>
+              <div class="route-strip" id="routeStrip">Route: (none yet)</div>
+            </div>
+
+            <div class="controls-row">
+              <button type="button" class="btn btn-secondary" id="btnUndo" disabled>UNDO STEP</button>
+              <button type="button" class="btn btn-secondary" id="btnResetRoute" disabled>RESET ROUTE</button>
+              <button type="button" class="btn btn-secondary" id="btnNewMap">NEW MAP</button>
+            </div>
+          </section>
+
+          <section class="screen" id="screenResult" aria-labelledby="resultHeading">
+            <div class="center">
+              <div class="eyebrow">Showdown Complete</div>
+              <h2 class="hero-title" id="resultHeading" style="font-size: 1.65rem; margin-bottom: 10px;">The Verdict</h2>
+
+              <div class="verdict-banner" id="verdictBanner"></div>
+
+              <div class="toggle-group" role="tablist" aria-label="Route comparison view">
+                <button type="button" class="toggle-btn" id="togPlayer" data-mode="player">Your Route</button>
+                <button type="button" class="toggle-btn" id="togOptimal" data-mode="optimal">Optimal Route</button>
+                <button type="button" class="toggle-btn active" id="togBoth" data-mode="both">Both Overlaid</button>
+              </div>
+
+              <div class="legend-row">
+                <span class="legend-item">
+                  <span class="legend-line" style="background: #FF8290;"></span>
+                  Your Route
+                </span>
+                <span class="legend-item">
+                  <span class="legend-line" style="background: #65CBA0;"></span>
+                  Optimal Shortest Path
+                </span>
+              </div>
+
+              <div class="map-wrap" style="margin-bottom: 12px;">
+                <svg id="compareSvg" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Comparison of player route and optimal route"></svg>
+              </div>
+
+              <div class="score-grid">
+                <div class="score-card player">
+                  <div class="score-label">Your Route</div>
+                  <div class="score-dist" id="resPlayerDist">0.0 km</div>
+                  <div class="score-seq" id="resPlayerSeq"></div>
+                </div>
+                <div class="score-card optimal">
+                  <div class="score-label">Algorithm Optimal</div>
+                  <div class="score-dist" id="resOptDist">0.0 km</div>
+                  <div class="score-seq" id="resOptSeq"></div>
+                </div>
+              </div>
+
+              <div class="efficiency-bar-wrap">
+                <div class="hud-label">Efficiency Score</div>
+                <div class="eff-num" id="resEfficiency">0.0%</div>
+                <div class="eff-track">
+                  <div class="eff-fill" id="effFill"></div>
+                </div>
+              </div>
+
+              <div class="btn-stack three-col">
+                <button type="button" class="btn btn-secondary" id="btnRetrySame">TRY THIS MAP AGAIN</button>
+                <button type="button" class="btn btn-mint" id="btnPlayNewMap">PLAY NEW MAP</button>
+                <button type="button" class="btn btn-primary" id="btnShowFormula">FORMULA &amp; MATH</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen" id="screenFormula" aria-labelledby="formulaHeading">
+            <div class="center">
+              <div class="eyebrow">The Mathematical Secret</div>
+              <h2 class="hero-title" id="formulaHeading" style="font-size: 1.65rem; margin-bottom: 4px;">Behind Route Rush</h2>
+              <p class="lead">Here is the exact mathematics and computer science that powers the Travelling Salesman Problem (TSP).</p>
+
+              <div class="formula-card">
+                <h3>1. Euclidean Distance Formula</h3>
+                <div class="math-display">d(A, B) = &radic;((x<sub>2</sub> &minus; x<sub>1</sub>)<sup>2</sup> + (y<sub>2</sub> &minus; y<sub>1</sub>)<sup>2</sup>)</div>
+                <p>The straight-line distance between any two cities on the 2D coordinate grid is computed using the Pythagorean theorem, rounded to 1 decimal place consistently for both your route and the algorithm.</p>
+              </div>
+
+              <div class="formula-card">
+                <h3>2. Total Closed Tour Length</h3>
+                <div class="math-display">L = &sum;<sub>i=1</sub><sup>n&minus;1</sup> d(C<sub>i</sub>, C<sub>i+1</sub>) + d(C<sub>n</sub>, C<sub>1</sub>)</div>
+                <p>A valid tour sums the distance of all consecutive steps between cities plus the final closing edge back to the starting city <strong>C<sub>1</sub></strong>.</p>
+              </div>
+
+              <div class="formula-card">
+                <h3>3. Combinatorial Explosion</h3>
+                <div class="math-display">Unique Undirected Tours = (n &minus; 1)! / 2</div>
+                <p>Every extra city multiplies the possibilities drastically! For 10 cities there are 181,440 unique loops—far too many to check by hand.</p>
+              </div>
+
+              <div class="formula-card">
+                <h3>4. Efficiency Score Formula</h3>
+                <div class="math-display">Efficiency (%) = (L<sub>optimal</sub> / L<sub>player</sub>) &times; 100</div>
+                <p>A score of <strong>100%</strong> means you matched the mathematically shortest possible loop on this map.</p>
+              </div>
+
+              <div class="formula-card">
+                <h3>5. Held-Karp Dynamic Programming</h3>
+                <p>TSP is a classic <strong>NP-hard</strong> optimization problem. Held-Karp breaks subsets of cities into bitmasks to guarantee the exact shortest closed tour in milliseconds.</p>
+              </div>
+
+              <div class="btn-stack">
+                <button type="button" class="btn btn-primary" id="btnBackToResults">BACK TO RESULTS</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="bottom-strip">
+          <span>Nº 06</span>
+          <span>PATH OPTIMIZATION</span>
+        </div>
+      </div>
+
+      <footer class="cart-footer" aria-hidden="true">
+        <span class="screw"></span>
+        <div class="speaker-slits">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <span class="screw"></span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="solving-overlay" id="solvingOverlay" aria-live="polite">
+    <div class="solving-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <h3 style="margin: 0 0 6px; font-size: 1.05rem;">Algorithm Solving...</h3>
+      <p style="margin: 0; font-size: 0.82rem; color: var(--cream-soft); font-weight: 700;">
+        Evaluating 181,440 possible loops with Held-Karp DP
+      </p>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    /* =====================================================================
+     * AUDIO HELPER (window.NumeriaSound)
+     * =================================================================== */
+    const sfx = {
+      play(fnName) {
+        const snd = window.NumeriaSound;
+        if (!snd || typeof snd[fnName] !== "function") return;
+        if (typeof snd.unlock === "function" && snd.isUnlocked && !snd.isUnlocked()) {
+          snd.unlock().then(() => {
+            try { snd[fnName](); } catch (_) {}
+          });
+          return;
+        }
+        try { snd[fnName](); } catch (_) {}
+      }
+    };
+
+    const LABELS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"];
+    let N = 10;
+    const SVG_W = 600;
+    const SVG_H = 450;
+    const PAD_X = 48;
+    const PAD_Y = 44;
+
+    const state = {
+      cities: [],
+      distMatrix: [],
+      playerRoute: [],
+      optimalRoute: [],
+      optimalDist: 0,
+      playerDist: 0,
+      compareMode: "both",
+      hoveredCity: null,
+      lastScreenBeforeFormula: "welcome"
+    };
+
+    const screens = {
+      welcome: document.getElementById("screenWelcome"),
+      game: document.getElementById("screenGame"),
+      result: document.getElementById("screenResult"),
+      formula: document.getElementById("screenFormula")
+    };
+
+    const els = {
+      btnHomeBrand: document.getElementById("btnHomeBrand"),
+      btnTopFormula: document.getElementById("btnTopFormula"),
+      btnStartChallenge: document.getElementById("btnStartChallenge"),
+      hudCities: document.getElementById("hudCities"),
+      hudDistance: document.getElementById("hudDistance"),
+      statusPrompt: document.getElementById("statusPrompt"),
+      gameSvg: document.getElementById("gameSvg"),
+      routeStrip: document.getElementById("routeStrip"),
+      btnUndo: document.getElementById("btnUndo"),
+      btnResetRoute: document.getElementById("btnResetRoute"),
+      btnNewMap: document.getElementById("btnNewMap"),
+      solvingOverlay: document.getElementById("solvingOverlay"),
+      verdictBanner: document.getElementById("verdictBanner"),
+      compareSvg: document.getElementById("compareSvg"),
+      resPlayerDist: document.getElementById("resPlayerDist"),
+      resPlayerSeq: document.getElementById("resPlayerSeq"),
+      resOptDist: document.getElementById("resOptDist"),
+      resOptSeq: document.getElementById("resOptSeq"),
+      resEfficiency: document.getElementById("resEfficiency"),
+      effFill: document.getElementById("effFill"),
+      togPlayer: document.getElementById("togPlayer"),
+      togOptimal: document.getElementById("togOptimal"),
+      togBoth: document.getElementById("togBoth"),
+      btnRetrySame: document.getElementById("btnRetrySame"),
+      btnPlayNewMap: document.getElementById("btnPlayNewMap"),
+      btnShowFormula: document.getElementById("btnShowFormula"),
+      btnBackToResults: document.getElementById("btnBackToResults")
+    };
+
+    function factorialToursText(n) {
+      let f = 1;
+      for (let i = 2; i < n; i++) f *= i;
+      return Math.round(f / 2).toLocaleString();
+    }
+
+    function saveBestScore(eff) {
+      try {
+        const prev = parseFloat(localStorage.getItem("routerush_best_eff") || "0");
+        if (eff > prev) {
+          localStorage.setItem("routerush_best_eff", eff.toFixed(1));
+        }
+      } catch (e) {}
+    }
+
+    function showScreen(name) {
+      Object.values(screens).forEach(s => s.classList.remove("active"));
+      screens[name].classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function round1(val) {
+      return Math.round(val * 10) / 10;
+    }
+
+    function drawStarGuide(svg) {}
+
+    function generateCities() {
+      const cities = [];
+      const minDist = N <= 6 ? 115 : (N <= 8 ? 95 : (N <= 10 ? 80 : 68));
+      const maxAttempts = 800;
+
+      for (let i = 0; i < N; i++) {
+        let placed = false;
+        for (let attempt = 0; attempt < maxAttempts; attempt++) {
+          const x = Math.round(PAD_X + Math.random() * (SVG_W - 2 * PAD_X));
+          const y = Math.round(PAD_Y + Math.random() * (SVG_H - 2 * PAD_Y));
+          const tooClose = cities.some(c => Math.hypot(c.x - x, c.y - y) < minDist);
+          if (!tooClose) {
+            cities.push({ label: LABELS[i], x, y });
+            placed = true;
+            break;
+          }
+        }
+        if (!placed) {
+          const x = Math.round(PAD_X + Math.random() * (SVG_W - 2 * PAD_X));
+          const y = Math.round(PAD_Y + Math.random() * (SVG_H - 2 * PAD_Y));
+          cities.push({ label: LABELS[i], x, y });
+        }
+      }
+
+      state.cities = cities;
+      buildDistanceMatrix();
+    }
+
+    function buildDistanceMatrix() {
+      const m = Array.from({ length: N }, () => new Array(N).fill(0));
+      for (let i = 0; i < N; i++) {
+        for (let j = i + 1; j < N; j++) {
+          const dx = state.cities[j].x - state.cities[i].x;
+          const dy = state.cities[j].y - state.cities[i].y;
+          const d = round1(Math.sqrt(dx * dx + dy * dy));
+          m[i][j] = d;
+          m[j][i] = d;
+        }
+      }
+      state.distMatrix = m;
+    }
+
+    function computeRouteDistance(route) {
+      let total = 0;
+      for (let i = 0; i < route.length - 1; i++) {
+        total = round1(total + state.distMatrix[route[i]][route[i + 1]]);
+      }
+      return total;
+    }
+
+    function solveTSPExact(startCity) {
+      const size = 1 << N;
+      const INF = 1e12;
+      const dp = Array.from({ length: size }, () => new Float64Array(N).fill(INF));
+      const parent = Array.from({ length: size }, () => new Int16Array(N).fill(-1));
+
+      const startMask = 1 << startCity;
+      dp[startMask][startCity] = 0;
+
+      for (let mask = 0; mask < size; mask++) {
+        if ((mask & startMask) === 0) continue;
+        for (let u = 0; u < N; u++) {
+          if ((mask & (1 << u)) === 0) continue;
+          const curCost = dp[mask][u];
+          if (curCost >= INF) continue;
+
+          for (let v = 0; v < N; v++) {
+            if (mask & (1 << v)) continue;
+            const nextMask = mask | (1 << v);
+            const nextCost = round1(curCost + state.distMatrix[u][v]);
+            if (nextCost < dp[nextMask][v]) {
+              dp[nextMask][v] = nextCost;
+              parent[nextMask][v] = u;
+            }
+          }
+        }
+      }
+
+      const fullMask = size - 1;
+      let bestCost = INF;
+      let lastCity = -1;
+
+      for (let u = 0; u < N; u++) {
+        if (u === startCity) continue;
+        const tourCost = round1(dp[fullMask][u] + state.distMatrix[u][startCity]);
+        if (tourCost < bestCost) {
+          bestCost = tourCost;
+          lastCity = u;
+        }
+      }
+
+      const rev = [];
+      let curMask = fullMask;
+      let cur = lastCity;
+      while (cur !== -1) {
+        rev.push(cur);
+        const p = parent[curMask][cur];
+        curMask ^= (1 << cur);
+        cur = p;
+      }
+      rev.reverse();
+      rev.push(startCity);
+
+      return { route: rev, distance: computeRouteDistance(rev) };
+    }
+
+    function svgEl(tag, attrs) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [k, v] of Object.entries(attrs || {})) {
+        el.setAttribute(k, String(v));
+      }
+      return el;
+    }
+
+    function drawGrid(svg) {
+      svg.innerHTML = "";
+      const defs = svgEl("defs");
+      const pat = svgEl("pattern", {
+        id: svg.id + "_grid",
+        width: 40,
+        height: 40,
+        patternUnits: "userSpaceOnUse"
+      });
+      pat.appendChild(svgEl("path", {
+        d: "M 40 0 L 0 0 0 40",
+        fill: "none",
+        stroke: "#EAE2D3",
+        "stroke-width": 1
+      }));
+      defs.appendChild(pat);
+      svg.appendChild(defs);
+      svg.appendChild(svgEl("rect", {
+        width: SVG_W,
+        height: SVG_H,
+        fill: "url(#" + svg.id + "_grid)"
+      }));
+    }
+
+    function drawEdgeWithLabel(svg, i, j, stroke, strokeWidth, dash, showLabel, labelBg, textColor, opacity) {
+      const a = state.cities[i];
+      const b = state.cities[j];
+      const attrs = {
+        x1: a.x, y1: a.y, x2: b.x, y2: b.y,
+        stroke: stroke,
+        "stroke-width": strokeWidth,
+        "stroke-linecap": "round"
+      };
+      if (dash) {
+        attrs["stroke-dasharray"] = dash;
+        attrs["class"] = "moving-path";
+      }
+      if (opacity !== undefined) attrs["stroke-opacity"] = opacity;
+      svg.appendChild(svgEl("line", attrs));
+
+      if (showLabel) {
+        const mx = (a.x + b.x) / 2;
+        const my = (a.y + b.y) / 2;
+        const dText = state.distMatrix[i][j].toFixed(1);
+        const rectAttrs = {
+          x: mx - 19, y: my - 9.5, width: 38, height: 18, rx: 6,
+          fill: labelBg || "#FAF5EB",
+          stroke: stroke,
+          "stroke-width": 1.2
+        };
+        if (opacity !== undefined) rectAttrs["fill-opacity"] = 0.94;
+        svg.appendChild(svgEl("rect", rectAttrs));
+        const txt = svgEl("text", {
+          x: mx, y: my + 3,
+          "text-anchor": "middle",
+          "font-size": 10,
+          "font-weight": 800,
+          fill: textColor || "#261C14"
+        });
+        txt.textContent = dText;
+        svg.appendChild(txt);
+      }
+    }
+
+    function renderGameMap() {
+      const svg = els.gameSvg;
+      drawGrid(svg);
+
+      const route = state.playerRoute;
+      const isClosed = route.length === N + 1;
+      const readyToClose = route.length === N && !isClosed;
+      const startIdx = route.length > 0 ? route[0] : -1;
+      const visitedSet = new Set(route);
+      drawStarGuide(svg);
+
+      for (let i = 0; i < route.length - 1; i++) {
+        drawEdgeWithLabel(svg, route[i], route[i + 1], "#7A4B16", 3.5, null, true, "#FAF5EB", "#261C14", 1);
+      }
+
+      const hoverLayer = svgEl("g", { id: "hoverPreviewLayer" });
+      svg.appendChild(hoverLayer);
+
+      state.cities.forEach((city, idx) => {
+        const isStart = idx === startIdx;
+        const isVisited = visitedSet.has(idx);
+        const isLast = route.length > 0 && route[route.length - 1] === idx && !isClosed;
+
+        const g = svgEl("g", { class: "city-node", "data-idx": idx });
+
+        if (readyToClose && isStart) {
+          g.appendChild(svgEl("circle", {
+            cx: city.x, cy: city.y, r: 22,
+            fill: "none", stroke: "#C98F00", "stroke-width": 4,
+            class: "city-pulse"
+          }));
+        }
+
+        g.appendChild(svgEl("circle", {
+          cx: city.x, cy: city.y, r: 28,
+          fill: "transparent"
+        }));
+
+        let fill = "#FFFFFF";
+        let stroke = "#8C5A24";
+        let textFill = "#261C14";
+        let sw = 3;
+
+        if (isStart) {
+          fill = "#FFD45C";
+          stroke = "#261C14";
+          textFill = "#261C14";
+          sw = 3.2;
+        } else if (isLast) {
+          fill = "#594230";
+          stroke = "#161616";
+          textFill = "#FAF3EC";
+          sw = 2.8;
+        } else if (isVisited) {
+          fill = "#EED4A6";
+          stroke = "#594230";
+          textFill = "#261C14";
+          sw = 2.8;
+        }
+
+        g.appendChild(svgEl("circle", {
+          cx: city.x, cy: city.y, r: 19,
+          fill: fill, stroke: stroke, "stroke-width": sw,
+          class: "city-circle"
+        }));
+
+        const label = svgEl("text", {
+          x: city.x, y: city.y + 5.5,
+          "text-anchor": "middle",
+          "font-size": 14,
+          "font-weight": 900,
+          fill: textFill,
+          "pointer-events": "none"
+        });
+        label.textContent = city.label;
+        g.appendChild(label);
+
+        g.addEventListener("pointerenter", (e) => {
+          if (e.pointerType === "mouse") {
+            state.hoveredCity = idx;
+            renderHoverPreview();
+          }
+        });
+        g.addEventListener("pointerleave", (e) => {
+          if (e.pointerType === "mouse" && state.hoveredCity === idx) {
+            state.hoveredCity = null;
+            renderHoverPreview();
+          }
+        });
+        g.addEventListener("pointerdown", (e) => {
+          if (e.pointerType !== "mouse") {
+            state.hoveredCity = idx;
+            renderHoverPreview();
+          }
+        });
+        g.addEventListener("click", () => handleCityTap(idx));
+        svg.appendChild(g);
+      });
+
+      const uniqueVisited = Math.min(route.length, N);
+      const curDist = computeRouteDistance(route);
+      els.hudCities.textContent = uniqueVisited + " / " + N;
+      els.hudDistance.textContent = curDist.toFixed(1) + " km";
+      els.btnUndo.disabled = route.length === 0;
+      els.btnResetRoute.disabled = route.length === 0;
+
+      renderHoverPreview();
+
+      if (route.length === 0) {
+        els.statusPrompt.textContent = "Hover or touch any city A–" + LABELS[N - 1] + " to preview distances, tap to start";
+        els.statusPrompt.classList.remove("ready-close");
+        els.routeStrip.textContent = "Route: (none yet)";
+      } else {
+        els.routeStrip.textContent = "Route: " + route.map(i => state.cities[i].label).join(" → ");
+        if (readyToClose) {
+          els.statusPrompt.textContent = "Tap starting city [" + state.cities[startIdx].label + "] to close the loop!";
+          els.statusPrompt.classList.add("ready-close");
+        } else {
+          els.statusPrompt.textContent = "Select next unvisited city (" + (N - route.length) + " remaining)";
+          els.statusPrompt.classList.remove("ready-close");
+        }
+      }
+    }
+
+    function renderHoverPreview() {
+      const layer = els.gameSvg.querySelector("#hoverPreviewLayer");
+      if (!layer) return;
+      layer.innerHTML = "";
+
+      const idx = state.hoveredCity;
+      if (idx === null || idx === undefined) return;
+
+      const route = state.playerRoute;
+      const isClosed = route.length === N + 1;
+      const readyToClose = route.length === N && !isClosed;
+      const startIdx = route.length > 0 ? route[0] : -1;
+      const visitedSet = new Set(route);
+
+      const targets = [];
+      if (route.length === 0) {
+        for (let j = 0; j < N; j++) if (j !== idx) targets.push(j);
+      } else if (readyToClose) {
+        if (idx !== startIdx) targets.push(startIdx);
+      } else {
+        for (let j = 0; j < N; j++) {
+          if (j === idx) continue;
+          if (!visitedSet.has(j) || j === startIdx) targets.push(j);
+        }
+      }
+
+      targets.forEach(j => {
+        const a = state.cities[idx];
+        const b = state.cities[j];
+        const isCloseEdge = readyToClose && (idx === startIdx || j === startIdx);
+        const stroke = isCloseEdge ? "#C98F00" : "#8C5A24";
+        layer.appendChild(svgEl("line", {
+          x1: a.x, y1: a.y, x2: b.x, y2: b.y,
+          stroke: stroke,
+          "stroke-width": 2.2,
+          "stroke-linecap": "round",
+          "stroke-dasharray": "6,5",
+          "stroke-opacity": 0.72,
+          class: "moving-path"
+        }));
+      });
+
+      const placedBoxes = [];
+      const pillW = 40;
+      const pillH = 18;
+      const cityRadius = 23;
+
+      function overlapsAnyBox(x, y) {
+        const left = x - pillW / 2 - 3;
+        const right = x + pillW / 2 + 3;
+        const top = y - pillH / 2 - 3;
+        const bottom = y + pillH / 2 + 3;
+        for (const box of placedBoxes) {
+          if (!(right < box.left || left > box.right || bottom < box.top || top > box.bottom)) {
+            return true;
+          }
+        }
+        for (const c of state.cities) {
+          if (Math.hypot(x - c.x, y - c.y) < cityRadius + 12) return true;
+        }
+        return false;
+      }
+
+      const candidates = [0.5, 0.36, 0.64, 0.26, 0.74, 0.19, 0.81];
+
+      targets.forEach(j => {
+        const a = state.cities[idx];
+        const b = state.cities[j];
+        const isCloseEdge = readyToClose && (idx === startIdx || j === startIdx);
+        const stroke = isCloseEdge ? "#C98F00" : "#8C5A24";
+        const labelBg = isCloseEdge ? "#FFF8E1" : "#F5E2BF";
+        const textColor = isCloseEdge ? "#7A5200" : "#261C14";
+
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len;
+        const ny = dx / len;
+
+        let chosenX = (a.x + b.x) / 2;
+        let chosenY = (a.y + b.y) / 2;
+        let found = false;
+
+        for (const t of candidates) {
+          const px = a.x + dx * t;
+          const py = a.y + dy * t;
+          for (const off of [0, 12, -12, 22, -22]) {
+            const cx = Math.max(26, Math.min(SVG_W - 26, px + nx * off));
+            const cy = Math.max(16, Math.min(SVG_H - 16, py + ny * off));
+            if (!overlapsAnyBox(cx, cy)) {
+              chosenX = cx;
+              chosenY = cy;
+              found = true;
+              break;
+            }
+          }
+          if (found) break;
+        }
+
+        placedBoxes.push({
+          left: chosenX - pillW / 2 - 3,
+          right: chosenX + pillW / 2 + 3,
+          top: chosenY - pillH / 2 - 3,
+          bottom: chosenY + pillH / 2 + 3
+        });
+
+        const pillGroup = svgEl("g", {});
+        pillGroup.appendChild(svgEl("rect", {
+          x: chosenX - pillW / 2,
+          y: chosenY - pillH / 2,
+          width: pillW,
+          height: pillH,
+          rx: 6,
+          fill: labelBg,
+          stroke: stroke,
+          "stroke-width": 1.3
+        }));
+        const txt = svgEl("text", {
+          x: chosenX,
+          y: chosenY + 3.5,
+          "text-anchor": "middle",
+          "font-size": 10,
+          "font-weight": 800,
+          fill: textColor
+        });
+        txt.textContent = state.distMatrix[idx][j].toFixed(1);
+        pillGroup.appendChild(txt);
+        layer.appendChild(pillGroup);
+      });
+    }
+
+    function handleCityTap(idx) {
+      const route = state.playerRoute;
+      if (route.length === N + 1) return;
+
+      if (route.length === 0) {
+        sfx.play("playStart");
+        route.push(idx);
+        renderGameMap();
+        return;
+      }
+
+      if (route.length < N) {
+        if (route.includes(idx)) {
+          sfx.play("error");
+          return;
+        }
+        sfx.play("key");
+        route.push(idx);
+        renderGameMap();
+        return;
+      }
+
+      if (route.length === N && idx === route[0]) {
+        sfx.play("success");
+        route.push(idx);
+        renderGameMap();
+        finishTour();
+      } else {
+        sfx.play("error");
+      }
+    }
+
+    function finishTour() {
+      els.solvingOverlay.classList.add("active");
+      const startCity = state.playerRoute[0];
+      state.playerDist = computeRouteDistance(state.playerRoute);
+
+      setTimeout(() => {
+        const opt = solveTSPExact(startCity);
+        state.optimalRoute = opt.route;
+        state.optimalDist = opt.distance;
+        state.compareMode = "both";
+        els.solvingOverlay.classList.remove("active");
+        showResultsScreen();
+      }, 650);
+    }
+
+    function renderCompareMap() {
+      const svg = els.compareSvg;
+      drawGrid(svg);
+
+      drawStarGuide(svg);
+      const mode = state.compareMode;
+      if (mode === "optimal" || mode === "both") {
+        for (let i = 0; i < state.optimalRoute.length - 1; i++) {
+          drawEdgeWithLabel(svg, state.optimalRoute[i], state.optimalRoute[i + 1], "#2A9D6E", 5.5, null, mode === "optimal", "#EAF8F2");
+        }
+      }
+      if (mode === "player" || mode === "both") {
+        for (let i = 0; i < state.playerRoute.length - 1; i++) {
+          drawEdgeWithLabel(
+            svg, state.playerRoute[i], state.playerRoute[i + 1],
+            "#D94B64", mode === "both" ? 3.5 : 4.5,
+            mode === "both" ? "7,6" : null,
+            mode === "player",
+            "#FFF0F2"
+          );
+        }
+      }
+
+      const startIdx = state.playerRoute[0];
+      state.cities.forEach((city, idx) => {
+        const isStart = idx === startIdx;
+        svg.appendChild(svgEl("circle", {
+          cx: city.x, cy: city.y, r: isStart ? 18 : 15,
+          fill: isStart ? "#FFD45C" : "#FFFFFF",
+          stroke: isStart ? "#261C14" : "#594230",
+          "stroke-width": isStart ? 3 : 2.4
+        }));
+        const txt = svgEl("text", {
+          x: city.x, y: city.y + 5,
+          "text-anchor": "middle",
+          "font-size": 12.5,
+          "font-weight": 900,
+          fill: "#261C14"
+        });
+        txt.textContent = city.label;
+        svg.appendChild(txt);
+      });
+    }
+
+    function setCompareToggle(mode) {
+      state.compareMode = mode;
+      [els.togPlayer, els.togOptimal, els.togBoth].forEach(b => {
+        b.classList.toggle("active", b.dataset.mode === mode);
+      });
+      renderCompareMap();
+    }
+
+    function showResultsScreen() {
+      const pDist = state.playerDist;
+      const oDist = state.optimalDist;
+      const diff = Math.max(0, round1(pDist - oDist));
+      const eff = pDist > 0 ? Math.min(100, round1((oDist / pDist) * 100)) : 100;
+
+      els.resPlayerDist.textContent = pDist.toFixed(1) + " km";
+      els.resPlayerSeq.textContent = state.playerRoute.map(i => state.cities[i].label).join(" → ");
+      els.resOptDist.textContent = oDist.toFixed(1) + " km";
+      els.resOptSeq.textContent = state.optimalRoute.map(i => state.cities[i].label).join(" → ");
+      els.resEfficiency.textContent = eff.toFixed(1) + "%";
+      saveBestScore(eff);
+
+      const banner = els.verdictBanner;
+      banner.className = "verdict-banner";
+      if (diff <= 0.1) {
+        banner.classList.add("win");
+        banner.textContent = "INCREDIBLE! YOU TIED THE OPTIMAL ALGORITHM!";
+        sfx.play("victory");
+      } else if (eff >= 95.0) {
+        banner.classList.add("close");
+        banner.textContent = "SO CLOSE! ALGORITHM WINS BY JUST " + diff.toFixed(1) + " KM (" + eff.toFixed(1) + "% EFFICIENCY)!";
+        sfx.play("success");
+      } else {
+        banner.classList.add("algo");
+        banner.textContent = "ALGORITHM WINS! THE SHORTEST PATH SAVED " + diff.toFixed(1) + " KM.";
+        sfx.play("click");
+      }
+
+      setCompareToggle("both");
+      showScreen("result");
+      setTimeout(() => {
+        els.effFill.style.width = eff + "%";
+      }, 80);
+    }
+
+    const CITY_POOL = [5, 6, 8, 10, 12];
+
+    function pickRandomCityCount() {
+      const options = CITY_POOL.filter(n => n !== N);
+      const chosen = options[Math.floor(Math.random() * options.length)];
+      N = chosen;
+      const overlayText = els.solvingOverlay.querySelector("p");
+      if (overlayText) {
+        overlayText.textContent = "Evaluating " + factorialToursText(N) + " possible loops with Held-Karp DP";
+      }
+    }
+
+    function startNewMap() {
+      pickRandomCityCount();
+      generateCities();
+      state.playerRoute = [];
+      state.hoveredCity = null;
+      renderGameMap();
+      showScreen("game");
+    }
+
+    function resetCurrentRoute() {
+      state.playerRoute = [];
+      state.hoveredCity = null;
+      renderGameMap();
+    }
+
+    if (els.btnHomeBrand) {
+      els.btnHomeBrand.addEventListener("click", () => {
+        sfx.play("playSlide");
+        showScreen("welcome");
+      });
+    }
+
+    els.btnTopFormula.addEventListener("click", () => {
+      sfx.play("click");
+      const active = Object.entries(screens).find(([, el]) => el.classList.contains("active"));
+      state.lastScreenBeforeFormula = active ? active[0] : "welcome";
+      showScreen("formula");
+    });
+
+    els.btnStartChallenge.addEventListener("click", () => {
+      sfx.play("launch");
+      startNewMap();
+    });
+
+    els.btnUndo.addEventListener("click", () => {
+      if (state.playerRoute.length > 0 && state.playerRoute.length <= N) {
+        sfx.play("delete");
+        state.playerRoute.pop();
+        renderGameMap();
+      }
+    });
+
+    els.btnResetRoute.addEventListener("click", () => {
+      sfx.play("delete");
+      resetCurrentRoute();
+    });
+
+    els.btnNewMap.addEventListener("click", () => {
+      sfx.play("playStart");
+      startNewMap();
+    });
+
+    els.togPlayer.addEventListener("click", () => {
+      sfx.play("tap");
+      setCompareToggle("player");
+    });
+
+    els.togOptimal.addEventListener("click", () => {
+      sfx.play("tap");
+      setCompareToggle("optimal");
+    });
+
+    els.togBoth.addEventListener("click", () => {
+      sfx.play("tap");
+      setCompareToggle("both");
+    });
+
+    els.btnRetrySame.addEventListener("click", () => {
+      sfx.play("playStart");
+      state.playerRoute = [];
+      state.hoveredCity = null;
+      renderGameMap();
+      showScreen("game");
+    });
+
+    els.btnPlayNewMap.addEventListener("click", () => {
+      sfx.play("launch");
+      startNewMap();
+    });
+
+    els.btnShowFormula.addEventListener("click", () => {
+      sfx.play("click");
+      state.lastScreenBeforeFormula = "result";
+      showScreen("formula");
+    });
+
+    els.btnBackToResults.addEventListener("click", () => {
+      sfx.play("playSlide");
+      showScreen(state.lastScreenBeforeFormula === "result" ? "result" : "welcome");
+    });
+
+    els.gameSvg.addEventListener("pointerdown", (e) => {
+      if (e.target === els.gameSvg || e.target.tagName === "rect") {
+        state.hoveredCity = null;
+        renderHoverPreview();
+      }
+    });
+
+    pickRandomCityCount();
+    generateCities();
+    renderGameMap();
+  })();
+  </script>
+</body>
+
+</html>
