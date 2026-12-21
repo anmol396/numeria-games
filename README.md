@@ -3,7 +3,7 @@
 A collection of 9 retro cartridge-style math and logic mini-games built for **National Mathematics Day 2026**. Designed to run smoothly on both laptops and mobile phones with tactile sound effects, QR quick-launch support, and a clean cartridge carousel hub.
 
 ## Live Demo
-- **Hub:** https://anmol396.github.io/numeria-games/
+- **Hub:** https://anmol396.github.io/numeria-games/ (or `https://anmol396.github.io/numeria-games/?v=9` to bypass browser cache)
 
 ## Featured Games (09 Cartridges)
 
