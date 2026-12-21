@@ -21,22 +21,22 @@
       --shell-bot: #262626;
       --shell-edge: #1B1B1B;
 
-      /* Unique SnapSymmetry Palette: Deep Pine / Teal Screen */
-      --screen-deep: #0F2322;
-      --screen-mid: #163836;
-      --screen-soft: #1F514D;
+      /* Unique SnapSymmetry Palette: Carbon Void Screen */
+      --screen-deep: #0B0B0C;
+      --screen-mid: #141416;
+      --screen-soft: #1F1D21;
 
-      /* Crisp Cream Text & Soft Mint-Teal Bottom Strip */
-      --cream: #F3FAF8;
-      --cream-soft: #CBE6E1;
-      --strip: #9EE8DC;
-      --strip-text: #0F2322;
+      /* Crisp Bone White Text & Safety Orange Bottom Strip */
+      --cream: #F7F6F2;
+      --cream-soft: #D6D3CD;
+      --strip: #FF5A1F;
+      --strip-text: #0B0B0C;
 
-      /* Tactile Accents */
-      --teal: #2DD4BF;
-      --coral: #FB923C;
-      --gold: #FACC15;
-      --rose: #FB7185;
+      /* Tactile Accents (No green/teal/indigo/blue/pink/brown) */
+      --teal: #FF5A1F;
+      --coral: #FF7A45;
+      --gold: #FFFFFF;
+      --rose: #E62E2D;
 
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -192,8 +192,8 @@
     }
 
     .bottom-strip {
-      background: linear-gradient(180deg, #BFF3EA 0%, var(--strip) 100%);
-      border-top: 2px solid #0F2322;
+      background: linear-gradient(180deg, #FF7D4D 0%, var(--strip) 100%);
+      border-top: 2px solid var(--screen-deep);
       color: var(--strip-text);
       padding: 10px 18px;
       display: flex;
@@ -272,7 +272,7 @@
       gap: 8px;
       padding-bottom: 12px;
       margin-bottom: 12px;
-      border-bottom: 1px solid rgba(158, 232, 220, 0.24);
+      border-bottom: 1px solid rgba(255, 90, 31, 0.28);
     }
 
     .brand {
@@ -294,7 +294,7 @@
       border-radius: 8px;
       background: var(--strip);
       color: var(--screen-deep);
-      border: 2px solid #0A1716;
+      border: 2px solid #050505;
       font-family: 'Rajdhani', sans-serif;
       font-weight: 900;
       font-size: 0.95rem;
@@ -329,8 +329,8 @@
       min-height: 36px;
       padding: 6px 12px;
       border-radius: 8px;
-      border: 1.5px solid rgba(158, 232, 220, 0.42);
-      background: rgba(8, 20, 19, 0.6);
+      border: 1.5px solid rgba(255, 90, 31, 0.45);
+      background: rgba(11, 11, 12, 0.72);
       color: var(--strip);
       font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
       font-size: 0.72rem;
@@ -378,14 +378,14 @@
 
     .eyebrow {
       display: inline-block;
-      font-family:'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
+      font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
       font-size: 0.7rem;
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--strip);
-      background: rgba(8, 20, 19, 0.6);
-      border: 1px solid rgba(158, 232, 220, 0.35);
+      background: rgba(11, 11, 12, 0.72);
+      border: 1px solid rgba(255, 90, 31, 0.4);
       padding: 4px 12px;
       border-radius: 99px;
       margin-bottom: 8px;
@@ -434,17 +434,17 @@
     }
 
     .btn-primary {
-      background: linear-gradient(180deg, #C7F7EE 0%, var(--strip) 100%);
+      background: linear-gradient(180deg, #FF8E63 0%, var(--strip) 100%);
       color: var(--screen-deep);
       border: 2px solid var(--screen-deep);
-      box-shadow: 0 4px 0 #091615;
+      box-shadow: 0 4px 0 #050505;
     }
 
     .btn-secondary {
-      background: rgba(8, 20, 19, 0.62);
+      background: rgba(11, 11, 12, 0.72);
       color: var(--cream);
-      border: 2px solid rgba(158, 232, 220, 0.42);
-      box-shadow: 0 4px 0 #091615;
+      border: 2px solid rgba(255, 90, 31, 0.45);
+      box-shadow: 0 4px 0 #050505;
     }
 
     /* HUD */
@@ -455,8 +455,8 @@
     }
 
     .hud-box {
-      background: rgba(8, 20, 19, 0.58);
-      border: 1px solid rgba(158, 232, 220, 0.3);
+      background: rgba(11, 11, 12, 0.72);
+      border: 1px solid rgba(255, 90, 31, 0.34);
       border-radius: 8px;
       padding: 8px 6px;
       text-align: center;
@@ -507,9 +507,9 @@
     .rule-tag {
       font-size: 0.74rem;
       font-weight: 800;
-      color: #FFD7BA;
-      background: rgba(249, 115, 22, 0.2);
-      border: 1px solid rgba(251, 146, 60, 0.5);
+      color: #FFE2D6;
+      background: rgba(255, 90, 31, 0.2);
+      border: 1px solid rgba(255, 122, 69, 0.5);
       padding: 4px 10px;
       border-radius: 99px;
     }
@@ -518,14 +518,15 @@
       font-size: 0.72rem;
       font-weight: 800;
       color: var(--strip);
-      background: rgba(45, 212, 191, 0.15);
-      border: 1px solid rgba(158, 232, 220, 0.4);
+      background: rgba(255, 90, 31, 0.14);
+      border: 1px solid rgba(255, 90, 31, 0.4);
       padding: 4px 10px;
       border-radius: 99px;
     }
+
     .rule-tag,
     .shift-pill {
-    display: none !important;
+      display: none !important;
     }
 
     .board-wrap {
@@ -538,11 +539,11 @@
     }
 
     .board-wrap.combo-flash {
-      box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.55);
+      box-shadow: 0 0 0 4px rgba(255, 90, 31, 0.6);
     }
 
     .board-wrap.wrong-flash {
-      box-shadow: 0 0 0 4px rgba(251, 113, 133, 0.5);
+      box-shadow: 0 0 0 4px rgba(230, 46, 45, 0.55);
     }
 
     .symmetry-grid {
@@ -550,8 +551,8 @@
       gap: 8px;
       width: 100%;
       padding: 10px;
-      background: rgba(8, 20, 19, 0.65);
-      border: 2px solid rgba(158, 232, 220, 0.35);
+      background: rgba(11, 11, 12, 0.78);
+      border: 2px solid rgba(255, 90, 31, 0.38);
       border-radius: 12px;
       position: relative;
     }
@@ -586,7 +587,7 @@
       bottom: 6px;
       left: 50%;
       transform: translateX(-50%);
-      border-left: 2.5px dashed rgba(45, 212, 191, 0.85);
+      border-left: 2.5px dashed rgba(255, 90, 31, 0.9);
     }
 
     .axis-h {
@@ -594,7 +595,7 @@
       right: 6px;
       top: 50%;
       transform: translateY(-50%);
-      border-top: 2.5px dashed rgba(45, 212, 191, 0.85);
+      border-top: 2.5px dashed rgba(255, 90, 31, 0.9);
     }
 
     .axis-dot {
@@ -606,21 +607,21 @@
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%);
-      box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.25);
+      box-shadow: 0 0 0 4px rgba(255, 90, 31, 0.28);
     }
 
     .sym-cell {
       aspect-ratio: 1 / 1;
       border-radius: 10px;
-      background: #F6FBF9;
-      border: 1.5px solid #CBE6E1;
+      background: #FFFFFF;
+      border: 1.5px solid #D6D3CD;
       display: grid;
       place-items: center;
       position: relative;
       overflow: hidden;
       transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
       font-weight: 900;
-      color: #1E293B;
+      color: #0B0B0C;
     }
 
     .sym-cell svg {
@@ -630,15 +631,15 @@
     }
 
     .sym-cell.missing {
-      background: rgba(249, 115, 22, 0.2);
+      background: rgba(255, 90, 31, 0.18);
       border: 2.5px dashed var(--coral);
-      color: #FFD7BA;
+      color: #FFE2D6;
       font-size: 1.65rem;
       font-weight: 900;
     }
 
     .sym-cell.filled-correct {
-      background: #E6F7F5;
+      background: #FFF1EB;
       border: 2.5px solid var(--teal);
       animation: popIn 0.35s ease;
     }
@@ -689,8 +690,8 @@
     .opt-btn {
       aspect-ratio: 1 / 1;
       border-radius: 12px;
-      background: #F6FBF9;
-      border: 2px solid #CBE6E1;
+      background: #FFFFFF;
+      border: 2px solid #D6D3CD;
       padding: 7px;
       cursor: pointer;
       display: grid;
@@ -709,12 +710,12 @@
     }
 
     .opt-btn.correct {
-      background: #CCFBF1;
+      background: #FFE2D6;
       border-color: var(--teal);
     }
 
     .opt-btn.wrong {
-      background: #FFE4E6;
+      background: #FEE2E2;
       border-color: var(--rose);
       animation: shake 0.35s ease;
       opacity: 0.72;
@@ -748,7 +749,7 @@
       font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
       font-size: 0.62rem;
       font-weight: 800;
-      color: #475569;
+      color: #52525B;
     }
 
     .board-actions {
@@ -760,15 +761,15 @@
 
     .stats-row {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr;
       gap: 10px;
       max-width: 320px;
       margin: 12px auto 18px;
     }
-    
+
     .stat-pill {
-      background: rgba(8, 20, 19, 0.58);
-      border: 1px solid rgba(158, 232, 220, 0.32);
+      background: rgba(11, 11, 12, 0.72);
+      border: 1px solid rgba(255, 90, 31, 0.38);
       border-radius: 10px;
       padding: 12px 8px;
       font-family: 'Rajdhani', sans-serif, SFMono-Regular, Menlo, monospace;
@@ -860,7 +861,7 @@
       <div class="label-frame">
         <div class="cart-stage">
           <div class="top-bar">
-          <button type="button" class="  brand" id="btnHome">
+            <button type="button" class="  brand" id="btnHome">
             </button>
             <div class="top-actions">
               <button type="button" class="pill-btn" id="btnPauseTop" style="display:none;">PAUSE</button>
@@ -930,13 +931,12 @@
           <!-- GAME OVER SCREEN -->
           <section class="screen" id="screenOver">
             <div class="center" style="margin: auto 0;">
-              <div class="eyebrow" style="border-color:rgba(251,146,60,0.5); color:#FFD7BA;">Round Complete</div>
+              <div class="eyebrow" style="border-color:rgba(255,90,31,0.55); color:#FFE2D6;">Round Complete</div>
               <h2 class="title" id="overTitle">TIME'S UP!</h2>
-              <p class="lead" id="overSub">Sharp eye for patterns! Try beating your best score.</p>
+              <p class="lead" id="overSub">Sharp eye for patterns!</p>
 
               <div class="stats-row">
                 <div class="stat-pill"><strong id="statScore">0</strong><span>Score</span></div>
-                <div class="stat-pill"><strong id="statBest">0</strong><span>Best</span></div>
               </div>
 
               <div class="btn-row">
@@ -947,7 +947,7 @@
           </section>
         </div>
 
-        <!-- Soft Mint-Teal Bottom Cartridge Strip -->
+        <!-- Safety Orange Bottom Cartridge Strip -->
         <div class="bottom-strip">
           <span>Nº 07</span>
           <span>GEOMETRY &amp; REFLECTION</span>
@@ -972,8 +972,7 @@
     (function () {
       "use strict";
 
-      const BEST_KEY = "numeria_snapsymmetry_best_v2";
-      const COLORS = ["#0D9488", "#F97316", "#EAB308", "#0284C7", "#E11D48", "#8B5CF6"];
+      const COLORS = ["#FF5A1F", "#18181B", "#DC2626", "#52525B", "#A16207", "#EA580C"];
       const ROUND_TIME = 15;
       const SHIFT_INTERVAL = 10;
 
@@ -981,7 +980,6 @@
         liveShift: true,
         showAxis: true,
         score: 0,
-        best: Number(localStorage.getItem(BEST_KEY) || 0),
         streak: 0,
         level: 1,
         timeLeft: ROUND_TIME,
@@ -1014,7 +1012,6 @@
         optionsGrid: document.getElementById("optionsGrid"),
         overTitle: document.getElementById("overTitle"),
         statScore: document.getElementById("statScore"),
-        statBest: document.getElementById("statBest"),
         toast: document.getElementById("toast")
       };
 
@@ -1082,7 +1079,7 @@
         const shapeKeys = ["half", "lshape", "arrow", "petal"];
         const c1 = COLORS[Math.floor(Math.random() * COLORS.length)];
         let c2 = COLORS[Math.floor(Math.random() * COLORS.length)];
-        if (c2 === c1) c2 = "#FBBF24";
+        if (c2 === c1) c2 = "#FF5A1F";
         return {
           kind: "shape",
           shape: shapeKeys[Math.floor(Math.random() * shapeKeys.length)],
@@ -1301,10 +1298,6 @@
           state.streak += 1;
           state.score += 10 + state.streak * 2;
           state.level = Math.floor(state.score / 50) + 1;
-          if (state.score > state.best) {
-            state.best = state.score;
-            localStorage.setItem(BEST_KEY, String(state.best));
-          }
           els.feedbackStrip.classList.remove("error");
           els.feedbackStrip.textContent = `Snap! +${10 + state.streak * 2} pts`;
           updateHud();
@@ -1381,7 +1374,6 @@
         stopTimer();
         els.overTitle.textContent = title;
         els.statScore.textContent = String(state.score);
-        els.statBest.textContent = String(state.best);
         showScreen("over");
       }
 
