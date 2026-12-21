@@ -1141,3 +1141,158 @@ dialog#panel .close {
   color: #131616 !important;
   font-weight: 900 !important;
 }
+
+/* =========================================
+   Q.E.D CREW — MOBILE OVERFLOW FIX
+   ========================================= */
+
+@media (max-width: 720px) {
+
+  /* Prevent horizontal scrolling */
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  #welcome {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  /* HEADER FIX */
+  .splash-top {
+    left: 4%;
+    right: 4%;
+    width: auto;
+    gap: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .splash-event {
+    width: auto;
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: clamp(0.52rem, 2.2vw, 0.75rem);
+    letter-spacing: 0.02em;
+    overflow-wrap: break-word;
+  }
+
+  #splashSoundBtn {
+    flex-shrink: 1;
+    min-width: 0;
+    max-width: 42%;
+    padding: 7px 8px;
+    font-size: clamp(0.62rem, 2.3vw, 0.8rem);
+    white-space: nowrap;
+  }
+
+  /* CARTRIDGE FIX */
+  .sky-cart {
+    width: clamp(100px, 29vw, 150px);
+    max-width: 40%;
+    box-sizing: border-box;
+  }
+
+  .sky-cart.c1 {
+    left: 7%;
+    right: auto;
+  }
+
+  .sky-cart.c2 {
+    right: 7%;
+    left: auto;
+  }
+
+  .sky-cart.c3 {
+    left: 7%;
+    right: auto;
+  }
+
+  .sky-cart.c4 {
+    right: 7%;
+    left: auto;
+  }
+
+  /* CENTER LOGO */
+  .splash-center {
+    width: 88%;
+    max-width: 100%;
+  }
+
+  .splash-title {
+    max-width: 100%;
+    font-size: clamp(3rem, 15vw, 6rem);
+  }
+
+  .orange-rule {
+    max-width: 88%;
+  }
+
+  #startBtn {
+    width: min(85%, 410px);
+    max-width: 100%;
+  }
+
+  /* FOOTER FIX */
+  .splash-foot {
+    left: 5%;
+    right: 5%;
+    width: auto;
+    max-width: 90%;
+    gap: 6px;
+    white-space: normal;
+    font-size: clamp(0.5rem, 2vw, 0.7rem);
+    letter-spacing: 0.02em;
+  }
+
+  .splash-foot span {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .splash-foot span:last-child {
+    text-align: right;
+  }
+}
+
+/* EXTRA SMALL PHONES */
+@media (max-width: 380px) {
+
+  .splash-top {
+    left: 3%;
+    right: 3%;
+  }
+
+  .splash-event {
+    font-size: 0.52rem;
+  }
+
+  #splashSoundBtn {
+    padding: 6px;
+    font-size: 0.62rem;
+  }
+
+  .sky-cart {
+    width: 28vw;
+  }
+
+  .sky-cart.c1,
+  .sky-cart.c3 {
+    left: 7%;
+  }
+
+  .sky-cart.c2,
+  .sky-cart.c4 {
+    right: 7%;
+  }
+
+  .splash-foot {
+    font-size: 0.48rem;
+  }
+}
