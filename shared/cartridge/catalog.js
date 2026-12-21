@@ -5,7 +5,7 @@ window.NUMERIA_CATALOG = [
   { num: '04', cat: 'MEMORY', title: 'Memorix', desc: 'Sharpen your recall with pattern and number memory rounds.', file: 'memorix.html', accent: '#6E434E', art: 'π' },
   { num: '05', cat: 'NUMBERS', title: 'Numerge', desc: 'Combine and merge numbers strategically to reach higher totals.', file: 'numerge.html', accent: '#3A477A', art: '∑' },
   { num: '06', cat: 'PATHS', title: 'RouteRush', desc: 'Navigate randomized routes and optimize your path to the goal.', file: 'routerush.html', accent: '#594230', art: '∞' },
-  { num: '07', cat: 'GEOMETRY', title: 'Snap Symmetry', desc: 'Spot and complete balanced reflections across symmetry lines.', file: 'snap_symmetry.html', accent: '#FF5A1F', art: '◈' },
+  { num: '07', cat: 'GEOMETRY', title: 'Snap Symmetry', desc: 'Spot and complete balanced reflections across symmetry lines.', file: 'snap_symmetry.html', accent: '#F4C44E', art: '◈' },
   { num: '08', cat: 'SPATIAL', title: 'StickIt', desc: 'Arrange and fit pieces with precision to solve each board.', file: 'stickit.html', accent: '#2E5650', art: '❖' },
   { num: '09', cat: 'SHAPES', title: 'Tangram Takeover', desc: 'Rotate and place geometric tangram tiles to master every shape.', file: 'tangram_takeover.html', accent: ' #1B3B7A', art: '△' }
 ];
