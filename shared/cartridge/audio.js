@@ -290,6 +290,19 @@ window.NumeriaSound = (() => {
     victory: playVictory,
     hint: playHint
   };
+  // Compact mobile & zero-overflow layout on game pages
+  if (!document.getElementById('rack')) {
+    const addCompactCss = () => {
+      if (document.getElementById('rack') || document.getElementById('qedCompactCss')) return;
+      const st = document.createElement('style');
+      st.id = 'qedCompactCss';
+      st.textContent = `html,body{max-width:100%;overflow-x:hidden;}img,svg,canvas,.app-shell,.cartridge{max-width:100%;box-sizing:border-box;}@media(max-width:720px){body{padding-left:8px !important;padding-right:8px !important;}.hub-top-bar{padding:6px 8px !important;}.cartridge{padding:10px 12px 12px !important;}.screen-stage,.pink-stage{padding:14px 12px !important;min-height:0 !important;}}`;
+      document.head.appendChild(st);
+    };
+    if (document.head) addCompactCss();
+    else window.addEventListener('DOMContentLoaded', addCompactCss, { once: true });
+  }
+
   // Auto-play win/error feedback on game status/modal state changes
   if (!document.getElementById('rack') && typeof MutationObserver !== 'undefined') {
     const watchFeedback = () => {

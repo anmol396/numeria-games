@@ -2,6 +2,12 @@
   const GAMES = window.NUMERIA_CATALOG || [];
   const Sound = window.NumeriaSound;
   let activeIdx = 0;
+  try {
+    const savedIdx = Number(sessionStorage.getItem('qed_last_idx'));
+    if (Number.isInteger(savedIdx) && savedIdx >= 0 && savedIdx < GAMES.length) {
+      activeIdx = savedIdx;
+    }
+  } catch {}
 
   const rack = document.getElementById('rack');
   const numbersEl = document.getElementById('numbers');
@@ -19,6 +25,7 @@
   function launchGame(g) {
     if (isLaunching) return;
     isLaunching = true;
+    try { sessionStorage.setItem('qed_last_idx', String(activeIdx)); } catch {}
     setTimeout(() => { isLaunching = false; }, 1200);
     try { if (Sound && Sound.playInsert) Sound.playInsert(); } catch {}
     bootMiniCart.style.setProperty('--accent', g.accent);
