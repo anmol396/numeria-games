@@ -929,6 +929,23 @@
     (function () {
       "use strict";
 
+      /* =====================================================================
+       * AUDIO HELPER (window.NumeriaSound)
+       * =================================================================== */
+      const sfx = {
+        play(fnName) {
+          const snd = window.NumeriaSound;
+          if (!snd || typeof snd[fnName] !== "function") return;
+          if (typeof snd.unlock === "function" && snd.isUnlocked && !snd.isUnlocked()) {
+            snd.unlock().then(() => {
+              try { snd[fnName](); } catch (_) {}
+            });
+            return;
+          }
+          try { snd[fnName](); } catch (_) {}
+        }
+      };
+
       const COLORS = ["#7E22CE", "#A855F7", "#4C1D95", "#CA8A04", "#6B21A8", "#1E1B4B"];
       const ROUND_TIME = 15;
       const SHIFT_INTERVAL = 10;
@@ -1186,6 +1203,7 @@
         void els.symmetryGrid.offsetWidth;
         els.symmetryGrid.classList.add("shift-pulse");
 
+        sfx.play("playSlide");
         renderGridAndOptions();
         showToast("Pattern shifted! Keep your eye on the rule.");
       }
@@ -1253,13 +1271,17 @@
           }
           els.boardWrap.classList.add("combo-flash");
           state.streak += 1;
-          state.score += 10 + state.streak * 2;
+          const prevLevel = state.level;
+          const gained = 10 + state.streak * 2;
+          state.score += gained;
           state.level = Math.floor(state.score / 50) + 1;
+          sfx.play(state.level > prevLevel ? "levelUp" : "success");
           els.feedbackStrip.classList.remove("error");
-          els.feedbackStrip.textContent = `Snap! +${10 + state.streak * 2} pts`;
+          els.feedbackStrip.textContent = `Snap! +${gained} pts`;
           updateHud();
           setTimeout(loadNewPuzzle, 800);
         } else {
+          sfx.play("error");
           btnEl.classList.add("wrong");
           btnEl.disabled = true;
           state.streak = 0;
@@ -1329,6 +1351,7 @@
 
       function endGame(title) {
         stopTimer();
+        sfx.play(state.score > 0 ? "gameOver" : "error");
         els.overTitle.textContent = title;
         els.statScore.textContent = String(state.score);
         showScreen("over");
@@ -1336,20 +1359,32 @@
 
       document.getElementById("btnSkipPattern").addEventListener("click", () => {
         if (state.locked) return;
+        sfx.play("playStart");
         state.streak = 0;
         loadNewPuzzle();
         showToast("Loaded a new pattern");
       });
 
       document.getElementById("btnHome").addEventListener("click", () => {
+        sfx.play("playSlide");
         stopTimer();
         showScreen("welcome");
       });
-      document.getElementById("btnStart").addEventListener("click", startGame);
-      document.getElementById("btnPlayAgain").addEventListener("click", startGame);
-      document.getElementById("btnBackHome").addEventListener("click", () => showScreen("welcome"));
+      document.getElementById("btnStart").addEventListener("click", () => {
+        sfx.play("launch");
+        startGame();
+      });
+      document.getElementById("btnPlayAgain").addEventListener("click", () => {
+        sfx.play("launch");
+        startGame();
+      });
+      document.getElementById("btnBackHome").addEventListener("click", () => {
+        sfx.play("playSlide");
+        showScreen("welcome");
+      });
       els.btnPauseTop.addEventListener("click", () => {
         state.paused = !state.paused;
+        sfx.play("tap");
         els.btnPauseTop.textContent = state.paused ? "RESUME" : "PAUSE";
         showToast(state.paused ? "Paused" : "Resumed");
       });
