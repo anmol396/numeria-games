@@ -27,7 +27,7 @@
     segs.forEach((seg, i) => {
       setTimeout(() => seg.classList.add('on'), Math.round((i / 18) * 600));
     });
-    setTimeout(() => { window.location.href = g.file; }, 700);
+    setTimeout(() => { window.location.href = g.file; }, 650);
   }
   const panel = document.getElementById('panel');
   const panelTitle = document.getElementById('panelTitle');
