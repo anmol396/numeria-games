@@ -854,7 +854,7 @@
     }
   </style>
   <link rel="stylesheet" href="shared/cartridge/game-shell.css" />
-  <script defer src="shared/cartridge/audio.js"></script>
+  <script src="shared/cartridge/audio.js"></script>
   <script defer src="shared/cartridge/game-shell.js" data-num="01" data-cat="Logic &amp; Deduction"></script>
 </head>
 
@@ -1693,6 +1693,7 @@
 
         const entered = Number(state.codeBuffer);
         if (entered === ch.answer) {
+          Sound.success();
           clearTransitionTimer();
           state.isTransitioning = true;
           state.completedFlags[state.currentIdx] = true;
@@ -1715,6 +1716,7 @@
             }
           }, 1150);
         } else {
+          Sound.error();
           const card = document.getElementById('vaultChamberCard');
           card.classList.remove('shake');
           void card.offsetWidth;
@@ -1741,6 +1743,7 @@
       }
 
       function completeAllVaults() {
+        Sound.victory();
         clearTransitionTimer();
         const elapsedSec = Math.max(0.5, (performance.now() - state.startTimeMs) / 1000);
         saveBestTimeSec(elapsedSec);
@@ -1779,23 +1782,54 @@
       /* =====================================================================
        * 5. EVENT BINDINGS & KEYBOARD SUPPORT
        * =================================================================== */
-      document.getElementById('btnEnterVault').addEventListener('click', startNewVaultRun);
-      document.getElementById('btnPlayAgain').addEventListener('click', startNewVaultRun);
-      document.getElementById('btnRestartVault').addEventListener('click', startNewVaultRun);
-
-      document.getElementById('btnBackHome').addEventListener('click', () => {
-        clearTransitionTimer();
-        showScreen('intro');
+      document.getElementById('btnEnterVault')
+      .addEventListener('click', () => {
+        Sound.unlock();
+        Sound.playStart();
+        startNewVaultRun();
       });
+      document.getElementById('btnPlayAgain')
+        .addEventListener('click', () => {
+          Sound.playStart();
+          startNewVaultRun();
+        });
 
-      document.querySelectorAll('#keypadGrid .key-btn[data-digit]').forEach(btn => {
-        btn.addEventListener('click', () => appendDigit(btn.dataset.digit));
-      });
+      document.getElementById('btnRestartVault')
+        .addEventListener('click', () => {
+          Sound.playClick();
+          startNewVaultRun();
+        });
 
-      document.querySelector('#keypadGrid .key-btn[data-action="clear"]').addEventListener('click', clearCode);
-      document.querySelector('#keypadGrid .key-btn[data-action="delete"]').addEventListener('click', deleteDigit);
+      document.getElementById('btnBackHome')
+        .addEventListener('click', () => {
+          Sound.playClick();
+          clearTransitionTimer();
+          showScreen('intro');
+        });
+
+      const Sound = window.NumeriaSound || {
+        key: () => {},
+        delete: () => {},
+        hint: () => {},
+        success: () => {},
+        error: () => {},
+        victory: () => {},
+        playClick: () => {},
+        playStart: () => {},
+        unlock: () => {}
+      };
+      document.querySelectorAll('#keypadGrid .key-btn[data-digit]')
+        .forEach(btn => {
+          btn.addEventListener('click', () => {
+            Sound.key();
+            appendDigit(btn.dataset.digit);
+          });
+        });
+
+      document.querySelector('#keypadGrid .key-btn[data-action="clear"]').addEventListener('click', () => {Sound.delete();clearCode();});
+      document.querySelector('#keypadGrid .key-btn[data-action="delete"]').addEventListener('click', () => {Sound.delete();deleteDigit();});
       document.getElementById('btnSubmitCode').addEventListener('click', submitCode);
-      document.getElementById('btnHint').addEventListener('click', showNextHint);
+      document.getElementById('btnHint').addEventListener('click',() => {Sound.hint();showNextHint();});
 
       document.addEventListener('keydown', (e) => {
         if (!document.getElementById('screen-chamber').classList.contains('active')) return;
@@ -1818,4 +1852,3 @@
 </body>
 
 </html>
-```[cite: 41]
