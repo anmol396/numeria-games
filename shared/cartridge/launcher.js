@@ -15,8 +15,12 @@
   const bootTitle = document.getElementById('bootTitle');
   const bootBar = document.getElementById('bootBar');
 
-  function bootGame(g) {
-    Sound.playInsert();
+  let isLaunching = false;
+  function launchGame(g) {
+    if (isLaunching) return;
+    isLaunching = true;
+    setTimeout(() => { isLaunching = false; }, 1200);
+    try { if (Sound && Sound.playInsert) Sound.playInsert(); } catch {}
     bootMiniCart.style.setProperty('--accent', g.accent);
     bootMiniCart.innerHTML = `<div class="boot-mini-screen">${g.title}</div>`;
     bootMeta.textContent = `Q.E.D CREW / Nº ${g.num} · ${g.cat}`;
@@ -25,7 +29,7 @@
     bootOverlay.classList.add('active');
     const segs = bootBar.querySelectorAll('.boot-seg');
     segs.forEach((seg, i) => {
-      setTimeout(() => seg.classList.add('on'), Math.round((i / 18) * 600));
+      setTimeout(() => seg.classList.add('on'), Math.round((i / 18) * 580));
     });
     setTimeout(() => { window.location.href = g.file; }, 650);
   }
@@ -60,9 +64,11 @@
           <span class="cart-screw"></span>
         </div>
       `;
-      card.addEventListener('click', () => {
-        if (idx === activeIdx) { bootGame(g); }
-        else { Sound.playSlide(); activeIdx = idx; render(); }
+      card.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        activeIdx = idx;
+        launchGame(GAMES[idx]);
       });
       rack.appendChild(card);
       cards.push(card);
@@ -160,7 +166,7 @@
   });
   launchEl.addEventListener('click', (e) => {
     e.preventDefault();
-    bootGame(GAMES[activeIdx]);
+    launchGame(GAMES[activeIdx]);
   });
 
   const soundBtn = document.getElementById('soundBtn');
