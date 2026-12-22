@@ -836,9 +836,9 @@
       .pill-btn { font-size: 0.65rem; padding: 5px 8px; }
     }
   </style>
-  <link rel="stylesheet" href="shared/cartridge/game-shell.css" />
-  <script defer src="shared/cartridge/audio.js"></script>
-  <script defer src="shared/cartridge/game-shell.js" data-num="06" data-cat="Path Optimization"></script>
+  <link rel="stylesheet" href="shared/cartridge/game-shell.css?v=10" />
+  <script defer src="shared/cartridge/audio.js?v=10"></script>
+  <script defer src="shared/cartridge/game-shell.js?v=10" data-num="06" data-cat="Path Optimization"></script>
   <style>
     body { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: flex-start !important; }
     .hub-top-bar { width: 100%; max-width: 600px; display: flex; align-items: center; justify-content: flex-start; padding: 10px 4px 10px; box-sizing: border-box; flex-shrink: 0; }
@@ -847,7 +847,7 @@
 </head>
 
 <body>
-  <div class="hub-top-bar"><a class="back-hub" href="index.html#games">← All games</a></div>
+  <div class="hub-top-bar"><a class="back-hub" href="index.html?game=06#games">← All games</a></div>
 
   <div class="container">
     <div class="cartridge">
@@ -1159,6 +1159,11 @@
     function showScreen(name) {
       Object.values(screens).forEach(s => s.classList.remove("active"));
       screens[name].classList.add("active");
+      els.btnTopFormula.hidden = name === "formula";
+      if (name === "formula") {
+        const labels = { game: "BACK TO ROUTE", welcome: "BACK TO START", result: "BACK TO RESULTS" };
+        els.btnBackToResults.textContent = labels[state.lastScreenBeforeFormula] || labels.welcome;
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -1836,7 +1841,7 @@
 
     els.btnBackToResults.addEventListener("click", () => {
       sfx.play("playSlide");
-      showScreen(state.lastScreenBeforeFormula === "result" ? "result" : "welcome");
+      showScreen(state.lastScreenBeforeFormula);
     });
 
     els.gameSvg.addEventListener("pointerdown", (e) => {

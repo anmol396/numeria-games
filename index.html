@@ -6,10 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#e5e6e2" />
   <title>Q.E.D Crew · National Mathematics Day 2026</title>
-  <link rel="stylesheet" href="shared/cartridge/cartridge.css?v=9" />
-  <script defer src="shared/cartridge/catalog.js?v=9"></script>
-  <script defer src="shared/cartridge/audio.js?v=9"></script>
-  <script defer src="shared/cartridge/launcher.js?v=9"></script>
+  <link rel="stylesheet" href="shared/cartridge/cartridge.css?v=10" />
+  <script defer src="shared/cartridge/catalog.js?v=10"></script>
+  <script defer src="shared/cartridge/audio.js?v=10"></script>
+  <script defer src="shared/cartridge/launcher.js?v=10"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -92,7 +92,7 @@
       </div>
       <nav aria-label="Arena">
         <button type="button" class="nav-pill" id="allBtn">☰ Games</button>
-        <button type="button" class="nav-pill" id="qrBtn">⊞ QR</button>
+        <button type="button" class="nav-pill" id="qrBtn" aria-label="Arena QR code" title="Arena QR code">⊞ QR</button>
         <button type="button" class="nav-pill sound-on" id="soundBtn">🔊 Sound on</button>
       </nav>
     </div>
@@ -116,7 +116,7 @@
           <button type="button" class="key prev" id="prevBtn" data-sfx="custom" aria-label="Previous game">←</button>
           <button type="button" class="key next" id="nextBtn" data-sfx="custom" aria-label="Next game">→</button>
           <div class="numbers" id="numbers" role="group" aria-label="Game number"></div>
-          <div class="current-meta">
+          <div class="current-meta" aria-live="polite" aria-atomic="true">
             <div class="current-cat" id="currentCat">LOGIC</div>
             <div class="current" id="currentTitle">Code Breaker</div>
           </div>

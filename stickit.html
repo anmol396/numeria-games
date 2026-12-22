@@ -545,9 +545,9 @@
       .bottom-strip { padding: 8px 12px; font-size: 0.74rem; }
     }
   </style>
-  <link rel="stylesheet" href="shared/cartridge/game-shell.css" />
-  <script defer src="shared/cartridge/audio.js"></script>
-  <script defer src="shared/cartridge/game-shell.js" data-num="08" data-cat="Spatial Reasoning"></script>
+  <link rel="stylesheet" href="shared/cartridge/game-shell.css?v=10" />
+  <script defer src="shared/cartridge/audio.js?v=10"></script>
+  <script defer src="shared/cartridge/game-shell.js?v=10" data-num="08" data-cat="Spatial Reasoning"></script>
   <style>
     body { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: flex-start !important; }
     .hub-top-bar { width: 100%; max-width: 600px; display: flex; align-items: center; justify-content: flex-start; padding: 10px 4px 10px; box-sizing: border-box; flex-shrink: 0; }
@@ -556,7 +556,7 @@
 </head>
 
 <body>
-  <div class="hub-top-bar"><a class="back-hub" href="index.html#games">← All games</a></div>
+  <div class="hub-top-bar"><a class="back-hub" href="index.html?game=08#games">← All games</a></div>
 
   <main class="app-shell">
     <div class="cartridge">
@@ -806,7 +806,7 @@
         state.hintsUsed = 0;
         state.hintEdge = null;
         btnNext.disabled = true;
-        stripLeft.textContent = `Nº 0${idx + 1}`;
+        stripLeft.textContent = `LVL 0${idx + 1}`;
         updateHintButton();
         updateActiveDotStatus();
         updateHud();

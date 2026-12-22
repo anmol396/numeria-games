@@ -1,0 +1,201 @@
+/* The navigation row and the cartridge share ONE viewport.
+   Leave the document scrollable for hints, long results and text zoom. */
+html { padding: 0; }
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: max(4px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+           max(14px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+}
+body > .hub-top-bar { max-width: min(100%, 600px); padding: 0 0 6px; }
+:is([data-game="06"],[data-game="07"],[data-game="08"],[data-game="09"]) .hub-top-bar {
+  max-width: 780px;
+}
+body .back-hub { min-height: 44px; }
+body > .container { padding: 0; min-height: 0; }
+body > :is(.app-shell,.container), .cartridge, .label-frame, .screen { min-width: 0; }
+.cartridge .nameplate { color: #e9e5df; text-shadow: 0 1px 1px #111; }
+.cart-header .vent-lines { min-width: 0; }
+.cartridge :is(.bottom-strip,.blush-strip) { gap: 6px; flex-wrap: wrap; }
+:focus-visible { outline: 3px solid #ffbd54; outline-offset: 3px; }
+.back-hub:focus-visible { outline-color: #124bbc; }
+#btnTopFormula[hidden], .cart-stage:has(#screenFormula.active) > .top-bar,
+.cart-stage:has(#btnHome):has(#screenWelcome.active) > .top-bar { display: none; }
+
+/* Trim the decorative shell first. Keep the original colour and type system. */
+@media (max-width: 720px), (max-height: 940px) {
+  .cartridge { padding: 9px clamp(10px, 3vw, 24px) 10px; border-radius: 18px; }
+  .cartridge .side-grips { display: none; }
+  .cartridge .cart-header { gap: 8px; margin-bottom: 7px; }
+  .cartridge .nameplate { padding: 3px 12px; font-size: .88rem; line-height: 1.2; }
+  .label-frame > :is(.cart-stage,.pink-stage,.screen-stage) {
+    padding: 12px clamp(10px, 3vw, 18px);
+    min-height: 0;
+  }
+  .label-frame > :is(.bottom-strip,.blush-strip) { padding: 5px 9px; font-size: .75rem; }
+  .cartridge .cart-footer { padding-top: 7px; }
+  .cartridge .cart-footer :is(.speaker-slits,.speaker-slits span) { height: 12px; }
+  .cartridge :is(.top-bar,.game-header) { gap: 6px; margin-bottom: 7px; padding-bottom: 5px; }
+  .cartridge :is(.btn-sm,.pill-btn,.btn-restart) { min-height: 40px; }
+  .screen :is(.intro-title,.hero-title,.title-lg,.title) {
+    font-size: clamp(1.55rem, 8vw, 2.15rem); overflow-wrap: anywhere;
+  }
+  .screen :is(.hero-tagline,.intro-tagline,.game-subtitle,.lead,.intro-story,.mission-text) { margin-bottom: 9px; }
+  .screen .preview-board { width: 132px; height: 132px; padding: 5px; gap: 3px; margin-bottom: 8px; }
+  .screen .rules-list { margin-bottom: 9px; padding: 8px 8px 8px 24px; }
+  .screen .guide-grid { gap: 6px; margin-bottom: 10px; }
+  .screen .guide-item { padding: 7px 9px; gap: 8px; }
+  .screen .guide-item strong { margin-bottom: 1px; }
+}
+@media (max-height: 940px), (max-width: 480px) {
+  /* Drop only the plastic footer during play. Keep the coloured status strip. */
+  .cartridge:has(:is(#screen-chamber,#screen-game,#screenGame,#screen-input,#screen-question).active) .cart-footer { display:none; }
+  .cartridge:has(:is(#screen-chamber,#screen-game,#screenGame,#screen-input,#screen-question).active) .cart-header { display:none; }
+  .screen :is(.metrics-row,.hud,.hud-bar,.board-frame,.status-banner,.board-wrap,.status-bar,.map-card) { margin-bottom: 6px; }
+  .screen :is(.hud-box,.hud-chip,.metric-box) { padding-block: 4px; }
+  .screen .board-frame { max-width: clamp(220px, 100svh - 370px, 390px); }
+  #screenGame .map-card { max-width: clamp(255px, 133svh - 570px, 570px); margin-inline: auto; }
+  #screenGame .board-wrap:has(canvas) { max-width: clamp(215px, 100svh - 363px, 440px); margin-inline: auto; }
+  #screen-game .board-wrap { max-width: clamp(212px, 100svh - 422px, 410px); margin-inline: auto; }
+  .screen .game-layout { gap: 7px; }
+  .screen :is(.board-card,.side-card) { padding: 7px; gap: 6px; }
+  /* The vault keypad is always interactive. Sequence tiles are labels. */
+  #screen-chamber .mini-brand { font-size:.77rem; letter-spacing:.04em; }
+  #screen-chamber .locks-track { gap: 3px; margin-bottom: 6px; grid-template-columns: repeat(5,minmax(0,1fr)); }
+  #screen-chamber .lock-slot { padding: 4px 1px; overflow-wrap:anywhere; }
+  #vaultChamberCard { padding: 8px; }
+  #vaultChamberCard > *:not(:last-child) { margin-bottom: 6px; }
+  #vaultChamberCard .chamber-header-row { gap: 4px; }
+  #chamberTitle { font-size: 1rem; }
+  #puzzleDisplayBox { padding: 6px 4px; }
+  #puzzleDisplayBox .sequence-pills { gap: 4px; }
+  #puzzleDisplayBox .seq-item { min-width: 32px; padding: 0 4px; height: 36px; }
+  #vaultChamberCard .code-readout { padding-block: 2px; min-height: 40px; }
+  #keypadGrid { gap: 5px; }
+  #keypadGrid .key-btn { min-height: 44px; }
+  #vaultChamberCard .btn { padding-inline: 7px; }
+}
+@media (max-height: 700px) {
+  .cartridge { padding-block: 6px; }
+  .cartridge .cart-footer, .cartridge .cart-header { display: none; }
+  .label-frame > :is(.cart-stage,.pink-stage,.screen-stage) { padding-block: 8px; }
+  .screen :is(.vault-hero-stage,.math-hero,.hero-preview-box) { display: none; }
+  .screen .welcome-visual { padding: 6px; margin-bottom: 7px; }
+  .screen .welcome-visual .floating-ops { display: none; }
+  .screen .guide-item { padding-block: 4px; }
+  .screen .guide-item span { line-height: 1.18; }
+  .screen .game-subtitle { margin-bottom: 6px; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .screen :is(.welcome-visual,.preview-board,.welcome-digits) { display: none; }
+  .screen .guide-grid { grid-template-columns: 1fr 1fr; }
+  .screen :is(.intro-story,.instruction-box,.rules-list,.rules-box) { margin-block: 6px; padding-block: 5px; }
+}
+/* Keep the timer, play area and answers visible together. */
+@media (max-height: 1040px) {
+  .cartridge:has(#screenGame.active) :is(.cart-header,.cart-footer) { display:none; }
+  #screenGame #boardWrap { max-width: clamp(183px, 100svh - 503px, 360px); }
+  #screenGame #optionsGrid { max-width: 304px; margin-bottom: 6px; }
+  #screenGame:has(#optionsGrid) { gap: 6px; }
+  #screenGame :is(#timerBarWrap,.pattern-meta,.options-label) { margin-bottom: 4px; }
+}
+@media (max-height: 700px) {
+  .screen .preview-board { display: none; }
+  .screen .game-header .brand-mark { display:none; }
+  .screen .game-header .header-actions { width: 100%; justify-content: space-between; }
+  .screen :is(.target-hero-box,.round-progress-bar) { padding-block: 4px; margin-bottom: 5px; }
+  .screen .target-hero-box { display: flex; justify-content: center; align-items: center; gap: 10px; }
+}
+/* Avoid a tenth row of numbers pushing the answers off small screens. */
+@media (max-width: 520px), (max-height: 800px) {
+  #screen-question .number-grid-wrapper { padding: 6px; }
+  #number-grid { grid-template-columns: repeat(auto-fit,minmax(32px,1fr)); gap: 4px; }
+  #number-grid .num-cell { padding: 4px 1px; font-size: .95rem; }
+}
+@media (max-width: 380px) {
+  #puzzleDisplayBox .sequence-pills { gap: 3px; font-size: 1rem; }
+  #puzzleDisplayBox .seq-item { padding-inline: 1px; min-width: 30px; }
+  #chamberTitle { flex: 1 1 120px; }
+  #screen-chamber .lock-slot { line-height: 1.2; }
+}
+/* Short phone screens keep actual controls and the full puzzle in page flow. */
+@media (max-height: 700px) {
+  #screen-chamber .locks-track { display:none; }
+  #screen-chamber .top-bar { margin-bottom: 4px; padding-bottom: 0; }
+  #vaultChamberCard { padding: 5px; }
+  #vaultChamberCard > *:not(:last-child) { margin-bottom: 4px; }
+  #vaultChamberCard .chamber-header-row { line-height: 1.1; }
+  #vaultChamberCard .instruction-line { line-height: 1.15; }
+  #screen-chamber .code-readout { min-height: 32px; padding-block: 0; }
+  #screen-chamber #puzzleDisplayBox { padding-block: 3px; }
+  #screen-chamber #puzzleDisplayBox .seq-item { height: 30px; }
+  #screen-chamber #keypadGrid { gap: 4px; }
+  #screen-game .status-banner { padding: 4px 6px; margin-bottom: 4px; }
+  #screen-game .controls-row .btn { padding: 6px 4px; }
+  #screenGame:has(#optionsGrid) #boardWrap { max-width: 180px; }
+  #screenGame #feedbackStrip:empty { min-height: 0; margin: 0; }
+  #screenGame .hud-box { padding-block: 2px; }
+  #screen-input .keypad { gap: 5px; margin-bottom: 6px; }
+  #screen-input .key-btn { min-height: 44px; }
+  #screen-input .slots-box { margin-bottom: 6px; padding-block: 5px; }
+  #screen-question .num-cell { padding-block: 2px; }
+  #screen-question .btn-row { margin-top: 6px; }
+}
+@media (max-height: 480px) and (min-width: 640px) {
+  /* Keep the original canvas/SVG square. Move controls beside it. */
+  .screen.active:is(#screen-game:has(#boardFrame),#screenGame:has(.map-card),#screenGame:has(canvas)) {
+    display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    align-items: center; column-gap: 12px;
+  }
+  #screen-game.active #boardFrame, #screenGame.active :is(.map-card,.board-wrap:has(canvas)) {
+    grid-area: 1/1/8/2; width: 100%; margin: auto;
+  }
+  #screenGame .controls-row { gap: 4px; }
+  #screenGame .controls-row > button { min-width: 0; padding-inline: 2px; }
+  #screenGame .map-card { padding: 5px; }
+  #screenGame:has(#optionsGrid) > div:last-child {
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center; column-gap: 12px;
+  }
+  #screenGame.active #boardWrap { width: 100%; grid-area: 1/1/9/2; }
+  #screenGame #optionsGrid { width: 100%; max-width: 244px; }
+  #screenGame .hud-box { display: flex; justify-content: center; align-items: center; gap: 8px; }
+  #screen-game .game-layout:has(.side-card) { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  #screen-game .board-card .board-wrap { max-width: 195px; }
+  #screen-game .board-header { margin-bottom: 2px; }
+  #screen-game .hud-chip { display: flex; justify-content: center; align-items: center; gap: 8px; }
+  #screen-game .side-card { align-self: center; }
+  #screen-question .number-grid { grid-template-columns: repeat(13,minmax(0,1fr)); }
+}
+/* Move the game identity beside the exit when there is no room for the nameplate. */
+.game-label { display:none; min-width:0; text-align:right; color:#383236; font:700 .9rem Rajdhani,system-ui,sans-serif; letter-spacing:.04em; overflow-wrap:anywhere; }
+.hub-top-bar .game-label { margin-left:auto; padding-left:8px; }
+@media (max-height: 700px) {
+  .hub-top-bar .game-label { display:block; }
+}
+@media (max-width: 480px), (max-height: 1040px) {
+  body:has(:is(#screen-chamber,#screen-game,#screenGame,#screen-input,#screen-question).active) .game-label { display:block; }
+}
+@media (max-height: 480px) and (min-width: 640px) {
+  #vaultChamberCard, #screen-input.active, #screen-game.active:has(#numbersTray) {
+    display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    align-items:center; column-gap: 10px;
+  }
+  #vaultChamberCard #keypadGrid, #screen-input .keypad { grid-area: 1/2/7/3; align-self: center; }
+  #vaultChamberCard #puzzleDisplayBox .seq-item { padding-inline: 1px; }
+  #screen-game .builder-actions:has(#btnSubmit) { grid-template-columns: 1fr 1fr; }
+  #screen-game #numbersTray { grid-area: 1/2; }
+  #screen-game .ops-tray { grid-area: 2/2; }
+  #screen-game .builder-actions:has(#btnSubmit) { grid-area: 3/2/5/3; }
+  #screen-game .builder-actions .btn { padding-inline: 4px; }
+  #screen-think .countdown-ring, #screen-prep .countdown-circle { width: 78px; height: 78px; margin: 5px auto; }
+  #screen-prep .prep-stats { margin: 4px auto; }
+  #screen-think .countdown-status { margin-bottom: 5px; }
+}
+/* On very short screens the exit row already identifies the game.
+   Level, time and score are available in the in-game HUD. */
+@media (max-height: 610px) {
+  .cartridge .label-frame > :is(.blush-strip,.bottom-strip) { display: none; }
+  .cartridge { padding-block: 5px; }
+  .label-frame > :is(.cart-stage,.pink-stage,.screen-stage) { padding-block: 5px; }
+  #screen-game .board-card .board-wrap { margin-bottom: 0; }
+}
